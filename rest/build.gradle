@@ -41,12 +41,15 @@ ext {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    // Spring Boot 4 defaults to Jackson 3: the Jackson 2 ObjectMapper used here and by the library comes from this module
+    implementation 'org.springframework.boot:spring-boot-jackson2'
     implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:${jackson_version}"
     implementation 'org.apache.commons:commons-csv:1.14.1'
 
     implementation "${group}:data-privacy-toolkit:${version}"
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 }
 
 tasks.withType(JavaCompile).configureEach {

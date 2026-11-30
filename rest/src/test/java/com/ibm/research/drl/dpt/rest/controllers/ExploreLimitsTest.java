@@ -21,10 +21,10 @@ package com.ibm.research.drl.dpt.rest.controllers;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -35,11 +35,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class ExploreLimitsTest {
     private static final String DATA = "1980,12345,M\n1981,12345,F\n1982,12346,M\n1983,12346,F";
 
-    private static MockHttpServletRequestBuilder request() {
+    private static MockMultipartHttpServletRequestBuilder request() {
         return request("[0,1,2]");
     }
 
-    private static MockHttpServletRequestBuilder request(String vulnerabilities) {
+    private static MockMultipartHttpServletRequestBuilder request(String vulnerabilities) {
         return multipart("/api/feature/explore/false")
                 .param("minK", "2").param("maxK", "2").param("kInterval", "1")
                 .param("minSuppression", "0").param("maxSuppression", "0").param("suppressionInterval", "1")

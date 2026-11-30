@@ -23,11 +23,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -87,18 +87,18 @@ class ExploreTest {
         return parameters;
     }
 
-    private MockHttpServletRequestBuilder request(Map<String, String> parameters) {
-        final MockHttpServletRequestBuilder builder = multipart("/api/feature/explore/false");
+    private MockMultipartHttpServletRequestBuilder request(Map<String, String> parameters) {
+        final MockMultipartHttpServletRequestBuilder builder = multipart("/api/feature/explore/false");
         parameters.forEach(builder::param);
         return builder;
     }
 
-    private MockHttpServletRequestBuilder request(String minK, String maxK, String kInterval,
+    private MockMultipartHttpServletRequestBuilder request(String minK, String maxK, String kInterval,
                                                   String minSuppression, String maxSuppression, String suppressionInterval) {
         return request(parameters(minK, maxK, kInterval, minSuppression, maxSuppression, suppressionInterval));
     }
 
-    private MockHttpServletRequestBuilder requestWith(String name, String value) {
+    private MockMultipartHttpServletRequestBuilder requestWith(String name, String value) {
         final Map<String, String> parameters = parameters("2", "2", "1", "0", "0", "1");
         parameters.put(name, value);
         return request(parameters);
