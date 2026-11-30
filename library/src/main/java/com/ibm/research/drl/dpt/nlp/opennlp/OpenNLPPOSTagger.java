@@ -25,6 +25,7 @@ import com.ibm.research.drl.dpt.nlp.IdentifiedEntity;
 import com.ibm.research.drl.dpt.nlp.Language;
 import com.ibm.research.drl.dpt.nlp.PartOfSpeechType;
 import opennlp.tools.postag.POSModel;
+import opennlp.tools.postag.POSTagFormat;
 import opennlp.tools.postag.POSTaggerME;
 import opennlp.tools.sentdetect.SentenceDetectorME;
 import opennlp.tools.sentdetect.SentenceModel;
@@ -98,7 +99,7 @@ public class OpenNLPPOSTagger extends AbstractNLPAnnotator {
                 this.sentenceDetector.put(language, new SentenceDetectorME(loadSentenceModel(localConfiguration.get("sentenceFinder").asText())));
             }
             this.tokenizer.put(language, new TokenizerME(loadTokenizerModel(localConfiguration.get("tokenizer").asText())));
-            this.tagger.put(language, new POSTaggerME(loadPOSModel(localConfiguration.get("tagger").asText())));
+            this.tagger.put(language, new POSTaggerME(loadPOSModel(localConfiguration.get("tagger").asText()), POSTagFormat.PENN));
         }
     }
 
