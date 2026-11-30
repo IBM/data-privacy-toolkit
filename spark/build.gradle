@@ -49,6 +49,8 @@ ext {
     hamcrest_version = '3.0'
 
     jackson_version = '2.23.0'
+    // jackson-annotations is published as major.minor only (no patch version)
+    jackson_annotations_version = '2.23'
     jackson_dataformat_version = '2.23.0'
 
     log4j2_version = '2.26.1'
@@ -69,7 +71,7 @@ ext {
 dependencies {
     implementation "${group}:data-privacy-toolkit:${version}"
 
-    implementation "com.fasterxml.jackson.core:jackson-annotations:${jackson_version}"
+    implementation "com.fasterxml.jackson.core:jackson-annotations:${jackson_annotations_version}"
     implementation "com.fasterxml.jackson.core:jackson-core:${jackson_version}"
     implementation "com.fasterxml.jackson.core:jackson-databind:${jackson_version}"
     implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${jackson_dataformat_version}"
