@@ -2,8 +2,11 @@
 # depend on it without any publishing infrastructure or account. There is no root Gradle build —
 # the modules are independent — so the build installs the library alone. Tests are skipped there:
 # every commit is already tested by the build workflow.
+#
+# The build image defaults to Java 17, while the library needs 21. The SDKMAN identifier below is
+# the Temurin build the CI also uses; it is version-specific, so if SDKMAN retires it, replace it
+# with a current one from https://api.sdkman.io/2/candidates/java/linux/versions/all.
 before_install:
-  - sdk install java 21-open
-  - sdk use java 21-open
+  - sdk install java 21.0.13.1+2-tem
 install:
-  - cd library && ./gradlew publishToMavenLocal -x test --no-daemon
+  - sdk use java 21.0.13.1+2-tem && cd library && ./gradlew publishToMavenLocal -x test --no-daemon
