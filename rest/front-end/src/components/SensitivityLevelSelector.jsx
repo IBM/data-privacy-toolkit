@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { NORMAL, DIRECT_IDENTIFIER, K_QUASI_IDENTIFIER, E_QUASI_IDENTIFIER, SENSITIVE } from '../actions/risk'
 
 const sensitivityLevels = [

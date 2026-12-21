@@ -1,6 +1,6 @@
 /* global ResizeObserver */
 
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 // Only the parts of ECharts that are used, to keep the bundle small. SVG rendering needs no <canvas>.
 import * as echarts from 'echarts/core'
@@ -17,7 +17,12 @@ const Chart = ({ options, onPointClick, label = 'Chart' }) => {
   const container = useRef(null)
   const chart = useRef(null)
   const clickHandler = useRef(onPointClick)
-  clickHandler.current = onPointClick
+
+  // Keep the handler current without re-creating the chart: refs must not be
+  // written during render, so the update happens in an effect.
+  useEffect(() => {
+    clickHandler.current = onPointClick
+  })
 
   useEffect(() => {
     const instance = echarts.init(container.current, undefined, { renderer: 'svg' })

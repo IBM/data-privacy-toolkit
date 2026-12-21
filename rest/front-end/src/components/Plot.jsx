@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import { Component } from 'react'
 
 import Chart from './Chart'
 import { buildChartOptions } from './plotOptions'
@@ -39,14 +39,14 @@ export default class Plot extends Component {
     const options = buildChartOptions(this.props.data, this.state.selectedSuppression, this.state.selectedIloss)
     const confirmation = this.state.showPopup
       ? (
-        <Confirmation
-          k={this.state.k} suppression={this.state.suppression} onYes={() => {
-            this.props.selectedConfiguration(this.state.k, this.state.suppression)
-            this.setState({ showPopup: false })
-          }} onNo={() => {
-            this.setState({ showPopup: false })
-          }}
-        />
+          <Confirmation
+            k={this.state.k} suppression={this.state.suppression} onYes={() => {
+              this.props.selectedConfiguration(this.state.k, this.state.suppression)
+              this.setState({ showPopup: false })
+            }} onNo={() => {
+              this.setState({ showPopup: false })
+            }}
+          />
         )
       : undefined
 

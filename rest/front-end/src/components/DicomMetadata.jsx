@@ -1,5 +1,3 @@
-import React from 'react'
-
 const DicomMetadata = ({ metadata = [], modified = [] }) => {
   const attributes = metadata.map(({
     name,

@@ -1,5 +1,3 @@
-import React from 'react'
-
 const InformationLossReport = ({ anonymisedInformationLoss }) => (
   <table className='table table-hover table-compact'>
     <thead>

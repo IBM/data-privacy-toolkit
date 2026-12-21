@@ -1,5 +1,3 @@
-import React from 'react'
-
 import SelectableValue from './SelectableValue'
 import Icon from './Icon'
 

@@ -1,5 +1,3 @@
-import React from 'react'
-
 const DicomFileSelector = ({ onFileSelected }) => (
   <form>
     <div className='form-group'>

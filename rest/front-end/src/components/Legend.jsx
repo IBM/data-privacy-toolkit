@@ -1,5 +1,3 @@
-import React from 'react'
-
 const ShowColor = ({ colorClass, text }) => (
   <div className={`colorShower ${colorClass}`}>
     <span><b>{text}</b></span>

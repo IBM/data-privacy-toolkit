@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import { Component } from 'react'
 import { connect } from 'react-redux'
 
 import withRouter from '../withRouter'
@@ -35,12 +35,12 @@ class Explore extends Component {
     const problem = explorationProblem(this.state.k, this.state.suppression)
     const plot = this.props.result && !noSolution
       ? (
-        <Plot
-          minSuppression={this.state.suppression.min} data={this.props.result} selectedConfiguration={(k, suppression) => {
-            this.props.saveConfiguration(k, suppression)
-            this.props.navigate(-1)
-          }}
-        />
+          <Plot
+            minSuppression={this.state.suppression.min} data={this.props.result} selectedConfiguration={(k, suppression) => {
+              this.props.saveConfiguration(k, suppression)
+              this.props.navigate(-1)
+            }}
+          />
         )
       : undefined
 
