@@ -62,7 +62,11 @@ EXPOSE 8080
 # Numeric, so that Kubernetes (runAsNonRoot) can verify that the user is not root.
 USER 10001:10001
 
+# Checks that the application answers HTTP, not only that the port accepts connections: an out-of-memory
+# service or a Spring context in a bad state keeps the port open but cannot answer. The image ships no curl,
+# so bash's /dev/tcp sends the request and reads the status line. SERVER_ADDRESS may be 0.0.0.0, which is
+# not an address to connect to: the loopback interface is used in that case.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-    CMD ["/bin/bash", "-c", "exec 3<>/dev/tcp/${SERVER_ADDRESS:-127.0.0.1}/${SERVER_PORT}"]
+    CMD ["/bin/bash", "-c", "a=${SERVER_ADDRESS:-127.0.0.1}; [ \"$a\" = 0.0.0.0 ] && a=127.0.0.1; exec 3<>/dev/tcp/$a/${SERVER_PORT:-8080} && printf 'GET /actuator/health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3 && read -r s <&3 && [[ $s == *' 200'* ]]"]
 
 CMD ["java", "-XX:MaxRAMPercentage=75", "-Djava.io.tmpdir=/tmp", "-jar", "/app/dpt-demo.jar"]
