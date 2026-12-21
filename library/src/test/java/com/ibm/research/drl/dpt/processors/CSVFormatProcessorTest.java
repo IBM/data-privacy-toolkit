@@ -274,10 +274,11 @@ public class CSVFormatProcessorTest {
     
     @Test
     public void testIdentifyStreamCSV() throws Exception {
-        try (InputStream inputStream = CSVFormatProcessorTest.class.getResourceAsStream("/random1.txt")) {
+        try (InputStream inputStream = CSVFormatProcessorTest.class.getResourceAsStream("/random1.txt");
+             InputStream identifierStream = CSVFormatProcessorTest.class.getResourceAsStream("/identifiers.properties")) {
 
             IdentificationReport results = new CSVFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.CSV,
-                    new CSVDatasetOptions(false, ',', '"', false), IdentifierFactory.defaultIdentifiers(),  -1);
+                    new CSVDatasetOptions(false, ',', '"', false), new IdentifierFactory(identifierStream).availableIdentifiers(),  -1);
 
             assertNotNull(results);
             assertThat(results.getBestTypes(), notNullValue());
