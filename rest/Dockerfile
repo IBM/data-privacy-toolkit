@@ -8,7 +8,7 @@
 # the same content but requires a login.
 #
 # Stage 1: the web UI (rest/front-end).
-FROM registry.access.redhat.com/ubi10/nodejs-24-minimal:10.2-1788245909 AS webapp
+FROM registry.access.redhat.com/ubi10/nodejs-24-minimal:10.3-1797830303 AS webapp
 
 WORKDIR /opt/app-root/src/front-end
 COPY --chown=1001:0 rest/front-end/package.json rest/front-end/package-lock.json ./
