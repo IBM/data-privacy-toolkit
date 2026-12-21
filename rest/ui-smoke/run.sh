@@ -18,7 +18,8 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REST="$(dirname "$HERE")"
 APP_PORT="${APP_PORT:-18080}"
 CDP_PORT="${CDP_PORT:-19222}"
-NODE_IMAGE="${NODE_IMAGE:-registry.access.redhat.com/ubi9/nodejs-24-minimal:latest}"
+# Pinned to a published tag and updated by pull request (Renovate), same as the rest/Dockerfile stages.
+NODE_IMAGE="${NODE_IMAGE:-registry.access.redhat.com/ubi10/nodejs-24-minimal:10.2-1788245909}"
 
 WORK="$(mktemp -d)"
 PIDS=()
