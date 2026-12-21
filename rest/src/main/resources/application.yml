@@ -8,6 +8,15 @@ spring:
     multipart:
       max-file-size: 20MB
       max-request-size: 20MB
+management:
+  endpoints:
+    web:
+      exposure:
+        # Health only, for the container HEALTHCHECK: no other actuator endpoint is reachable.
+        include: health
+      discovery:
+        # Not even the links page: /actuator/health is the single reachable management path.
+        enabled: false
 demo:
   dataset: 'fictitious-dataset-location'
   master: local[*]
