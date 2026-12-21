@@ -14,8 +14,11 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     env:
-      OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-      OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
+      # Central Portal user token (https://central.sonatype.com/usertoken): the legacy OSSRH
+      # credentials stopped working when oss.sonatype.org was retired. The GPG secret key keeps
+      # its historical secret names; only the repository credentials changed.
+      CENTRAL_PORTAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_PORTAL_TOKEN_USERNAME }}
+      CENTRAL_PORTAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_PORTAL_TOKEN_PASSWORD }}
       OSSRH_GPG_SECRET_KEY: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
       OSSRH_GPG_SECRET_KEY_PASSWORD: ${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }}
     steps:
@@ -26,6 +29,6 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
           cache: 'gradle'
-      - name: Push to OSSRH
+      - name: Publish to the Central Portal
         working-directory: ./library
         run: ./gradlew --no-daemon publish
