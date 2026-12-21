@@ -5,6 +5,9 @@ on:
     types:
       - completed
     branches: [main]
+# The deployment to quay.io uses its own credentials: the token only needs to read the repository.
+permissions:
+  contents: read
 jobs:
   build_and_deploy:
     name: Build and Deploy

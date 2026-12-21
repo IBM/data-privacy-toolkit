@@ -8,6 +8,10 @@ on:
   pull_request:
     branches:
       - 'main'
+# jacoco-report comments on pull requests; every other step only reads.
+permissions:
+  contents: read
+  pull-requests: write
 jobs:
   coverage:
     name: Coverage
