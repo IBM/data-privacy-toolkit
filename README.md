@@ -51,6 +51,43 @@ Our toolkit includes anonymization algorithms that can be applied to a dataset a
 - [Spark wrappers](spark)
 - [REST service and web UI](rest) (example only, not for production use)
 
+## Using the library
+The Java library is available through [JitPack](https://jitpack.io), which builds it on demand from this repository: no publishing infrastructure or account is involved. Versions follow the git tags (`v7.0.0`, `v7.0.1`, …), and the latest `main` is available as `main-SNAPSHOT`.
+
+**Gradle** (`build.gradle`):
+
+```groovy
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.IBM.data-privacy-toolkit:data-privacy-toolkit:v7.0.1'
+}
+```
+
+**Maven** (`pom.xml`):
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.IBM.data-privacy-toolkit</groupId>
+        <artifactId>data-privacy-toolkit</artifactId>
+        <version>v7.0.1</version>
+    </dependency>
+</dependencies>
+```
+
+All the library's own dependencies come from Maven Central, so only JitPack has to be added as a repository. Gradle caches snapshots: run with `--refresh-dependencies` to pick up a newer `main-SNAPSHOT` build.
+
 ## Building and testing
 The modules are independent Gradle builds, each with its own Gradle wrapper, and need **Java 21**.
 The library has to be built first, because the other Java modules read it from the local Maven repository:
