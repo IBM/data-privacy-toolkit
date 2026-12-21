@@ -54,7 +54,7 @@ ext {
     commons_validator_version = '1.11.0'
     pdfbox_version = '3.0.8'
 
-    poi_version = "6.0.0"
+    poi_version = "6.0.1"
 
     open_nlp_version = "3.0.0"
 }
