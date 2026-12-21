@@ -63,7 +63,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.IBM.data-privacy-toolkit:data-privacy-toolkit:v7.0.1'
+    implementation 'com.github.IBM:data-privacy-toolkit:v7.0.1'
 }
 ```
 
@@ -79,7 +79,7 @@ dependencies {
 
 <dependencies>
     <dependency>
-        <groupId>com.github.IBM.data-privacy-toolkit</groupId>
+        <groupId>com.github.IBM</groupId>
         <artifactId>data-privacy-toolkit</artifactId>
         <version>v7.0.1</version>
     </dependency>
