@@ -54,6 +54,8 @@ Our toolkit includes anonymization algorithms that can be applied to a dataset a
 ## Using the library
 The Java library is available through [JitPack](https://jitpack.io), which builds it on demand from this repository: no publishing infrastructure or account is involved. Versions follow the git tags (`v7.0.0`, `v7.0.1`, …), and the latest `main` is available as `main-SNAPSHOT`.
 
+> This is a temporary fix: the proper route is publishing to Maven Central through the Sonatype Central Portal, which is waiting on regaining access to it (#462). Like most temporary fixes, this one is expected to last forever.
+
 **Gradle** (`build.gradle`):
 
 ```groovy
