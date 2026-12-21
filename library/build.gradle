@@ -66,15 +66,6 @@ repositories {
     maven {
         url = uri('https://www.dcm4che.org/maven2')
     }
-
-    maven {
-        name = "OSSRH"
-        url = uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-        credentials {
-            username = providers.environmentVariable('OSSRH_USERNAME').getOrElse('')
-            password = providers.environmentVariable('OSSRH_PASSWORD').getOrElse('')
-        }
-    }
 }
 
 dependencies {
@@ -183,14 +174,18 @@ publishing {
     }
     repositories {
         maven {
-            name = "OSSRH"
-            def releasesRepoUrl = uri("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-            def snapshotsRepoUrl = uri("https://oss.sonatype.org/content/repositories/snapshots/")
+            // OSSRH (oss.sonatype.org) is end of life: publishing goes to its successor, the Sonatype
+            // Central Portal, authenticated with a portal user token. Snapshots deploy directly to a
+            // plain Maven repository; releases go through the staging API that accepts the old
+            // OSSRH-style uploads, from where they are moved into the portal.
+            name = "CentralPortal"
+            def releasesRepoUrl = uri("https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/")
+            def snapshotsRepoUrl = uri("https://central.sonatype.com/repository/maven-snapshots/")
             url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl
 
             credentials {
-                username = providers.environmentVariable('OSSRH_USERNAME').getOrElse('')
-                password = providers.environmentVariable('OSSRH_PASSWORD').getOrElse('')
+                username = providers.environmentVariable('CENTRAL_PORTAL_TOKEN_USERNAME').getOrElse('')
+                password = providers.environmentVariable('CENTRAL_PORTAL_TOKEN_PASSWORD').getOrElse('')
             }
         }
     }
