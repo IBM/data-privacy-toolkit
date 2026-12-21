@@ -1,0 +1,9 @@
+# JitPack (https://jitpack.io) builds the library straight from this repository, so consumers can
+# depend on it without any publishing infrastructure or account. There is no root Gradle build —
+# the modules are independent — so the build installs the library alone. Tests are skipped there:
+# every commit is already tested by the build workflow.
+before_install:
+  - sdk install java 21-open
+  - sdk use java 21-open
+install:
+  - cd library && ./gradlew publishToMavenLocal -x test --no-daemon
