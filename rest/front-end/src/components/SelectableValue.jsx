@@ -1,5 +1,3 @@
-import React from 'react'
-
 const SelectableValue = ({ shownValue, hiddenValue }) => (
   <div className='fieldTypeContainer'>
     <div className='fieldTypeText'>{shownValue}</div>

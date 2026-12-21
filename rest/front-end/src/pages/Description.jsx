@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Description = () => (
   <div className='container-fluid'>
     <h2>Demo introduction</h2>

@@ -1,5 +1,3 @@
-import React from 'react'
-
 const FeatureEntry = ({ index, name, friendlyName = '', description }) => (
   <tr>
     <td>{index}</td>
@@ -23,7 +21,7 @@ const Features = ({ features, type }) => (
       </thead>
       <tbody>
         {
-    features.map((identifier, index) => <FeatureEntry key={index} index={index} name={identifier.name} friendlyName={identifier.friendlyName} description={identifier.description} />)
+          features.map((identifier, index) => <FeatureEntry key={index} index={index} name={identifier.name} friendlyName={identifier.friendlyName} description={identifier.description} />)
         }
       </tbody>
     </table>

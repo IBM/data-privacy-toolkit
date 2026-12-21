@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import { Component } from 'react'
 import { connect } from 'react-redux'
 
 import { loadDicomFile, maskDicomFile } from '../actions/dicom'
@@ -12,17 +12,17 @@ class DICOMMasking extends Component {
   render () {
     const mask = this.props.original
       ? (
-        <button
-          type='button'
-          className='btn btn-primary' onClick={
-          _ => {
-            if (this.props.original) {
-              this.props.maskFile(this.props.original)
+          <button
+            type='button'
+            className='btn btn-primary' onClick={
+              _ => {
+                if (this.props.original) {
+                  this.props.maskFile(this.props.original)
+                }
+              }
             }
-          }
-        }
-        ><Icon name='lock-fill' /> Mask
-        </button>
+          ><Icon name='lock-fill' /> Mask
+          </button>
         )
       : undefined
 

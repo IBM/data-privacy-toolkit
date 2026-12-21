@@ -1,5 +1,3 @@
-import React from 'react'
-
 import SensitivityLevelSelector from './SensitivityLevelSelector'
 import Icon from './Icon'
 

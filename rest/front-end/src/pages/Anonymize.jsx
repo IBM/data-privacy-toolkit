@@ -1,4 +1,4 @@
-import React, { Component } from 'react'
+import { Component } from 'react'
 import { connect } from 'react-redux'
 
 import withRouter from '../withRouter'
@@ -42,14 +42,14 @@ class Anonymize extends Component {
     const headers = this.buildHeaderRow()
     const suppression = this.state.selectedAlgorithm === 'OLA'
       ? (
-        <div className='form-group'>
-          <label htmlFor='suppression'>Suppression:</label>
-          <input
-            id='suppression' type='number' value={this.state.suppression} min='0.0' max='20.0' step='0.01' onChange={event => {
-              this.setState({ suppression: Number(event.target.value) })
-            }}
-          />
-        </div>
+          <div className='form-group'>
+            <label htmlFor='suppression'>Suppression:</label>
+            <input
+              id='suppression' type='number' value={this.state.suppression} min='0.0' max='20.0' step='0.01' onChange={event => {
+                this.setState({ suppression: Number(event.target.value) })
+              }}
+            />
+          </div>
         )
       : undefined
 

@@ -22,9 +22,11 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^31.0.0",
+    "neostandard": "^0.14.2",
     "sass": "^1.108.2",
-    "standard": "^17.1.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
   },
@@ -33,7 +35,7 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "standard",
-    "test": "standard && vitest run"
+    "lint": "eslint .",
+    "test": "eslint . && vitest run"
   }
 }
