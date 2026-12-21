@@ -2,5 +2,19 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the pinned container image of the UI smoke test (the Dockerfile stages are handled by the docker manager)",
+      "fileMatch": [
+        "^rest/ui-smoke/run\\.sh$"
+      ],
+      "matchStrings": [
+        "NODE_IMAGE=\"\\$\\{NODE_IMAGE:-(?<depName>[^\"]+):(?<currentValue>[^\"]+)\\}\""
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
+    }
   ]
 }

@@ -2,8 +2,13 @@
 #
 #   docker build -f rest/Dockerfile -t dpt-rest .
 #
+# Every stage is pinned to a published tag, so that the build does not depend on whatever :latest
+# happens to be the day it runs; Renovate updates the pins by pull request. The images come from
+# registry.access.redhat.com, which serves them without authentication; registry.redhat.io carries
+# the same content but requires a login.
+#
 # Stage 1: the web UI (rest/front-end).
-FROM registry.access.redhat.com/ubi10/nodejs-24-minimal:latest AS webapp
+FROM registry.access.redhat.com/ubi10/nodejs-24-minimal:10.2-1788245909 AS webapp
 
 WORKDIR /opt/app-root/src/front-end
 COPY --chown=1001:0 rest/front-end/package.json rest/front-end/package-lock.json ./
@@ -13,7 +18,7 @@ COPY --chown=1001:0 rest/front-end/ ./
 RUN npm run build
 
 # Stage 2: the library (published to the local Maven repository) and the service, with the UI as static content.
-FROM registry.access.redhat.com/ubi10/openjdk-21:latest AS backend
+FROM registry.access.redhat.com/ubi10/openjdk-21:1788150970 AS backend
 
 WORKDIR /home/default
 COPY --chown=185:0 library/ library/
