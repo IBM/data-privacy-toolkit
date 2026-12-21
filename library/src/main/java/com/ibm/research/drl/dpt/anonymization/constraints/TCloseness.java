@@ -177,8 +177,13 @@ public class TCloseness implements PrivacyConstraint {
                 List<Double> values = new ArrayList<>();
 
                 for (int row = 0; row < dataset.getNumberOfRows(); row++) {
-                    Double v = Double.parseDouble(dataset.get(row, i));
-                    values.add(v);
+                    String value = dataset.get(row, i);
+                    try {
+                        values.add(Double.parseDouble(value));
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Column " + i + " is marked as a numerical sensitive attribute, but row "
+                                + row + " holds '" + value + "', which is not a number", e);
+                    }
                 }
 
                 Histogram<Double> histogram = Histogram.createHistogram(values);
