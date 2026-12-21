@@ -118,6 +118,8 @@ public class JSONPathExtractorTest {
 
         assertFalse(res.isMissingNode());
 
-        JsonPointer ptr = JsonPointer.compile("/store/book/0/price");
+        JsonNode price = obj.at(JsonPointer.compile("/store/book/0/price"));
+
+        assertFalse(price.isMissingNode());
     }
 }
