@@ -6,7 +6,7 @@ It can be invoked as:
 ```
 spark-submit \
 	--class com.ibm.research.drl.dpt.spark.masking.DataMaskingExecutor \
-	dpt-spark-$VERSION-jar-with-dependencies.jar \
+	data-privacy-toolkit-spark-$VERSION-all.jar \
 	-c masking_conf.json \
 	-i test.csv \
 	-o masked_output
