@@ -105,6 +105,9 @@ cd front-end && npm ci && npm test                   # web UI: lint and tests (N
 These are the commands the [build workflow](.github/workflows/dpt-build.yml) runs on every pull request.
 Each module's README has the details.
 
+## Contributing
+Pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) describes the flow, the commit style and what the CI will do with a change, and the [code of conduct](CODE_OF_CONDUCT.md) applies to every interaction.
+
 ## Academic References:
 * M. Kesarwani, A. Kaul, S. Braghin, N. Holohan, and S. Antonatos, "Secure k-anonymization over encrypted databases," 2021 IEEE 14th International Conference on Cloud Computing (CLOUD), 2021, pp. 20-30, doi: 10.1109/CLOUD53861.2021.00015.
 * M. Pachilakis, S. Antonatos, K. Levacher, and S. Braghin, "PrivLeAD: Privacy Leakage Detection on the Web," Intelligent Systems and Applications. IntelliSys 2020. Advances in Intelligent Systems and Computing, vol 1250. Springer, Cham. doi: 10.1007/978-3-030-55180-3_32.
