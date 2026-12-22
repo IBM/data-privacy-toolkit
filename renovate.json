@@ -3,6 +3,13 @@
   "extends": [
     "config:recommended"
   ],
+  "packageRules": [
+    {
+      "description": "dart-sass 2.0 removes the global color functions Bootstrap 5.3 still uses (see pull request #457); retry once Bootstrap ships sass-2-compatible styles.",
+      "matchPackageNames": ["sass"],
+      "allowedVersions": "<2"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
