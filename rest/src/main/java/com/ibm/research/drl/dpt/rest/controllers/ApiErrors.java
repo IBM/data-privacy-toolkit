@@ -30,12 +30,12 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import java.util.Map;
 
 /**
- * Gives the caller of {@link Explore} a body with the reason of a rejection, which Spring Boot hides by default.
- * The messages are the fixed ones written in {@link Explore}; nothing taken from the request or from an exception
+ * Gives the caller of the feature endpoints a body with the reason of a rejection, which Spring Boot hides by default.
+ * The messages are the fixed ones written in the controllers; nothing taken from the request or from an exception
  * of the library is echoed back, apart from the name of the offending parameter.
  */
-@RestControllerAdvice(assignableTypes = Explore.class)
-public class ExploreErrors {
+@RestControllerAdvice(assignableTypes = {Explore.class, DataProtection.class, Anonymize.class, Vulnerability.class})
+public class ApiErrors {
     @ExceptionHandler(InvalidRequestException.class)
     ResponseEntity<Map<String, String>> invalid(InvalidRequestException e) {
         return body(HttpStatus.BAD_REQUEST, e.getMessage());
