@@ -18,6 +18,7 @@ under the License.
 */
 plugins {
     id 'java'
+    id 'jacoco'
     id 'org.springframework.boot' version '4.2.1'
     id 'io.spring.dependency-management' version '1.1.7'
 }
@@ -69,6 +70,31 @@ tasks.named('processTestResources') {
     from('front-end/public/datasets') {
         include 'healthcare-dataset.txt'
     }
+}
+
+tasks.register('testCoverage', JacocoReport) {
+    dependsOn tasks.named('test')
+    group = "Reporting"
+    description = "Generate Jacoco coverage reports for the test build."
+
+    reports {
+        html.required = true
+        xml.required = true
+        csv.required = false
+    }
+
+    def excludes = [
+            '**/*Test*.*',
+    ]
+
+    def javaClasses = fileTree(dir: layout.buildDirectory.dir("classes/java/main"), excludes: excludes)
+    classDirectories.from = files([javaClasses])
+
+    sourceDirectories.from = files([
+            "$project.projectDir/src/main/java",
+    ])
+
+    executionData.from = files(layout.buildDirectory.file("jacoco/test.exec"))
 }
 
 // End-to-end smoke test of the web UI: builds front-end/, serves it from this application and drives it with a
