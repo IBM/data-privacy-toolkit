@@ -200,7 +200,7 @@ jobs:
           curl -sf -o /dev/null http://127.0.0.1:8080/datasets/simple.csv
           test "$(docker exec dpt-rest id -u)" != "0"
       - name: Generate the SBOM of the image
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # 0.24.0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ env.IMAGE_NAME }}
           output-file: sbom.spdx.json
