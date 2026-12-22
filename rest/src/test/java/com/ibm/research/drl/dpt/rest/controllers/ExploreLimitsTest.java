@@ -26,7 +26,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 
+import java.time.Duration;
+
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.lessThan;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -46,6 +51,23 @@ class ExploreLimitsTest {
                 .param("fields", "{}")
                 .param("vulnerabilities", vulnerabilities)
                 .param("data", DATA);
+    }
+
+    /** A dataset whose exploration cannot finish within the one-second timeout of the context below. */
+    private static MockMultipartHttpServletRequestBuilder longRequest() {
+        // many rows with low cardinalities: small hierarchies (so the test stays well inside its memory),
+        // but every step of the search sweeps the whole dataset, which outlasts the deadline by far
+        final StringBuilder data = new StringBuilder();
+        for (int row = 0; row < 100_000; row++) {
+            data.append(row % 23).append(',').append(row % 11).append(',').append(row % 5).append('\n');
+        }
+
+        return multipart("/api/feature/explore/false")
+                .param("minK", "2").param("maxK", "10").param("kInterval", "1")
+                .param("minSuppression", "0").param("maxSuppression", "0").param("suppressionInterval", "1")
+                .param("fields", "{}")
+                .param("vulnerabilities", "[0,1,2]")
+                .param("data", data.toString());
     }
 
     @Nested
@@ -91,6 +113,42 @@ class ExploreLimitsTest {
             mvc.perform(request("[]")).andExpect(status().isBadRequest());
             mvc.perform(request("[]")).andExpect(status().isBadRequest());
             mvc.perform(request()).andExpect(status().isOk());
+        }
+    }
+
+    @Nested
+    @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK,
+            properties = {"demo.explore.timeout-seconds=1", "demo.explore.max-concurrent=1"})
+    @AutoConfigureMockMvc
+    class WhenAStepExceedsTheDeadline {
+        @Autowired
+        private MockMvc mvc;
+
+        @Test
+        void givesUpWhileTheStepRunsAndSaysWhy() throws Exception {
+            // the 503 must arrive at the deadline, not when the step that is running happens to end
+            final long start = System.nanoTime();
+
+            mvc.perform(longRequest())
+                    .andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.error", containsString("more time than allowed")));
+
+            assertThat(Duration.ofNanos(System.nanoTime() - start).toSeconds(), lessThan(30L));
+        }
+
+        @Test
+        void releasesTheSlotOnceTheInterruptedWorkStops() throws Exception {
+            mvc.perform(longRequest()).andExpect(status().isServiceUnavailable());
+
+            // the worker is interrupted, aborts at the next node of its search and releases the slot:
+            // after that, a small exploration is served again
+            boolean served = false;
+            for (int attempt = 0; attempt < 40 && !served; attempt++) {
+                Thread.sleep(250);
+                served = mvc.perform(request()).andReturn().getResponse().getStatus() == 200;
+            }
+
+            assertThat(served, is(true));
         }
     }
 }

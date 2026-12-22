@@ -30,6 +30,7 @@ import com.ibm.research.drl.dpt.anonymization.informationloss.InformationMetric;
 import com.ibm.research.drl.dpt.anonymization.ola.NoSuitableGeneralizationException;
 import com.ibm.research.drl.dpt.anonymization.ola.OLA;
 import com.ibm.research.drl.dpt.anonymization.ola.OLAOptions;
+import com.ibm.research.drl.dpt.anonymization.ola.SearchCancelledException;
 import com.ibm.research.drl.dpt.datasets.IPVDataset;
 import com.ibm.research.drl.dpt.generators.ItemSet;
 import com.ibm.research.drl.dpt.providers.ProviderType;
@@ -53,6 +54,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.annotation.PreDestroy;
+
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
@@ -66,8 +69,13 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -103,6 +111,9 @@ public class Explore {
     /** The time after which a running exploration gives up; it is checked between the steps of the exploration. */
     private final long timeoutNanos;
 
+    /** Runs the explorations, so that the request thread can stop waiting and interrupt the work at the deadline. */
+    private final ExecutorService explorations;
+
     public Explore(
             ObjectMapper mapper,
             @Value("${demo.explore.max-concurrent:2}") int maxConcurrent,
@@ -110,6 +121,16 @@ public class Explore {
         this.mapper = mapper;
         this.slots = new Semaphore(maxConcurrent);
         this.timeoutNanos = TimeUnit.SECONDS.toNanos(timeoutSeconds);
+        this.explorations = Executors.newCachedThreadPool(runnable -> {
+            final Thread thread = new Thread(runnable, "exploration");
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
+
+    @PreDestroy
+    void stopExplorations() {
+        explorations.shutdownNow();
     }
 
     @PostMapping(value = "/explore/{hasHeader}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -139,50 +160,75 @@ public class Explore {
         if (!slots.tryAcquire()) {
             throw new ServiceUnavailableException("The server is busy with other explorations. Try again later.");
         }
-        try (StringReader reader = new StringReader(data)) {
-            final IPVDataset dataset = IPVDataset.load(reader, hasHeader, ',', '"', false);
 
-            // no class can have more records than the dataset: with this k there is nothing to explore at all
-            if (minK > dataset.getNumberOfRows()) {
-                throw new InvalidRequestException(
-                        "The minimum k is larger than the number of records in the dataset (" + dataset.getNumberOfRows() + ")");
-            }
+        // The exploration runs where it can be interrupted: the request thread waits for it until the deadline
+        // and then interrupts the work instead of waiting for the current step to end. The slot is released by
+        // the worker, which is the one using the CPU, so it stays taken for exactly as long as the work does.
+        final long deadline = System.nanoTime() + timeoutNanos;
 
-            final Set<Integer> quasi = columns(vulnerabilitiesS, dataset);
-            if (quasi.isEmpty()) {
-                throw new InvalidRequestException("At least one quasi-identifier is needed");
-            }
-            final Set<Integer> sensitive = columns(sensitiveS, dataset);
-            final Set<Integer> linking = null == linkingS || linkingS.isBlank() ? quasi : columns(linkingS, dataset);
-            if (linking.isEmpty()) {
-                throw new InvalidRequestException("At least one linking attribute is needed");
-            }
+        final Future<List<ExplorationResult>> running = explorations.submit(() -> {
+            try (StringReader reader = new StringReader(data)) {
+                final IPVDataset dataset = IPVDataset.load(reader, hasHeader, ',', '"', false);
 
-            final Exploration exploration = new Exploration(
-                    dataset,
-                    quasi,
-                    sensitive,
-                    linking,
-                    fieldTypes(fieldsS),
-                    null == population ? DEFAULT_POPULATION_FACTOR * dataset.getNumberOfRows() : population,
-                    System.nanoTime() + timeoutNanos);
-
-            logger.info("Exploring {} combinations on a dataset of {} rows and {} columns", ks.size() * suppressions.size(),
-                    dataset.getNumberOfRows(), dataset.getNumberOfColumns());
-
-            final List<ExplorationResult> results = new ArrayList<>();
-            for (int k : ks) {
-                for (double suppression : suppressions) {
-                    exploration.run(k, suppression).ifPresent(results::add);
+                // no class can have more records than the dataset: with this k there is nothing to explore at all
+                if (minK > dataset.getNumberOfRows()) {
+                    throw new InvalidRequestException(
+                            "The minimum k is larger than the number of records in the dataset (" + dataset.getNumberOfRows() + ")");
                 }
-            }
 
-            return results;
-        } catch (IOException e) {
-            logger.error("Unable to read the request", e);
-            throw new InvalidRequestException("Invalid request");
-        } finally {
-            slots.release();
+                final Set<Integer> quasi = columns(vulnerabilitiesS, dataset);
+                if (quasi.isEmpty()) {
+                    throw new InvalidRequestException("At least one quasi-identifier is needed");
+                }
+                final Set<Integer> sensitive = columns(sensitiveS, dataset);
+                final Set<Integer> linking = null == linkingS || linkingS.isBlank() ? quasi : columns(linkingS, dataset);
+                if (linking.isEmpty()) {
+                    throw new InvalidRequestException("At least one linking attribute is needed");
+                }
+
+                final Exploration exploration = new Exploration(
+                        dataset,
+                        quasi,
+                        sensitive,
+                        linking,
+                        fieldTypes(fieldsS),
+                        null == population ? DEFAULT_POPULATION_FACTOR * dataset.getNumberOfRows() : population,
+                        deadline);
+
+                logger.info("Exploring {} combinations on a dataset of {} rows and {} columns", ks.size() * suppressions.size(),
+                        dataset.getNumberOfRows(), dataset.getNumberOfColumns());
+
+                final List<ExplorationResult> results = new ArrayList<>();
+                for (int k : ks) {
+                    for (double suppression : suppressions) {
+                        exploration.run(k, suppression).ifPresent(results::add);
+                    }
+                }
+
+                return results;
+            } catch (IOException e) {
+                logger.error("Unable to read the request", e);
+                throw new InvalidRequestException("Invalid request");
+            } finally {
+                slots.release();
+            }
+        });
+
+        try {
+            return running.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
+        } catch (TimeoutException e) {
+            running.cancel(true);
+            throw new ServiceUnavailableException(
+                    "The exploration needs more time than allowed. Use fewer combinations or a smaller dataset.");
+        } catch (ExecutionException e) {
+            final Throwable cause = e.getCause();
+            if (cause instanceof ServiceUnavailableException) throw (ServiceUnavailableException) cause;
+            if (cause instanceof RuntimeException) throw (RuntimeException) cause;
+            throw new IllegalStateException(cause);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            running.cancel(true);
+            throw new ServiceUnavailableException("The exploration was interrupted");
         }
     }
 
@@ -292,7 +338,9 @@ public class Explore {
             }
             checkDeadline();
 
-            final OLA algorithm = new OLA();
+            // the deadline is also checked inside the lattice search, so that a single long step cannot
+            // run far past it: the search stops with SearchCancelledException as soon as it fires
+            final OLA algorithm = new OLA().setCancellation(() -> System.nanoTime() - deadline > 0);
             final List<PrivacyConstraint> constraints = List.of(new KAnonymity(k));
 
             final IPVDataset anonymized;
@@ -302,6 +350,9 @@ public class Explore {
             } catch (NoSuitableGeneralizationException e) {
                 logger.info("No generalization for k={} and suppression={}", k, suppression);
                 return Optional.empty();
+            } catch (SearchCancelledException e) {
+                throw new ServiceUnavailableException(
+                        "The exploration needs more time than allowed. Use fewer combinations or a smaller dataset.");
             }
 
             final Map<String, InformationLossValue> informationLoss = new LinkedHashMap<>();

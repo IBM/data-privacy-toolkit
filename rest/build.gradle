@@ -60,6 +60,8 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // the Explore tests work on datasets of a hundred thousand rows
+    maxHeapSize = '1g'
 }
 
 // The sample data set served by the web UI is also what the tests use: there is a single copy of it.
