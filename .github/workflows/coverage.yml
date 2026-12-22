@@ -8,10 +8,11 @@ on:
   pull_request:
     branches:
       - 'main'
-# jacoco-report comments on pull requests; every other step only reads.
+# The coverage report goes to the summary of the run: posting it as a pull request comment would
+# need pull-requests: write, which runs triggered by a pull request from a fork cannot be granted
+# — and those are the norm here — so requesting it fails the whole run at startup.
 permissions:
   contents: read
-  pull-requests: write
 jobs:
   coverage:
     name: Coverage
@@ -45,6 +46,7 @@ jobs:
         with:
           paths: ${{ github.workspace }}/library/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/docker/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/rest/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/spark/build/reports/jacoco/testCoverage/testCoverage.xml
           token: ${{ secrets.GITHUB_TOKEN }}
+          comment-type: summary
           min-coverage-overall: 60
           min-coverage-changed-files: 70
       - name: Enforce the overall coverage threshold
