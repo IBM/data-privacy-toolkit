@@ -47,3 +47,15 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           min-coverage-overall: 60
           min-coverage-changed-files: 70
+      - name: Enforce the overall coverage threshold
+        # The thresholds of the report only color its comment: this is the gate. Only the overall
+        # coverage is enforced for now — the Spark module sits around 25%, so a changed-files
+        # threshold would fail every pull request that touches it; raise that module first, then
+        # enforce the changed files too.
+        run: |
+          coverage="${{ steps.jacoco.outputs.coverage-overall }}"
+          echo "Overall coverage: ${coverage}%"
+          if awk -v c="$coverage" 'BEGIN { exit !(c < 60) }'; then
+            echo "::error::The overall coverage ${coverage}% is below the 60% threshold"
+            exit 1
+          fi
