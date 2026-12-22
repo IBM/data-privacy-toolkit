@@ -61,11 +61,14 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/feature/")
@@ -180,7 +183,7 @@ public class Anonymize {
         return switch (algorithmName.toLowerCase()) {
             case "mondrian" -> new Mondrian();
             case "ola" -> new OLA();
-            default -> throw new IllegalArgumentException("Unsupported algorithm " + algorithmName);
+            default -> throw new InvalidRequestException("Unsupported algorithm " + algorithmName);
         };
     }
 
@@ -188,7 +191,7 @@ public class Anonymize {
         return switch (algorithmName.toLowerCase()) {
             case "mondrian" -> new MondrianOptions();
             case "ola" -> new OLAOptions(Double.parseDouble(options.getOption(CompleteAlgorithmConfiguration.SUPPORTED_CONFIGURATION.suppressionRate).toString()));
-            default -> throw new IllegalArgumentException("Unsupported algorithm " + algorithmName);
+            default -> throw new InvalidRequestException("Unsupported algorithm " + algorithmName);
         };
     }
 
@@ -204,9 +207,16 @@ public class Anonymize {
     private Map<String, ProviderType> buildFieldTypes(String fieldTypesS) throws IOException {
         Map<String, MaskingProviderDescription> simpleTypes = mapper.readValue(fieldTypesS, new TypeReference<>() {});
 
+        // ProviderType.valueOf registers every name it does not know: look names up without creating them, so that
+        // the caller cannot grow the registry of the whole service.
+        final Set<String> known = Arrays.stream(ProviderType.values()).map(ProviderType::name).collect(Collectors.toSet());
+
         Map<String, ProviderType> types = new HashMap<>(simpleTypes.size());
 
         for (final Map.Entry<String, MaskingProviderDescription> entry : simpleTypes.entrySet()) {
+            if (!known.contains(entry.getValue().getName())) {
+                throw new InvalidRequestException("Unknown type for the column " + entry.getKey());
+            }
             types.put(entry.getKey(), ProviderType.valueOf(entry.getValue().getName()));
         }
 

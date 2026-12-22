@@ -43,6 +43,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(value = "/api/feature/mask")
@@ -81,11 +82,17 @@ public class DataProtection {
 
         final Map<String, DataMaskingTarget> targets = new HashMap<>();
 
+        // ProviderType.valueOf registers every name it does not know: look names up without creating them, so that
+        // the caller cannot grow the registry of the whole service.
+        final Set<String> knownProviderNames = Arrays.stream(ProviderType.values()).map(ProviderType::name).collect(Collectors.toSet());
+
         fieldDescriptions.forEach((fieldName, value) -> {
             final String providerTypeName = value.getName();
             final ProviderType providerType;
             if (providerTypeName.isEmpty()) {
                 providerType = null;
+            } else if (!knownProviderNames.contains(providerTypeName)) {
+                throw new InvalidRequestException("Unknown masking provider: " + providerTypeName);
             } else {
                 providerType = ProviderType.valueOf(providerTypeName);
             }
