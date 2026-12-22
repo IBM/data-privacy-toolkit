@@ -40,5 +40,7 @@ This task compiles the project, runs all tests under `/src/test/java`, and produ
 
 ## Notes
 
-The Spark wrappers are built against Spark 3.5.x with Scala 2.13.
-The jar bundles all DPT dependencies but not Spark itself, which is expected to be provided by the cluster environment.
+`./gradlew shadowJar` produces the jar to hand to a cluster:
+`data-privacy-toolkit-spark-$VERSION-all.jar`. It bundles every dependency of the
+toolkit but not Spark itself, which is expected to be provided by the cluster
+environment.

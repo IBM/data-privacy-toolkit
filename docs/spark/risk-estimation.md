@@ -8,7 +8,7 @@ The executor requires the input path as well as the configuration file. It can b
 ```
 spark-submit \
 	--class com.ibm.research.drl.dpt.spark.risk.RiskEstimation \
-	dpt-spark-$VERSION-jar-with-dependencies.jar \
+	data-privacy-toolkit-spark-$VERSION-all.jar \
 	-i input_path \
 	-c risk_estiamtion_configuration.json \
 	-o report.json

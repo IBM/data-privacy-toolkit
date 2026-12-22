@@ -5,15 +5,10 @@ Refer to the [documentation](../docs/toolkit/README.md) for information about th
 
 ## Requirements
 
-The DPT library is a Java project, and it is currently being tested against the following releases:
-* AdoptOpenJDK Hotspot 11
-* AdoptOpenJDK Hotspot 17
-* Microsoft Build of OpenJDK 11
-* Microsoft Build of OpenJDK 17
-* Amazon Corretto Build of OpenJDK 11
-* Amazon Corretto Build of OpenJDK 17
-
-It currently builds using gradle version 8.0.2, offering gradle wrapper as a convenience tool.
+The DPT library is a Java project requiring **Java 21**, and is tested in the
+continuous integration against Eclipse Temurin, Microsoft Build of OpenJDK and
+Amazon Corretto. The Gradle wrapper is included, so no Gradle installation is
+needed.
 
 ## Building the project as self-contained jar
 
@@ -38,7 +33,7 @@ After having created the uberjar, it can be executed as follows:
 java -jar build/libs/data-privacy-toolkit-cli-${VERSION}-all.jar
 ```
 
-where `VERSION` is the current version of the project. At the moment of writing this value is set to `6.0.0-SNAPSHOT`.
+where `VERSION` is the current version of the project. At the moment of writing this value is set to `7.0.1-SNAPSHOT`.
 Refer to the `version` value in `build.gradle` for an updated reference.
 
 ### Note

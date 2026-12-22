@@ -6,7 +6,7 @@ It can be invoked as:
 ```
 spark-submit \
 	--class com.ibm.research.drl.dpt.spark.risk.TransactionUniqueness \
-	dpt-spark-$VERSION-jar-with-dependencies.jar \
+	data-privacy-toolkit-spark-$VERSION-all.jar \
 	-i test.csv \
 	-c uniqueness_configuration.json \
 	-o report.jsom

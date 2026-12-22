@@ -6,7 +6,7 @@ It can be invoked as:
 ```
 spark-submit \
 	--class com.ibm.research.drl.dpt.spark.anonymization.AnonymizationExecutor \
-	dpt-spark-$VERSION-jar-with-dependencies.jar \
+	data-privacy-toolkit-spark-$VERSION-all.jar \
 	-c anon_conf.json -a OLA -i test.csv -o anonymized_output -F TEXTFILE
 ```
 
