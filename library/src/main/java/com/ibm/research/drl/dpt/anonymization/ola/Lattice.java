@@ -24,6 +24,7 @@ import com.ibm.research.drl.dpt.anonymization.ColumnInformation;
 import com.ibm.research.drl.dpt.anonymization.ColumnType;
 
 import java.util.*;
+import java.util.function.BooleanSupplier;
 
 /**
  * OLA (Optimal Lattice Anonymization) lattice structure that organises generalization nodes
@@ -34,6 +35,7 @@ public class Lattice {
     private final int[] maxLevel;
     private final double suppressionRate;
     private final AnonymityChecker simpleAnonymityChecker;
+    private final BooleanSupplier cancellation;
 
     private Map<Integer, Set<LatticeNode>> lattice;
     private Map<LatticeNode, LatticeNode> allNodes;
@@ -342,6 +344,7 @@ public class Lattice {
         }
 
         for (final LatticeNode node : nodes) {
+            checkCancelled();
             Boolean isKAnonymous = node.getAnonymous();
             if (isKAnonymous == null) {
                 nodesChecked++;
@@ -366,12 +369,20 @@ public class Lattice {
         for (Integer level : levelsArray) {
             Set<LatticeNode> nodes = lattice.get(level);
             for (LatticeNode n : nodes) {
+                checkCancelled();
                 if (n.getAnonymous() == null) {
                     nodesChecked++;
                     boolean isKAnonymous = checkKAnonymity(n);
                     tagNodes(n, isKAnonymous);
                 }
             }
+        }
+    }
+
+    /** Aborts the search when the caller's cancellation condition fired or the thread was interrupted. */
+    private void checkCancelled() {
+        if (Thread.currentThread().isInterrupted() || (null != cancellation && cancellation.getAsBoolean())) {
+            throw new SearchCancelledException();
         }
     }
 
@@ -391,7 +402,22 @@ public class Lattice {
      * @param suppressionRate       the maximum allowed suppression rate
      */
     public Lattice(AnonymityChecker anonymityChecker, List<ColumnInformation> columnInformationList, double suppressionRate) {
+        this(anonymityChecker, columnInformationList, suppressionRate, null);
+    }
+
+    /**
+     * Constructs a Lattice that can be told to stop.
+     *
+     * @param anonymityChecker      the checker used to evaluate k-anonymity for a lattice node
+     * @param columnInformationList the list of column information entries
+     * @param suppressionRate       the maximum allowed suppression rate
+     * @param cancellation          when it returns true the search stops with {@link SearchCancelledException};
+     *                              may be null, in which case only an interruption of the running thread stops it
+     */
+    public Lattice(AnonymityChecker anonymityChecker, List<ColumnInformation> columnInformationList, double suppressionRate,
+                   BooleanSupplier cancellation) {
         this.suppressionRate = suppressionRate;
+        this.cancellation = cancellation;
 
         List<Integer> quasiColumns = AnonymizationUtils.getColumnsByType(columnInformationList, ColumnType.QUASI);
         int quasiIdentifiersLength = quasiColumns.size();

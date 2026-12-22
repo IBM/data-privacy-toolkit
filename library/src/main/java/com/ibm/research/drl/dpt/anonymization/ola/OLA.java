@@ -45,6 +45,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 /**
  * OLA (Optimal Lattice Anonymization) algorithm implementation.
@@ -53,6 +54,7 @@ public class OLA implements AnonymizationAlgorithm {
     /** Constructs an OLA algorithm instance. */
     public OLA() {}
     private IPVDataset original;
+    private BooleanSupplier cancellation;
     private double suppressionRate;
     private List<ColumnInformation> columnInformationList;
 
@@ -141,6 +143,18 @@ public class OLA implements AnonymizationAlgorithm {
     @Override
     public String getName() {
         return "OLA";
+    }
+
+    /**
+     * Sets the condition that stops the lattice search.
+     *
+     * @param cancellation when it returns true, the search stops with {@link SearchCancelledException};
+     *                     may be null, in which case only an interruption of the running thread stops it
+     * @return this
+     */
+    public OLA setCancellation(BooleanSupplier cancellation) {
+        this.cancellation = cancellation;
+        return this;
     }
 
     @Override
@@ -272,7 +286,7 @@ public class OLA implements AnonymizationAlgorithm {
             return original;
 
         AnonymityChecker anonymityChecker = new SimpleAnonymityChecker(original, this.columnInformationList, this.privacyConstraints);
-        lattice = new Lattice(anonymityChecker, this.columnInformationList, this.suppressionRate);
+        lattice = new Lattice(anonymityChecker, this.columnInformationList, this.suppressionRate, this.cancellation);
         lattice.explore();
 
 
@@ -282,6 +296,11 @@ public class OLA implements AnonymizationAlgorithm {
             bestNode = selectLowestLossOnLevel(kMinimalNodes);
         } else {
             throw new NoSuitableGeneralizationException();
+        }
+
+        // the generalization and the partitioning sweep the dataset again: do not start them when already cancelled
+        if (Thread.currentThread().isInterrupted() || (null != cancellation && cancellation.getAsBoolean())) {
+            throw new SearchCancelledException();
         }
 
         IPVDataset anonymized = DatasetGeneralizer.generalize(original, this.columnInformationList, bestNode.getValues());
