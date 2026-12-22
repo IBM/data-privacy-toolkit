@@ -8,7 +8,7 @@ A containerised version of the command line tool also exists, which nicely integ
 The tool requires an input and an output path, along with a configuration file. It can be invoked as follows:
 
 ```
-java -jar ibm-data-privacy-toolkit-cli.jar \
+java -jar data-privacy-toolkit-cli-$VERSION-all.jar \
 	-c config.json \
 	-i input.csv \
 	-o output.csv
@@ -57,7 +57,7 @@ The following values are supported for the tasks field:
 | [Vulnerability](vulnerability.md)                  |
 | [Anonymization](anonymization.md)                  |
 | [TransactionUniqueness](transaction_uniqueness.md) |
-| [Exploration](exploration.md)                      |
+| FreeTextDeID                                       |
 
 * *inputFormat*: Defines the input format.
 
@@ -93,14 +93,16 @@ The DPT Command-line toolkit is also available as a Docker container. In order t
 * *a config folder*, where a config.json file must be stored
 * *an output folder*: where dpt will store the output file(s) of the privacy task
 
-The image is available on IBM's internal Artifactory, and can be run as:
+The image is published to [quay.io](https://quay.io/repository/data_privacy_toolkit/cli)
+— every merge to `main` pushes a tag with the commit hash and moves `latest` —
+and can be run as:
 
 ```
 docker run \
   --mount type=bind,source=/absolute/path/to/input/folder/,target=/input/ \
   --mount type=bind,source=/absolute/path/to/config/folder/,target=/config/ \
   --mount type=bind,source=/absolute/path/to/output/folder/,target=/output/ \
-  res-drl-docker-local.artifactory.swg-devops.com/dpt/base-cli:latest
+  quay.io/data_privacy_toolkit/cli
 ```
 
 Where the three paths `/absolute/path/to/input/folder`, `/absolute/path/to/config/folder`, and `/absolute/path/to/output/folder` must be specified accordingly.
