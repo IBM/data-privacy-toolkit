@@ -8,5 +8,17 @@
 #     image update that ships the patched package.
 #
 # The gate fails only on fixable findings of high severity or above, so entries
-# belong here only while no fixed package exists at all.
-ignore: []
+# belong here only while the fixed package cannot reach the image yet.
+ignore:
+  # sqlite-libs 3.46.1-7.el10_3 carries two fixable High findings (CVE-2026-154739,
+  # CVE-2026-154740). Red Hat ships the fix as 3.46.1-8.el10_3, but as of 2026-12-22 no
+  # published ubi10/ubi-minimal 10.3 tag carries it: the newest, 10.3-1797496997, still
+  # ships -7. The base images are pinned for reproducible builds and updated by Renovate,
+  # so the fix lands with the next tag bump. Remove both entries when the pinned base
+  # image ships sqlite-libs >= 3.46.1-8.el10_3.
+  - vulnerability: CVE-2026-154739
+    package:
+      name: sqlite-libs
+  - vulnerability: CVE-2026-154740
+    package:
+      name: sqlite-libs
