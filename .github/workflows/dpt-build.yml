@@ -9,6 +9,8 @@ on:
     branches:
       - 'main'
 # Nothing here writes to the repository: the token only needs to read it.
+# The exception is the REST container image job, which also uploads code-scanning
+# results (SARIF) on pushes: its own job-level permissions say so.
 permissions:
   contents: read
 jobs:
@@ -165,6 +167,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       IMAGE_NAME: dpt-rest:test
+    # The SARIF upload step below needs to write code-scanning results; everything
+    # else in this job only reads. Pull requests from forks run read-only
+    # regardless, and the upload only happens on pushes.
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v7
       - name: Build image
@@ -191,6 +199,51 @@ jobs:
           curl -sf -o /dev/null http://127.0.0.1:8080/
           curl -sf -o /dev/null http://127.0.0.1:8080/datasets/simple.csv
           test "$(docker exec dpt-rest id -u)" != "0"
+      - name: Generate the SBOM of the image
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # 0.24.0
+        with:
+          image: ${{ env.IMAGE_NAME }}
+          output-file: sbom.spdx.json
+          # Uploaded by the step below, so that the retention is this repo's, not the action default.
+          upload-artifact: false
+      - name: Scan the image for vulnerabilities
+        # Grype, on the SBOM of the image just built: the gate fails on fixable
+        # findings of high severity or above. Findings that nobody can fix yet
+        # can be accepted one by one in .grype.yaml, with a reason and a
+        # removal condition.
+        id: vulnscan
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # 7.4.0
+        with:
+          sbom: sbom.spdx.json
+          only-fixed: true
+          fail-build: true
+          severity-cutoff: high
+          cache-db: true
+          # Pull requests print the human-readable table in the log; pushes to
+          # main also produce SARIF, uploaded to code scanning below.
+          output-format: ${{ github.event_name == 'push' && 'sarif' || 'table' }}
+      - name: Upload the scan results to code scanning
+        # Pushes only: pull requests from forks run with a read-only token.
+        if: always() && github.event_name == 'push' && steps.vulnscan.outputs.sarif != ''
+        uses: github/codeql-action/upload-sarif@8aad20d150bbac5944a9f9d289da16a4b0d87c1e # v4.36.2
+        with:
+          sarif_file: ${{ steps.vulnscan.outputs.sarif }}
+          category: rest-container-image
+      - name: Keep the SBOM
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rest-image-sbom
+          path: sbom.spdx.json
+          retention-days: 7
+      - name: Keep the scan report
+        # Empty on pull requests, where the table report goes to the job log instead.
+        if: always() && steps.vulnscan.outputs.sarif != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: rest-image-sarif
+          path: ${{ steps.vulnscan.outputs.sarif }}
+          retention-days: 7
       - name: Show the container log on failure
         if: failure()
         run: docker logs dpt-rest

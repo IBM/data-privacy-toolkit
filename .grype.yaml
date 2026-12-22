@@ -1,0 +1,12 @@
+# Grype reads this file when the CI scans the REST container image
+# (.github/workflows/dpt-build.yml, "REST container image" job): it is the only
+# place where a vulnerability finding may be silenced.
+#
+# Every entry needs a comment stating:
+#   - why the finding is acceptable, linking the advisory when there is one, and
+#   - when the entry can go away: a released fix, a vendor erratum, or a base
+#     image update that ships the patched package.
+#
+# The gate fails only on fixable findings of high severity or above, so entries
+# belong here only while no fixed package exists at all.
+ignore: []
