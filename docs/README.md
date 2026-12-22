@@ -2,7 +2,32 @@
 
 The IBM Data Privacy Toolkit (DPT) identifies the types of the fields of a data
 set, masks and anonymizes them, and measures the privacy risk and the utility
-loss of the result. The same functionality is available in four forms:
+loss of the result.
+
+## What the toolkit does
+
+Four capabilities, shared by every form of consumption:
+
+- **Type identification** works out the semantic type of every field — name,
+  phone number, e-mail address, ICD code, and thirty more — so that the user
+  does not have to. It is extensible: identifiers can be based on regular
+  expressions or on dictionaries.
+- **Masking** replaces the values of the fields with others that preserve
+  utility: a masked credit card number keeps its vendor, a masked city keeps
+  its country. Masking is *consistent* — the same input always yields the same
+  output, across runs and across fields — and *compound*: related fields are
+  masked together, so a masked city still matches its masked country, and a
+  masked date still matches the age it implies.
+- **Privacy risk assessment** finds the combinations of fields — the
+  *quasi-identifiers*, like age plus gender plus ZIP code — that appear too
+  rarely in the data set. A combination that appears twice leaves an attacker
+  two candidates, not a crowd.
+- **Anonymization** generalizes the quasi-identifiers — a ZIP code becomes a
+  region, an age becomes an age bracket — until a privacy constraint such as
+  *k-anonymity* is satisfied, and reports the information loss of every
+  candidate generalization so the trade-off can be chosen explicitly.
+
+## The four forms
 
 | Form | What you get | Documentation |
 |---|---|---|

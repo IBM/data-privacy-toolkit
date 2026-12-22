@@ -68,7 +68,7 @@ walkthrough, and the screenshots it keeps show what every page looks like.
 
 ## Where the details are
 
-The [module](https://github.com/IBM/data-privacy-toolkit/tree/main/rest)
-documents the endpoints the web UI uses — the risk and utility exploration,
-and the validation rules the masking configuration must satisfy — and how to
-run the UI smoke suite locally.
+The [endpoint reference](endpoints.md) documents every endpoint of the
+service: what it takes, what it answers, and how it rejects a bad request. The
+[module](https://github.com/IBM/data-privacy-toolkit/tree/main/rest) documents
+how to run the UI smoke suite locally.
