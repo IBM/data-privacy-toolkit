@@ -23,10 +23,6 @@ const NavBar = () => (
           </NavDropdown>
           <NavDropdown id='demos_drop_down' title={title('laptop', 'Demos')}>
             <NavDropdown.Item href='#/workflow/loading'>Data Protection Workflow</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href='#/dicomMasking' disabled>DICOM Masking</NavDropdown.Item>
-            <NavDropdown.Divider />
-            <NavDropdown.Item href='#/freetext' disabled>Free-text Pipeline</NavDropdown.Item>
           </NavDropdown>
         </Nav>
       </Navbar.Collapse>

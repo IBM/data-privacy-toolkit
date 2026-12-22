@@ -5,8 +5,6 @@ import anonymizationProviders from './anonymizationProviders'
 import informationLossMetrics from './informationLossMetrics'
 import hierarchies from './hierarchies'
 import workflow from './workflow'
-import dicom from './dicom'
-import freetext from './freetext'
 import alerts from './alerts'
 
 const reducers = {
@@ -17,8 +15,6 @@ const reducers = {
   informationLossMetrics,
   hierarchies,
   workflow,
-  dicom,
-  freetext,
   alerts
 }
 
