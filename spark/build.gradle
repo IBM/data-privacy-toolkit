@@ -20,6 +20,7 @@ plugins {
     id 'java'
     id 'idea'
     id 'eclipse'
+    id 'com.gradleup.shadow' version '9.6.1'
     id 'jacoco'
 }
 
@@ -79,8 +80,12 @@ dependencies {
     implementation "commons-cli:commons-cli:${commons_cli_version}"
     implementation "org.apache.commons:commons-csv:${commons_csv_version}"
 
-    implementation "org.apache.spark:spark-core_2.13:${spark_version}"
-    implementation "org.apache.spark:spark-sql_2.13:${spark_version}"
+    // Spark itself is provided by the cluster: compileOnly keeps it out of the shadow jar,
+    // and the tests carry it explicitly.
+    compileOnly "org.apache.spark:spark-core_2.13:${spark_version}"
+    compileOnly "org.apache.spark:spark-sql_2.13:${spark_version}"
+    testImplementation "org.apache.spark:spark-core_2.13:${spark_version}"
+    testImplementation "org.apache.spark:spark-sql_2.13:${spark_version}"
 
     implementation "org.apache.commons:commons-text:${commons_text_version}"
     testImplementation "org.apache.logging.log4j:log4j-core:${log4j2_version}"
@@ -96,6 +101,13 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// The jar the documentation tells to hand to spark-submit: the wrappers together with the DPT
+// dependencies, so that the cluster needs nothing but Spark itself. The entry point is chosen
+// with spark-submit's --class, so the manifest carries no Main-Class.
+shadowJar {
+    zip64 true
 }
 
 test {
