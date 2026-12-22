@@ -47,8 +47,13 @@ public class IntervalGenerator {
 
         for (int i = 0; i < numberOfRows; i++) {
             List<String> row = dataset.getRow(i);
-            Long v = Long.valueOf(row.get(columnIndex));
-            longs.add(v);
+            String value = row.get(columnIndex);
+            try {
+                longs.add(Long.valueOf(value));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Column " + columnIndex + " is expected to hold numbers, but row "
+                        + i + " holds '" + value + "'", e);
+            }
         }
 
         longs.sort(null);
