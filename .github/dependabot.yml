@@ -1,31 +1,7 @@
+# Version updates are consolidated on Renovate (renovate.json, dashboard in issue
+# #283), which also maintains the npm lockfiles, the container image tags and the
+# UI smoke test image: the two bots kept proposing the same Gradle bumps. Dependabot
+# keeps running for what this file does not configure, security alerts and security
+# update pull requests, which live in the repository settings.
 version: 2
-
-updates:
-  - package-ecosystem: "gradle"
-    directory: "/library"
-    schedule:
-      interval: "weekly"
-    target-branch: "main"
-    labels:
-      - "library dependencies"
-  - package-ecosystem: "gradle"
-    directory: "/docker"
-    schedule:
-      interval: "weekly"
-    target-branch: "main"
-    labels:
-      - "toolkit dependencies"
-#  - package-ecosystem: "docker"
-#    directory: "/docker"
-#    schedule:
-#      interval: "weekly"
-#    target-branch: "main"
-#    labels:
-#      - "docker dependencies"
-#  - package-ecosystem: "gradle"
-#    directory: "/spark"
-#    schedule:
-#      interval: "weekly"
-#    target-branch: "main"
-#    labels:
-#      - "spark dependencies"
+updates: []
