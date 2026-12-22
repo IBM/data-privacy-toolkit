@@ -19,8 +19,7 @@ class ProtectDataset extends Component {
     super(props)
 
     this.state = {
-      useCompound: false,
-      useGlobalDiffPriv: false
+      useCompound: false
     }
   }
 
@@ -49,7 +48,7 @@ class ProtectDataset extends Component {
             <button
               type='button'
               className='btn btn-primary' onClick={event => {
-                this.props.protectDataset(this.props.dataset, this.props.hasHeader, this.state.useCompound, this.props.direct, this.props.headers, this.props.configuration, this.state.useGlobalDiffPriv)
+                this.props.protectDataset(this.props.dataset, this.props.hasHeader, this.state.useCompound, this.props.direct, this.props.headers, this.props.configuration)
               }}
             ><Icon name='lock-fill' /> Protect
             </button>
@@ -123,8 +122,8 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => {
   return {
-    protectDataset: (data, hasHeader, useCompound, direct, types, configuration, useGlobalDiffPriv) => {
-      dispatch(protectDataset(data, hasHeader, useCompound, direct, types, configuration, useGlobalDiffPriv))
+    protectDataset: (data, hasHeader, useCompound, direct, types, configuration) => {
+      dispatch(protectDataset(data, hasHeader, useCompound, direct, types, configuration))
     },
     getMaskingProviders: () => {
       dispatch(getMaskingProvidersIfNeeded())

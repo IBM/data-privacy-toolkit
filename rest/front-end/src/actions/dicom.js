@@ -46,13 +46,13 @@ export function maskDicomFile (file) {
       dispatch(requestMasking())
       post('api/feature/dicom/mask', 'Unable to mask the file', 'arrayBuffer', file, TIMEOUT.long)
         .then(data => {
-          dispatch(notifyDicomFileMasked(data))
+          dispatch(notifyDicomFileMasked())
 
           loadImage(dispatch, data, storeMaskedDicomImage)
           loadAttributes(dispatch, data, storeMaskedDicomAttributes)
         }).catch(error => {
           dispatch(reportError(error))
-          dispatch(notifyDicomFileMasked(undefined))
+          dispatch(notifyDicomFileMasked())
         })
     }
   }

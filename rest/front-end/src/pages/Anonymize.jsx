@@ -96,8 +96,7 @@ class Anonymize extends Component {
                   lossMetric: this.state.selectedMetric,
                   k: this.state.k,
                   suppressionRate: this.state.suppression,
-                  algorithmName: this.state.selectedAlgorithm,
-                  epsilon: this.state.epsilon
+                  algorithmName: this.state.selectedAlgorithm
                 }
                 this.props.anonymizeData(
                   this.props.protected, this.props.hasHeader, Array.from(this.props.kQuasi), Array.from(this.props.eQuasi), Array.from(this.props.sensitive), this.props.headers, options
