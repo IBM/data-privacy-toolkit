@@ -8,9 +8,8 @@ on:
   pull_request:
     branches:
       - 'main'
-# The coverage report goes to the summary of the run: posting it as a pull request comment would
-# need pull-requests: write, which runs triggered by a pull request from a fork cannot be granted
-# — and those are the norm here — so requesting it fails the whole run at startup.
+# Nothing here writes to the repository or the pull request: the token only needs to read it,
+# and the coverage report lands in the summary of the run.
 permissions:
   contents: read
 jobs:
@@ -40,24 +39,46 @@ jobs:
       - name: Run Coverage for Spark
         working-directory: ./spark
         run: ./gradlew testCoverage --no-daemon
-      - name: Add coverage to PR
-        id: jacoco
-        uses: madrapps/jacoco-report@e51ce1f46f7f8b5331593f935e59cbaf44b84920 # v1.8
-        with:
-          paths: ${{ github.workspace }}/library/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/docker/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/rest/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/spark/build/reports/jacoco/testCoverage/testCoverage.xml
-          token: ${{ secrets.GITHUB_TOKEN }}
-          comment-type: summary
-          min-coverage-overall: 60
-          min-coverage-changed-files: 70
-      - name: Enforce the overall coverage threshold
-        # The thresholds of the report only color its comment: this is the gate. Only the overall
-        # coverage is enforced for now — the Spark module sits around 25%, so a changed-files
+      - name: Report and enforce the coverage
+        # No third-party action reads the reports: the organization allowlist does not admit one
+        # for this, and the jacoco XML files are all the numbers need. The gate is the overall
+        # instruction coverage — the Spark module sits around 25%, so a per-file or per-module
         # threshold would fail every pull request that touches it; raise that module first, then
-        # enforce the changed files too.
+        # tighten the gate too.
         run: |
-          coverage="${{ steps.jacoco.outputs.coverage-overall }}"
-          echo "Overall coverage: ${coverage}%"
-          if awk -v c="$coverage" 'BEGIN { exit !(c < 60) }'; then
-            echo "::error::The overall coverage ${coverage}% is below the 60% threshold"
-            exit 1
-          fi
+          python3 - "$GITHUB_STEP_SUMMARY" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          threshold = 60.0
+          modules = ('library', 'docker', 'rest', 'spark')
+
+          rows = []
+          missed = covered = 0
+          for module in modules:
+              report = Path(module) / 'build' / 'reports' / 'jacoco' / 'testCoverage' / 'testCoverage.xml'
+              for counter in ET.parse(report).getroot().findall('counter'):
+                  if counter.get('type') == 'INSTRUCTION':
+                      module_missed = int(counter.get('missed'))
+                      module_covered = int(counter.get('covered'))
+                      rows.append((module, module_missed, module_covered))
+                      missed += module_missed
+                      covered += module_covered
+
+          overall = 100.0 * covered / (missed + covered)
+
+          lines = ['# Coverage', '', '| Module | Instruction coverage |', '|---|---|']
+          for module, module_missed, module_covered in rows:
+              lines.append(f'| {module} | {100.0 * module_covered / (module_missed + module_covered):.1f}% |')
+          lines.append(f'| **overall** | **{overall:.1f}%** |')
+          report = '\n'.join(lines)
+
+          print(report)
+          if len(sys.argv) > 1 and sys.argv[1]:
+              Path(sys.argv[1]).write_text(report + '\n')
+
+          if overall < threshold:
+              print(f'::error::The overall coverage {overall:.1f}% is below the {threshold:.0f}% threshold')
+              sys.exit(1)
+          PY
