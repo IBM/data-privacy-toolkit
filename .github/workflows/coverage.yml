@@ -33,11 +33,17 @@ jobs:
       - name: Run Coverage for Toolkit
         working-directory: ./docker
         run: ./gradlew testCoverage --no-daemon
+      - name: Run Coverage for REST
+        working-directory: ./rest
+        run: ./gradlew testCoverage --no-daemon
+      - name: Run Coverage for Spark
+        working-directory: ./spark
+        run: ./gradlew testCoverage --no-daemon
       - name: Add coverage to PR
         id: jacoco
         uses: madrapps/jacoco-report@v1.8
         with:
-          paths: ${{ github.workspace }}/library/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/docker/build/reports/jacoco/testCoverage/testCoverage.xml
+          paths: ${{ github.workspace }}/library/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/docker/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/rest/build/reports/jacoco/testCoverage/testCoverage.xml,${{ github.workspace }}/spark/build/reports/jacoco/testCoverage/testCoverage.xml
           token: ${{ secrets.GITHUB_TOKEN }}
           min-coverage-overall: 60
           min-coverage-changed-files: 70
