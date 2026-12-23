@@ -19,7 +19,7 @@ REST="$(dirname "$HERE")"
 APP_PORT="${APP_PORT:-18080}"
 CDP_PORT="${CDP_PORT:-19222}"
 # Pinned to a published tag and updated by pull request (Renovate), same as the rest/Dockerfile stages.
-NODE_IMAGE="${NODE_IMAGE:-registry.access.redhat.com/ubi10/nodejs-24-minimal:10.3-1797830303}"
+NODE_IMAGE="${NODE_IMAGE:-registry.access.redhat.com/ubi10/nodejs-24-minimal:10.3-1797984641}"
 
 WORK="$(mktemp -d)"
 PIDS=()
