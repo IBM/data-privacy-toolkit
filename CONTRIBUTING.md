@@ -66,13 +66,19 @@ request and points at the commits that miss it.
 Every pull request builds every module on three JDK distributions, runs the
 tests, lints and builds the web UI, and builds the REST container image, starts
 it hardened and checks that it answers. The code is also analyzed by CodeQL,
-and one check deserves to be known before it surprises you:
+and two checks deserve to be known before they surprise you:
 
 **The vulnerability gate** scans the REST container image and fails on fixable
 findings of high severity or above. The usual fix is to update the dependency
 that carries them; when nobody can fix a finding yet, it can be accepted in
 [`.grype.yaml`](.grype.yaml) with a comment saying why it is acceptable and when
 the entry can go away.
+
+**The coverage gate** measures the instruction coverage of every module and
+fails when the overall figure drops below 60%; the report is in the summary of
+the coverage run. Only the overall figure is enforced for now, because the
+Spark module sits far below the others and a per-file threshold would fail
+every change that touches it.
 
 None of the checks needs credentials, so they run the same way on pull requests
 from forks.
