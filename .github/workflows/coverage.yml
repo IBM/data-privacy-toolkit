@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - 'main'
+  workflow_dispatch:
 # Nothing here writes to the repository or the pull request: the token only needs to read it,
 # and the coverage report lands in the summary of the run.
 permissions:
@@ -16,6 +17,9 @@ jobs:
   coverage:
     name: Coverage
     runs-on: ubuntu-latest
+    # Four Gradle test suites: the successful runs take around twenty-five minutes, and a hung one
+    # should not burn six hours of runner time.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: Setup Java
@@ -54,24 +58,27 @@ jobs:
           threshold = 60.0
           modules = ('library', 'docker', 'rest', 'spark')
 
+          def percentage(missed, covered):
+              return 100.0 * covered / (missed + covered) if missed + covered else 100.0
+
           rows = []
-          missed = covered = 0
+          totals = {'INSTRUCTION': [0, 0], 'LINE': [0, 0]}
           for module in modules:
               report = Path(module) / 'build' / 'reports' / 'jacoco' / 'testCoverage' / 'testCoverage.xml'
-              for counter in ET.parse(report).getroot().findall('counter'):
-                  if counter.get('type') == 'INSTRUCTION':
-                      module_missed = int(counter.get('missed'))
-                      module_covered = int(counter.get('covered'))
-                      rows.append((module, module_missed, module_covered))
-                      missed += module_missed
-                      covered += module_covered
+              counters = {c.get('type'): (int(c.get('missed')), int(c.get('covered')))
+                          for c in ET.parse(report).getroot().findall('counter')}
+              rows.append((module, counters.get('INSTRUCTION', (0, 0)), counters.get('LINE', (0, 0))))
+              for kind in totals:
+                  if kind in counters:
+                      totals[kind][0] += counters[kind][0]
+                      totals[kind][1] += counters[kind][1]
 
-          overall = 100.0 * covered / (missed + covered)
+          overall = percentage(*totals['INSTRUCTION'])
 
-          lines = ['# Coverage', '', '| Module | Instruction coverage |', '|---|---|']
-          for module, module_missed, module_covered in rows:
-              lines.append(f'| {module} | {100.0 * module_covered / (module_missed + module_covered):.1f}% |')
-          lines.append(f'| **overall** | **{overall:.1f}%** |')
+          lines = ['# Coverage', '', '| Module | Instruction | Lines |', '|---|---|---|']
+          for module, instruction, line in rows:
+              lines.append(f'| {module} | {percentage(*instruction):.1f}% | {percentage(*line):.1f}% |')
+          lines.append(f'| **overall** | **{overall:.1f}%** | **{percentage(*totals["LINE"]):.1f}%** |')
           report = '\n'.join(lines)
 
           print(report)
