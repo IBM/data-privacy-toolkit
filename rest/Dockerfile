@@ -40,7 +40,7 @@ RUN cd rest && ./gradlew bootJar --no-daemon
 #     --cap-drop=ALL --security-opt=no-new-privileges \
 #     --memory=1g --pids-limit=256 \
 #     dpt-rest
-FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3-1797496997
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.3-1797938795
 
 LABEL authors="Marco Simioni <marco.simioni@ibm.com>, Stefano Braghin <stefanob@ie.ibm.com>"
 
