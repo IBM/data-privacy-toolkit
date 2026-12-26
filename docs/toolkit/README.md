@@ -1,4 +1,6 @@
-## Data Privacy Toolkit Command-line
+[Documentation](../README.md) › Command-line toolkit
+
+# Command-line toolkit
 
 **DPT Command-line Toolkit** is a command line tool exposing the DPT Java library functionality in a more user-friendly manner.
 The toolkit is packaged together with its dependencies so there is no requirement for additional configuration of classpath or internet connection to artifact repositories.
@@ -19,14 +21,14 @@ Where the parameters can be described as follows:
 | Parameter         | Description                                                                                                                                              |
 |-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | -i,--input <arg>  | Path to the input file(s). This can be the path to a specific file, or the path to a folder which contains multiple files or subfolders to be processed. |
-| -c,--config <arg> | Path to a JSON or YAML configuration file. See below section.                                                                                            |
+| -c,--config <arg> | Path to a JSON or YAML configuration file. See [Writing the configuration file](#writing-the-configuration-file).                                         |
 | -o,--output <arg> | Path to the desired output file(s). This can be the path to a specific file, or the path to a folder which will contain multiple files or subfolders.    |
 
 
 ## Writing the configuration file
 
 The tool requires a configuration file in order to understand the input format and to control the task behavior.
-For the reminded of this documentation, we will present only the JSON version of the configuration files. A direct translation to YAML is also possible.
+For the remainder of this documentation, we will present only the JSON version of the configuration files. A direct translation to YAML is also possible.
 
 The skeleton of a configuration for all the available tasks is:
 
@@ -81,13 +83,13 @@ The following options are supported:
 
 * For CSV inputFormat: `quoteChar`, `delimiter`, `hasHeader`, and `trimFields`
 
-* *taskOptions*: (require) defines options that are specific to the chosen privacy task.
+* *taskOptions*: (required) defines options that are specific to the chosen privacy task.
 
-Please refer to the appropriate documentation on the left menu for a description of each specific task options.
+Each task page linked above describes its own task options.
 
-## DPT Command-line Toolkit Docker Container
+## Running the container image
 
-The DPT Command-line toolkit is also available as a Docker container. In order to run it, 3 folders must be prepared beforehand:
+The DPT Command-line toolkit is also available as a Docker container. In order to run it, three folders must be prepared beforehand:
 
 * *an input folder*, where the input file(s) must be stored
 * *a config folder*, where a config.json file must be stored
@@ -106,6 +108,18 @@ docker run \
 ```
 
 Where the three paths `/absolute/path/to/input/folder`, `/absolute/path/to/config/folder`, and `/absolute/path/to/output/folder` must be specified accordingly.
+
+A fourth volume can be mounted at `/consistency` to persist the mappings
+created by the consistency features of the toolkit across runs:
+
+```
+docker run \
+  --mount type=bind,source=/absolute/path/to/input/folder/,target=/input/ \
+  --mount type=bind,source=/absolute/path/to/config/folder/,target=/config/ \
+  --mount type=bind,source=/absolute/path/to/output/folder/,target=/output/ \
+  --mount type=bind,source=/absolute/path/to/consistency/folder/,target=/consistency/ \
+  quay.io/data_privacy_toolkit/cli
+```
 
 Upon completion, the output file(s) of the privacy task will be available in the provided output folder.
 

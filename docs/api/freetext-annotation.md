@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [Java API](README.md) › Free-text annotation
+
 # Annotation of documents
 
 

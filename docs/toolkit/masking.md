@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [Command-line toolkit](README.md) › Masking
+
 # Masking Task
 
 This task takes care of masking each input file and producing a masked version of it.
@@ -12,7 +14,7 @@ The `taskConfiguration` field for this task accepts the following structure:
           "Column 1": "NUMBERVARIANCE"
         },
         "predefinedRelationships": {
-        	// predifined relationship, if any
+        	// predefined relationship, if any
         },
         "maskingProvidersConfig": {
         	"_fields": {
@@ -46,7 +48,7 @@ In the example above, the masked result of `f2` column will be saved to the same
 
 This way, the masked values of `f2` will be saved to column `f4`.
 
-`predefinedRelationships` include the relationships between fields. See section below for more details. If there are no relationships, the field can be ommitted or set to `null`.
+`predefinedRelationships` include the relationships between fields. See section below for more details. If there are no relationships, the field can be omitted or set to `null`.
 
 ## Available masking providers
 
@@ -133,7 +135,7 @@ The list of available masking providers is the following:
 |YOB|Replaces the year of birth|
 |ZIPCODE|Replaces the ZIP codes|
 
-Each masking provider has a set of configuration options to tailor the behavior according to user's needs. References of the available options is in the [live demo (accessible ONLY from IBM network)](http://irihost01.sl.cloud9.ibm.com:8082/#/configuration)
+Each masking provider has a set of configuration options to tailor the behavior according to user's needs. The [masking provider reference](../api/masking.md#masklist) lists the options and system defaults of every provider.
 
 ### Configuration options for the masking providers
 
@@ -259,7 +261,7 @@ Each relationship is an object. An example relationship is shown below:
 }
 ```
 
-The key of the `predifinedRelationship` map is the name of the fied for which the relationship is about.
+The key of the `predefinedRelationship` map is the name of the field the relationship is about.
 
 The value of each key is a structured as follows:
 * `valueClass` , this can be `TEXT`, `DATE`

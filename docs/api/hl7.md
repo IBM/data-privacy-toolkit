@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [Java API](README.md) › HL7
+
 # HL7 masking
 
 
@@ -7,7 +9,7 @@ Let's assume that the de-identification rule says that we need to hash the
 
 The notation of the element paths is based on the xref path defined here: [Terser documentation](https://hapifhir.github.io/hapi-hl7v2/base/apidocs/ca/uhn/hl7v2/util/Terser.html)
 
-In the `toBeMasked` field, we create an entry with the key being the element path and the value being the masking provider we want to use for this elemement. 
+In the `toBeMasked` field, we create an entry with the key being the element path and the value being the masking provider we want to use for this element. 
 
 ```json
 {

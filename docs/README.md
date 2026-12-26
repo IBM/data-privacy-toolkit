@@ -45,3 +45,49 @@ take a configuration file, the configuration files used by the tests are the
 most current examples: see the test resources of the
 [toolkit](https://github.com/IBM/data-privacy-toolkit/tree/main/docker/src/test/resources)
 and of the [Spark wrappers](https://github.com/IBM/data-privacy-toolkit/tree/main/spark/src/test/resources).
+
+## Documentation map
+
+### Java API
+
+| Page | What it covers |
+|---|---|
+| [Identification](api/identification.md) | detecting the semantic type of values and of the fields of a data set |
+| [Masking](api/masking.md) | masking single values and named fields, the masking configuration, and the reference of every masking provider |
+| [Anonymization](api/anonymization.md) | generalization hierarchies, privacy constraints, and the anonymization algorithms |
+| [Vulnerability detection](api/vulnerability.md) | finding the combinations of fields that violate a privacy model |
+| [Localization](api/localization.md) | registering localized dictionaries and resource files |
+| [HL7](api/hl7.md) | masking HL7 v2 messages |
+| [FHIR](api/fhir.md) | masking FHIR resources |
+| [Free-text annotation](api/freetext-annotation.md) | annotating documents with the pre-defined entity types |
+| [Free-text de-identification API](api/freetext-api.md) | the annotation pipeline, its configuration, and the pluggable annotators |
+
+### Command-line toolkit
+
+| Page | What it covers |
+|---|---|
+| [Overview](toolkit/README.md) | invoking the jar, the configuration file, and the container image |
+| [Identification](toolkit/identification.md) | the identification task and its report |
+| [Masking](toolkit/masking.md) | the masking task, its providers, and the predefined relationships |
+| [Vulnerability assessment](toolkit/vulnerability.md) | the vulnerability assessment task |
+| [Anonymization](toolkit/anonymization.md) | the anonymization task, its constraints, and the information loss metrics |
+| [Transaction uniqueness](toolkit/transaction_uniqueness.md) | the transaction uniqueness task |
+
+### Spark wrappers
+
+| Page | What it covers |
+|---|---|
+| [Overview](spark/README.md) | building the wrappers and running a task on a cluster |
+| [Identification](spark/identification.md) | the identification executor and its configuration |
+| [Masking](spark/masking.md) | the masking executor, the supported formats, and its configuration |
+| [Vulnerability detection](spark/vulnerability.md) | the vulnerability detection executor |
+| [Risk estimation](spark/risk-estimation.md) | the risk estimation executor |
+| [Anonymization](spark/anonymization.md) | the anonymization executor and its configuration |
+| [Transaction uniqueness](spark/transaction-uniqueness.md) | the transaction uniqueness executor |
+
+### REST service and web UI
+
+| Page | What it covers |
+|---|---|
+| [Overview](rest/README.md) | running the demo and a walkthrough of the web UI |
+| [Endpoint reference](rest/endpoints.md) | every endpoint, its parameters, and its answers |
