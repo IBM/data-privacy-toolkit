@@ -115,7 +115,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
     private Map<String, List<Identifier>> buildBlackListIdentifierBased(JsonNode blacklist) {
         final Map<String, List<Identifier>> map = new HashMap<>();
 
-        blacklist.fields().forEachRemaining( entry -> {
+        blacklist.properties().forEach( entry -> {
             final String providerType = entry.getKey();
             final List<Identifier> identifierList = new ArrayList<>();
 
@@ -138,7 +138,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
         if (identifiers.isObject()) {
             List<NLPAnnotator> identifiersFromConfiguration = new ArrayList<>();
 
-            identifiers.fields().forEachRemaining( identifier -> {
+            identifiers.properties().forEach( identifier -> {
 
                 try {
                     Class<?> classReference =  Class.forName(identifier.getKey());
@@ -183,7 +183,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
 
         Map<String, Map<String, Double>> weightsMap = new HashMap<>();
 
-        weights.fields().forEachRemaining((entry) -> {
+        weights.properties().forEach((entry) -> {
             String annotatorName = entry.getKey();
             if (isNotValidName(annotatorName)) {
                 throw new RuntimeException("Invalid annotator name: " + annotatorName);
@@ -209,7 +209,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
 
         Map<String, Double> weights = new HashMap<>();
 
-        annotatorWeights.fields().forEachRemaining((entry) -> {
+        annotatorWeights.properties().forEach((entry) -> {
             String type = entry.getKey();
             double weight = entry.getValue().asDouble(1.0);
 
@@ -241,7 +241,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
     private Map<String, Set<String>> extractUnreliableSources(JsonNode configuration) {
         Map<String,Set<String>> unreliable = new HashMap<>();
 
-        configuration.fields().forEachRemaining(field -> {
+        configuration.properties().forEach(field -> {
             String annotatorName = field.getKey();
 
             if (isNotValidName(annotatorName)) {
@@ -929,7 +929,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
     private Map<String, Set<String>> buildBlacklist(JsonNode configuration) {
         final Map<String, Set<String>> map = new HashMap<>();
 
-        configuration.fields().forEachRemaining( entry -> {
+        configuration.properties().forEach( entry -> {
             final String providerType = entry.getKey();
             final Set<String> vals = new HashSet<>();
 
@@ -967,7 +967,7 @@ public class ComplexFreeTextAnnotator extends AbstractNLPAnnotator {
 
         configuration.elements().forEachRemaining( element -> {
             if (element.isObject()) {
-                element.fields().forEachRemaining( field -> {
+                element.properties().forEach( field -> {
                     String name = field.getKey();
                     Set<String> exceptions = new HashSet<>();
 

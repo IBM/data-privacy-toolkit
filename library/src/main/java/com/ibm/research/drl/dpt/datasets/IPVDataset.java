@@ -369,7 +369,7 @@ public class IPVDataset implements Iterable<List<String>> {
 
         
 
-        try (CSVPrinter printer = new CSVPrinter(writer, formatBuilder.build())) {
+        try (CSVPrinter printer = new CSVPrinter(writer, formatBuilder.get())) {
             printer.printRecords(this);
         } catch (IOException e) {
             logger.error("Error creating writer", e);

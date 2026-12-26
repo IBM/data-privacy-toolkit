@@ -463,12 +463,17 @@ public final class DefaultMaskingConfiguration implements MaskingConfiguration, 
         return this.name;
     }
 
-    @Override
-    @Deprecated
-    public Object getValue(String key) {
+    /** What the deprecated {@link #getValue(String)} reads, without going through it. */
+    private Object optionValue(String key) {
         if (optionMap.containsKey(key))
             return optionMap.get(key).getValue();
         return null;
+    }
+
+    @Override
+    @Deprecated
+    public Object getValue(String key) {
+        return optionValue(key);
     }
 
     @Override
@@ -486,7 +491,7 @@ public final class DefaultMaskingConfiguration implements MaskingConfiguration, 
 
     @Override
     public int getIntValue(String key) {
-        Object value = getValue(key);
+        Object value = optionValue(key);
 
         if (value instanceof Number v) {
             return v.intValue();
@@ -497,7 +502,7 @@ public final class DefaultMaskingConfiguration implements MaskingConfiguration, 
 
     @Override
     public double getDoubleValue(String key) {
-        Object value = getValue(key);
+        Object value = optionValue(key);
 
         if (value instanceof Number v) {
             return v.doubleValue();

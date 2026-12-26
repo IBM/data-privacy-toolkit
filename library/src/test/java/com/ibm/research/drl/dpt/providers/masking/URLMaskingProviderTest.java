@@ -27,6 +27,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.util.Collections;
 
@@ -37,8 +38,8 @@ public class URLMaskingProviderTest {
     URLIdentifier identifier = new URLIdentifier();
 
     public boolean URLsMatch(String u1, String u2) throws MalformedURLException{
-        URL url1 = new URL(u1);
-        URL url2 = new URL(u2);
+        URL url1 = URI.create(u1).toURL();
+        URL url2 = URI.create(u2).toURL();
 
         String userinfo1 = url1.getUserInfo();
         String userinfo2 = url2.getUserInfo();
@@ -92,7 +93,7 @@ public class URLMaskingProviderTest {
 
         assertFalse(URLsMatch(url, maskedResult));
         assertTrue(identifier.isOfThisType(maskedResult));
-        String host = new URL(maskedResult).getHost();
+        String host = URI.create(maskedResult).toURL().getHost();
         assertTrue(ipAddressIdentifier.isIPv4(host));
     }
 
@@ -104,7 +105,7 @@ public class URLMaskingProviderTest {
         String url = "http://[1::4:5:6:7:8]:100/";
         String maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
-        String host = new URL(maskedResult).getHost();
+        String host = URI.create(maskedResult).toURL().getHost();
         assertEquals('[', host.charAt(0));
         assertEquals(']', host.charAt(host.length() - 1));
         assertTrue(ipAddressIdentifier.isIPv6(host.substring(1, host.length()-1)));
@@ -125,9 +126,9 @@ public class URLMaskingProviderTest {
         for (int i = 0; i < 100; i++) {
             String maskedResult = urlMaskingProvider.mask(url);
             assertTrue(identifier.isOfThisType(maskedResult));
-            assertNotEquals("www.nba.com", new URL(maskedResult).getHost());
-            assertFalse(new URL(maskedResult).getHost().startsWith("www.nba."));
-            assertFalse(new URL(maskedResult).getHost().endsWith("nba.com"));
+            assertNotEquals("www.nba.com", URI.create(maskedResult).toURL().getHost());
+            assertFalse(URI.create(maskedResult).toURL().getHost().startsWith("www.nba."));
+            assertFalse(URI.create(maskedResult).toURL().getHost().endsWith("nba.com"));
             if (!maskedResult.endsWith(".com")) {
                 domainOK++;
             }
@@ -140,9 +141,9 @@ public class URLMaskingProviderTest {
         for (int i = 0; i < 100; i++) {
             String maskedResult = urlMaskingProvider.mask(url);
             assertTrue(identifier.isOfThisType(maskedResult));
-            assertNotEquals("www.nba.co.uk", new URL(maskedResult).getHost());
-            assertFalse(new URL(maskedResult).getHost().startsWith("www.nba."));
-            assertFalse(new URL(maskedResult).getHost().endsWith("nba.co.uk"));
+            assertNotEquals("www.nba.co.uk", URI.create(maskedResult).toURL().getHost());
+            assertFalse(URI.create(maskedResult).toURL().getHost().startsWith("www.nba."));
+            assertFalse(URI.create(maskedResult).toURL().getHost().endsWith("nba.co.uk"));
             if (!maskedResult.endsWith(".co.uk")) {
                 domainOK++;
             }
@@ -162,12 +163,12 @@ public class URLMaskingProviderTest {
         String url = "http://www.nba.com";
         String maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
-        assertTrue(new URL(maskedResult).getHost().endsWith(".com"));
+        assertTrue(URI.create(maskedResult).toURL().getHost().endsWith(".com"));
 
         url = "http://www.nba.co.uk";
         maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
-        assertTrue(new URL(maskedResult).getHost().endsWith(".co.uk"));
+        assertTrue(URI.create(maskedResult).toURL().getHost().endsWith(".co.uk"));
     }
 
     @Test
@@ -181,8 +182,8 @@ public class URLMaskingProviderTest {
         String url = "http://www.nba.com";
         String maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
-        assertTrue(new URL(maskedResult).getHost().endsWith(".nba.com"));
-        assertNotEquals("www.nba.com", new URL(maskedResult).getHost());
+        assertTrue(URI.create(maskedResult).toURL().getHost().endsWith(".nba.com"));
+        assertNotEquals("www.nba.com", URI.create(maskedResult).toURL().getHost());
     }
 
     @Test
@@ -195,7 +196,7 @@ public class URLMaskingProviderTest {
         String url = "http://www.nba.com";
         String maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
-        assertEquals("www.nba.com", new URL(maskedResult).getHost());
+        assertEquals("www.nba.com", URI.create(maskedResult).toURL().getHost());
     }
 
     @Test
@@ -208,8 +209,8 @@ public class URLMaskingProviderTest {
         String maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
 
-        String originalUserInfo = new URL(url).getUserInfo();
-        String maskedUserInfo = new URL(maskedResult).getUserInfo();
+        String originalUserInfo = URI.create(url).toURL().getUserInfo();
+        String maskedUserInfo = URI.create(maskedResult).toURL().getUserInfo();
         assertNotEquals(originalUserInfo, maskedUserInfo);
         assertNotNull(maskedUserInfo);
         assertEquals(2, maskedUserInfo.split(":").length);
@@ -221,8 +222,8 @@ public class URLMaskingProviderTest {
         maskedResult = urlMaskingProvider.mask(url);
         assertTrue(identifier.isOfThisType(maskedResult));
 
-        originalUserInfo = new URL(url).getUserInfo();
-        maskedUserInfo = new URL(maskedResult).getUserInfo();
+        originalUserInfo = URI.create(url).toURL().getUserInfo();
+        maskedUserInfo = URI.create(maskedResult).toURL().getUserInfo();
         assertEquals(1, maskedUserInfo.split(":").length);
         assertNotEquals(maskedUserInfo.split(":")[0], originalUserInfo.split(":")[0]);
     }
@@ -237,8 +238,8 @@ public class URLMaskingProviderTest {
         MaskingProvider urlMaskingProvider = new URLMaskingProvider(configuration, new MaskingProviderFactory(new ConfigurationManager(), Collections.emptyMap()));
         String url = "http://user1:pass1@www.nba.com";
         String maskedResult = urlMaskingProvider.mask(url);
-        String originalUserInfo = new URL(url).getUserInfo();
-        String maskedUserInfo = new URL(maskedResult).getUserInfo();
+        String originalUserInfo = URI.create(url).toURL().getUserInfo();
+        String maskedUserInfo = URI.create(maskedResult).toURL().getUserInfo();
         assertEquals(originalUserInfo, maskedUserInfo);
     }
 
@@ -251,9 +252,9 @@ public class URLMaskingProviderTest {
         MaskingProvider urlMaskingProvider = new URLMaskingProvider(configuration, new MaskingProviderFactory(new ConfigurationManager(), Collections.emptyMap()));
         String url = "http://www.nba.com";
         String maskedResult = urlMaskingProvider.mask(url);
-        URL maskedURL = new URL(maskedResult);
+        URL maskedURL = URI.create(maskedResult).toURL();
         int maskedPort = maskedURL.getPort();
-        assertNotEquals(maskedPort, new URL(url).getDefaultPort());
+        assertNotEquals(maskedPort, URI.create(url).toURL().getDefaultPort());
         assertTrue(maskedPort > 0 && maskedPort < 65536);
     }
 
@@ -264,7 +265,7 @@ public class URLMaskingProviderTest {
         MaskingProvider urlMaskingProvider = new URLMaskingProvider(configuration, new MaskingProviderFactory(new ConfigurationManager(), Collections.emptyMap()));
         String url = "http://www.nba.com?q=abcd";
         String maskedResult = urlMaskingProvider.mask(url);
-        URL maskedURL = new URL(maskedResult);
+        URL maskedURL = URI.create(maskedResult).toURL();
         String maskedFile = maskedURL.getFile();
         assertTrue(maskedFile.isEmpty() || maskedFile.equals("/"));
     }
@@ -276,7 +277,7 @@ public class URLMaskingProviderTest {
         MaskingProvider urlMaskingProvider = new URLMaskingProvider(configuration, new MaskingProviderFactory(new ConfigurationManager(), Collections.emptyMap()));
         String url = "http://www.nba.com?q=John&q2=foobar&q3=";
         String maskedResult = urlMaskingProvider.mask(url);
-        URL maskedURL = new URL(maskedResult);
+        URL maskedURL = URI.create(maskedResult).toURL();
         String maskedFile = maskedURL.getFile();
         assertNotEquals("?q=John", maskedFile);
     }

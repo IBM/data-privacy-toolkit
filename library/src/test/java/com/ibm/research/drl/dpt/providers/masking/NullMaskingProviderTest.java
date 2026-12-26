@@ -33,14 +33,14 @@ class NullMaskingProviderTest {
         defaultMaskingConfigurationWithNull.setValue("null.mask.returnNull", true);
 
         NullMaskingProvider nullMaskingProviderWithNull = new NullMaskingProvider(defaultMaskingConfigurationWithNull);
-        byte[] maskedValueWithNull = nullMaskingProviderWithNull.mask(new Object(), "foo");
+        byte[] maskedValueWithNull = nullMaskingProviderWithNull.maskObject(new Object(), "foo");
         assertThat(maskedValueWithNull, is(nullValue()));
 
         DefaultMaskingConfiguration defaultMaskingConfigurationWithString = new DefaultMaskingConfiguration();
         defaultMaskingConfigurationWithString.setValue("null.mask.returnNull", false);
 
         NullMaskingProvider nullMaskingProviderWithString = new NullMaskingProvider(defaultMaskingConfigurationWithString);
-        byte[] maskedValueWithString = nullMaskingProviderWithString.mask(new Object(), "foo");
+        byte[] maskedValueWithString = nullMaskingProviderWithString.maskObject(new Object(), "foo");
         assertThat(maskedValueWithString, is("".getBytes()));
     }
 }

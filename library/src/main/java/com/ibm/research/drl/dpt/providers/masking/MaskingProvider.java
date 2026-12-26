@@ -61,7 +61,7 @@ public interface MaskingProvider extends Serializable {
     }
 
     /**
-     * Returns whether this provider supports masking complex objects via {@link #mask(Object, String)}.
+     * Returns whether this provider supports masking complex objects via {@link #maskObject(Object, String)}.
      *
      * @return {@code false} by default
      */
@@ -76,8 +76,9 @@ public interface MaskingProvider extends Serializable {
      * @param fieldName the field name to mask
      * @return the masked bytes
      */
-    default byte[] mask(Object complex, String fieldName) {
-        throw new UnsupportedOperationException();
+    default byte[] maskObject(Object complex, String fieldName) {
+        throw new UnsupportedOperationException("This provider cannot mask the complex object of the field " + fieldName
+                + " (of type " + (null == complex ? "null" : complex.getClass().getName()) + ")");
     }
 
     /**
