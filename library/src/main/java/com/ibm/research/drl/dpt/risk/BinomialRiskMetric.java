@@ -106,7 +106,6 @@ public class BinomialRiskMetric implements RiskMetric {
         String useGlobalP = options.get(USE_GLOBAL_P);
 
         if (null == useGlobalP) throw new IllegalArgumentException("Missing parameter useGlobalP");
-        boolean bool = Boolean.parseBoolean(useGlobalP);
     }
 
     /**
