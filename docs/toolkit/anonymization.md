@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [Command-line toolkit](README.md) › Anonymization
+
 # Anonymization Task
 
 This task is in charge of applying a privacy model to an input dataset.

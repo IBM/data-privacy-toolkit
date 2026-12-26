@@ -1,3 +1,7 @@
+[Documentation](../README.md) › [Java API](README.md) › Localization
+
+# Localization
+
 ## Loading localized resources programmatically
 
 In our example, let's assume that we need to register a new localization for races/ethnicities. The dictionary content is located in file `/tmp/races_fantasy.csv` and contains two entries: `Goblin` and `Elf`. The new locale is called `fantasy`. It is very important that the registration process needs to be done BEFORE the instantiation of masking providers
@@ -23,7 +27,7 @@ import com.ibm.research.drl.dpt.providers.masking.RaceEthnicityMaskingProvider;
         //See the Section below for the list of resource names
         manager.registerResource(Resource.RACE_ETHNICITY, newCountryCode, filePath);
        
-        //AFTER the resource is register, we can start instantiating 
+        //AFTER the resource is registered, we can start instantiating
         //identifiers and masking providers
         
         RaceEthnicityMaskingProvider maskingProvider = new RaceEthnicityMaskingProvider();
@@ -34,7 +38,46 @@ import com.ibm.research.drl.dpt.providers.masking.RaceEthnicityMaskingProvider;
 
 ### List of resources
 
-See common/localization-resource-list.md
+The `Resource` enumeration lists the resources that can be localized. Each one
+is registered for a locale with
+`LocalizationManager.registerResource(Resource, locale, path)`, as in the
+example above.
+
+| Resource | Content |
+|---|---|
+| `PUBLIC_SUFFIX_LIST` | public suffixes, used by the e-mail and URL providers |
+| `SWIFT` | SWIFT/BIC codes |
+| `RELIGION` | religions |
+| `MARITAL_STATUS` | marital statuses |
+| `CREDIT_CARD_TYPE` | credit card vendors |
+| `OCCUPATION` | occupations |
+| `CITY` | city names |
+| `CONTINENT` | continent names |
+| `COUNTRY` | country names |
+| `PHONE_CALLING_CODES` | international calling codes |
+| `PHONE_AREA_CODES` | phone area codes |
+| `POSTAL_CODES` | postal codes |
+| `WMI` | world manufacturer identifiers, used by the VIN provider |
+| `STREET_NAMES` | street names |
+| `FIRST_NAME_FEMALE` | female first names |
+| `FIRST_NAME_MALE` | male first names |
+| `LAST_NAME` | last names |
+| `ATC_CODES` | ATC medicine codes |
+| `MEDICINES` | medicine names |
+| `IMSI` | IMSI prefixes |
+| `HOSPITAL_NAMES` | hospital names |
+| `TACDB` | type allocation codes, used by the IMEI provider |
+| `RACE_ETHNICITY` | races and ethnicities |
+| `STATES_US` | US states |
+| `GENDER` | genders |
+| `COUNTY` | counties |
+| `ZIPCODE` | ZIP codes |
+| `STREET_TYPES` | street types |
+| `DEPENDENT` | dependents |
+| `MONTH` | month names |
+| `DAY` | day names |
+| `ANIMAL` | animal species |
+| `SSNUK_PREFIXES` | UK social security number prefixes |
 
 #### Notes
 

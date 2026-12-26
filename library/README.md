@@ -23,33 +23,10 @@ The library can be built and tested by running:
 
 This task compiles the project, executes all tests under `/src/test/java`, and produces the final jar in `/build/libs`.
 
-## Dependency declaration
+## Using the library
 
-The DPT library is publicly available on Maven Central.
-
-Add it to any Java/Scala/Kotlin project as a standard dependency:
-
-### Gradle (Kotlin DSL):
-```kotlin
-dependencies {
-    implementation("com.ibm.research.drl.dpt:data-privacy-toolkit:${dpt_version}")
-}
-```
-
-### Gradle (Groovy DSL):
-```groovy
-dependencies {
-    implementation "com.ibm.research.drl.dpt:data-privacy-toolkit:${dpt_version}"
-}
-```
-
-### Maven:
-```xml
-<dependency>
-    <groupId>com.ibm.research.drl.dpt</groupId>
-    <artifactId>data-privacy-toolkit</artifactId>
-    <version>${dpt_version}</version>
-</dependency>
-```
-
-where `dpt_version` is the version of the library to use, currently `6.0.0-SNAPSHOT`.
+The library is published through JitPack; the
+[Java API documentation](../docs/api/README.md#getting-the-library) has the
+Gradle and Maven coordinates. To consume a local build from another module of
+this repository, run `./gradlew publishToMavenLocal` and depend on the version
+defined in `build.gradle`.
