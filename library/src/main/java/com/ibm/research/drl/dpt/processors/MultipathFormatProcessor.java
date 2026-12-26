@@ -210,7 +210,7 @@ public abstract class MultipathFormatProcessor extends FormatProcessor {
                 logger.debug("Complex structure processing is supported by {}", provider.getClass().getCanonicalName());
                 record.setFieldValue(
                         fieldIdentifier,
-                        provider.mask(
+                        provider.maskObject(
                                 record.getFieldObject(fieldIdentifier),
                                 fieldIdentifier
                         )

@@ -81,7 +81,7 @@ public class NullMaskingProvider implements MaskingProvider {
     }
 
     @Override
-    public byte[] mask(Object complex, String fieldName) {
+    public byte[] maskObject(Object complex, String fieldName) {
         if (this.returnNull) {
             return null;
         }
