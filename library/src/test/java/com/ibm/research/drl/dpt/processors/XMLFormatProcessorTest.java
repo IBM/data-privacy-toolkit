@@ -53,7 +53,7 @@ public class XMLFormatProcessorTest {
         try (InputStream inputStream = XMLFormatProcessorTest.class.getResourceAsStream("/sample.xml");) {
 
             IdentificationReport results =
-                    new XMLFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XML, null, IdentifierFactory.getDefaultIdentifierFactory().availableIdentifiers(), -1);
+                    new XMLFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XML, null, new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
 
             assertThat(results.getRawResults().size(), greaterThan(0));
         }
