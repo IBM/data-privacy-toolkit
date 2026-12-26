@@ -363,7 +363,7 @@ public class AnonymizationOptions {
 
         Map<String, GeneralizationHierarchy> hierarchyMap = new HashMap<>();
 
-        Iterator<Map.Entry<String, JsonNode>> hierarchyFields = hierarchies.fields();
+        Iterator<Map.Entry<String, JsonNode>> hierarchyFields = hierarchies.properties().iterator();
 
         while (hierarchyFields.hasNext()) {
             Map.Entry<String, JsonNode> hiearchySpecification = hierarchyFields.next();

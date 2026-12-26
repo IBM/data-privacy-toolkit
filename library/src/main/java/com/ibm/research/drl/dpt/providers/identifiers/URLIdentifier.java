@@ -21,6 +21,7 @@ package com.ibm.research.drl.dpt.providers.identifiers;
 import com.ibm.research.drl.dpt.providers.ProviderType;
 
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.Collection;
@@ -58,9 +59,9 @@ public class URLIdentifier extends AbstractIdentifier {
         }
 
         try {
-            URL u = new URL(value);
+            URI.create(value).toURL();
             return true;
-        } catch (MalformedURLException ignored) {
+        } catch (MalformedURLException | IllegalArgumentException ignored) {
             return data.startsWith("www.") || data.startsWith("mail.");
         }
     }
