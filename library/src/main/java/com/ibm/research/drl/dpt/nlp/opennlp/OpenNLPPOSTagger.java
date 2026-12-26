@@ -89,7 +89,7 @@ public class OpenNLPPOSTagger extends AbstractNLPAnnotator {
         this.tagger = new HashMap<>();
         this.tokenizer = new HashMap<>();
         
-        Iterator<Map.Entry<String, JsonNode>> iterator = configuration.get("configuration").fields();
+        Iterator<Map.Entry<String, JsonNode>> iterator = configuration.get("configuration").properties().iterator();
         while (iterator.hasNext()) {
             Map.Entry<String, JsonNode> entry = iterator.next();
             JsonNode localConfiguration = entry.getValue();

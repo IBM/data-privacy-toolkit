@@ -246,7 +246,7 @@ public class Toolkit {
                         .required(commandLineOption.required)
                         .desc(commandLineOption.desc)
                         .hasArg(commandLineOption.hasArgs)
-                        .build()
+                        .get()
         ).forEach(options::addOption);
 
         return options;

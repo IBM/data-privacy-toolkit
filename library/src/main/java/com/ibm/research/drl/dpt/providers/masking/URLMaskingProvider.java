@@ -27,6 +27,7 @@ import com.ibm.research.drl.dpt.util.RandomGenerators;
 import org.apache.commons.lang3.StringUtils;
 
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.security.SecureRandom;
 import java.util.*;
@@ -258,9 +259,8 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
     @Override
     public String mask(String identifier) {
         try {
-            URL url = new URL(identifier);
-            return maskURL(url);
-        } catch (MalformedURLException e) {
+            return maskURL(URI.create(identifier).toURL());
+        } catch (MalformedURLException | IllegalArgumentException e) {
             return RandomGenerators.generateRandomURL();
         }
     }

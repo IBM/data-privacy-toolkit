@@ -48,7 +48,7 @@ public class PartitionUtils {
     public static String printToCSV(String delimiter, List<String> fieldList) throws IOException {
         try (
             StringWriter stringWriter = new StringWriter();
-            CSVPrinter writer = new CSVPrinter(stringWriter, CSVFormat.RFC4180.builder().setDelimiter(delimiter.charAt(0)).setQuoteMode(QuoteMode.MINIMAL).build());
+            CSVPrinter writer = new CSVPrinter(stringWriter, CSVFormat.RFC4180.builder().setDelimiter(delimiter.charAt(0)).setQuoteMode(QuoteMode.MINIMAL).get());
          ) {
             writer.printRecord(fieldList);
             return stringWriter.toString().trim();

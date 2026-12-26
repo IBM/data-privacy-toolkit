@@ -73,7 +73,7 @@ public abstract class AbstractNLPAnnotator implements NLPAnnotator {
             return Collections.emptyMap();
         }
         final Map<java.lang.String, java.lang.String> typeMap = new HashMap<>();
-        mapping.fields().forEachRemaining(field -> {
+        mapping.properties().forEach(field -> {
             java.lang.String key = field.getKey();
             java.lang.String value = field.getValue().textValue();
 

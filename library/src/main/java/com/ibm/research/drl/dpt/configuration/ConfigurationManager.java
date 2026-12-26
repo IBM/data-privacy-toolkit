@@ -73,7 +73,7 @@ public class ConfigurationManager implements Serializable {
     }
 
     private static void loadDefaults(final ConfigurationManager configurationManager, final JsonNode defaults) {
-        Iterator<Map.Entry<String, JsonNode>> values = defaults.fields();
+        Iterator<Map.Entry<String, JsonNode>> values = defaults.properties().iterator();
 
         while (values.hasNext()) {
             Map.Entry<String, JsonNode> value = values.next();
@@ -100,7 +100,7 @@ public class ConfigurationManager implements Serializable {
     }
 
     private static void loadFields(ConfigurationManager configurationManager, JsonNode fields) {
-        Iterator<Map.Entry<String, JsonNode>> fieldConfigurations = fields.fields();
+        Iterator<Map.Entry<String, JsonNode>> fieldConfigurations = fields.properties().iterator();
 
         while (fieldConfigurations.hasNext()) {
             Map.Entry<String, JsonNode> fieldConfiguration = fieldConfigurations.next();
@@ -114,7 +114,7 @@ public class ConfigurationManager implements Serializable {
     private static Map<String, ConfigurationOption> parseFieldOptions(JsonNode fieldOptions) {
         Map<String, ConfigurationOption> options = new HashMap<>();
 
-        Iterator<Map.Entry<String, JsonNode>> optionsIterator = fieldOptions.fields();
+        Iterator<Map.Entry<String, JsonNode>> optionsIterator = fieldOptions.properties().iterator();
 
         while (optionsIterator.hasNext()) {
             Map.Entry<String, JsonNode> option = optionsIterator.next();

@@ -64,7 +64,7 @@ public class DemoGenTest {
 
         Map<String, MaterializedHierarchy> hierarchyMap = new HashMap<>();
 
-        Iterator<Map.Entry<String, JsonNode>> iterator = hierarchies.fields();
+        Iterator<Map.Entry<String, JsonNode>> iterator = hierarchies.properties().iterator();
 
         while(iterator.hasNext()) {
             Map.Entry<String, JsonNode> field = iterator.next();

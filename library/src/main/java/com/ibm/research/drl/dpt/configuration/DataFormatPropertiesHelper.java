@@ -51,7 +51,7 @@ public class DataFormatPropertiesHelper {
 
         JsonNode contents = JsonUtils.MAPPER.readTree(inputStream);
 
-        contents.fields().forEachRemaining(entry -> {
+        contents.properties().forEach(entry -> {
             String key = entry.getKey();
             JsonNode jsonNode = entry.getValue();
 

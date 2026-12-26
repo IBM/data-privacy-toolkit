@@ -108,7 +108,7 @@ public class IdentificationTask extends TaskToExecute {
     private Collection<Identifier> taskSpecificSetOfIdentifiers(IdentificationOptions taskOptions) {
         if (null == taskOptions.getIdentifiers() || taskOptions.getIdentifiers().isEmpty()) {
             logger.warn("Using default identifiers");
-            return IdentifierFactory.defaultIdentifiers();
+            return IdentifierFactory.getDefaultIdentifierFactory().availableIdentifiers();
         }
 
         return IdentifierFactory.initializeIdentifiers(taskOptions.getIdentifiers()).availableIdentifiers();
