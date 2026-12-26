@@ -29,14 +29,10 @@ This task compiles the project, runs all tests under `/src/test/java`, and produ
 
 ## Available wrappers
 
-| Functionality                                       |
-|-----------------------------------------------------|
-| [Identification](../docs/spark/identification.md)   |
-| [Masking](../docs/spark/masking.md)                 |
-| [Vulnerability](../docs/spark/vulnerability.md)     |
-| [Risk estimation](../docs/spark/risk-estimation.md) |
-| [Anonymization](../docs/spark/anonymization.md)     |
-| [Transaction Uniqueness](../docs/spark/transaction-uniqueness.md) |
+The wrappers cover identification, masking, vulnerability detection, risk
+estimation, anonymization and transaction uniqueness. The
+[Spark documentation](../docs/spark/README.md) describes each task, its
+configuration and how to run it on a cluster.
 
 ## Notes
 

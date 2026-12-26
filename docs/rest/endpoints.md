@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [REST service and web UI](README.md) › Endpoint reference
+
 # REST API reference
 
 The endpoints of the example REST service. It listens on `127.0.0.1:8080` by
@@ -124,7 +126,9 @@ the data and the column choices are multipart fields (`data`, `fields`,
 
 A request is limited to 100 pairs; larger requests are rejected. Pairs that no
 generalization can satisfy — for instance a `k` larger than the data set — are
-left out of the answer. For each pair, the answer reports the suppression
-actually needed, the generalization levels chosen, the information loss under
-every metric that applies, and the re-identification risk (`KRM`, `FKRM` and
-`BINOM`), which the web UI plots.
+left out of the answer. The population used by the risk metrics is the optional
+`population` query parameter, by default ten times the size of the data set.
+For each pair, the answer reports the suppression actually needed, the
+generalization levels chosen, the information loss under every metric that
+applies, and the re-identification risk (`KRM`, `FKRM` and `BINOM`), which the
+web UI plots.

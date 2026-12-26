@@ -1,11 +1,11 @@
 # Data Privacy Toolkit - CLI
 
-This project contains the command line interface (CLI) and the corresponding Docker image of the Data Privacy Toolkit (DPT)
-Refer to the [documentation](../docs/toolkit/README.md) for information about the offered capabilities.
+This project contains the command line interface (CLI) and the corresponding Docker image of the Data Privacy Toolkit (DPT).
+Refer to the [documentation](../docs/toolkit/README.md) for the tasks, their configuration and how to run the tool.
 
 ## Requirements
 
-The DPT library is a Java project requiring **Java 21**, and is tested in the
+The DPT CLI is a Java project requiring **Java 21**, and is tested in the
 continuous integration against Eclipse Temurin, Microsoft Build of OpenJDK and
 Amazon Corretto. The Gradle wrapper is included, so no Gradle installation is
 needed.
@@ -33,8 +33,7 @@ After having created the uberjar, it can be executed as follows:
 java -jar build/libs/data-privacy-toolkit-cli-${VERSION}-all.jar
 ```
 
-where `VERSION` is the current version of the project. At the moment of writing this value is set to `7.0.1-SNAPSHOT`.
-Refer to the `version` value in `build.gradle` for an updated reference.
+where `VERSION` is the current version of the project. Refer to the `version` value in `build.gradle` for the current value.
 
 ### Note
 The process of creating the jar with the dependencies does not pack models that might be required by the free text processing capabilities of the toolkit.
@@ -61,7 +60,7 @@ docker run --rm -it data-privacy-toolkit:local
 ## Pulling image from Quay.io
 
 New versions of the DPT docker image are automatically deployed to the image registry [`https://quay.io`](https://quay.io) by the CI/CD pipeline.
-Namely, every PR to the `main` branch will cause a new docker image to be available in the registry.
+Namely, every merge to the `main` branch will cause a new docker image to be available in the registry.
 More precisely, the deployment steps of the CI/CD pipeline (see corresponding [workflow](../.github/workflows/deploy-toolkit.yml)) will deploy two tags for the image.
 First, it will push an image having tag set to the current GIT commit hash, and then it will tag the same image new `latest`.
 
@@ -71,29 +70,4 @@ The following command allows the retrieval of the image currently labeled as `la
 docker pull quay.io/data_privacy_toolkit/cli
 ```
 
-To run such image, one simply needs to execute the following command:
-
-```bash
-docker run --rm -it quay.io/data_privacy_toolkit/cli
-```
-
-### Execution details for the docker image
-
-The DPT docker image expects certain information to be provided through volume mounting, see the specifications in the [Dockerfile](Dockerfile).
-Namely, the image expects the following:
-* The input dataset to be available within a folder mounted as `/input`;
-* The result of the task execution will be made available in folder mounted as `/output`, note that it is generally not recommended to mount `/input` and `/output` on the same folder;
-* The configuration should be written in a file named `config.json` and it should be made available within a folder mounted as `/config`;
-* Optionally, the file structures created by the persistency/consistency features of DPT can be saved by mounting a folder as `/consistency` 
-
-Thus, the following command is the docker run command using all options and assuming the folders `input`, `output`, `config`, and `consistency` are available in the working directory.
-
-```bash
-docker run --rm -it \
-  --mount type=bind,source=$PWD/input,target=/input \
-  --mount type=bind,source=$PWD/output,target=/output \
-  --mount type=bind,source=$PWD/config,target=/config \
-  --mount type=bind,source=$PWD/consistency,target=/consistency  quay.io/data_privacy_toolkit/cli
-```
-Please refer to the existing [end-to-end tests](scripts/e2e_tests) and the [documentation](../docs/toolkit) for examples of configuration for the various tasks.
-q
+To run the image, mount the input, configuration and output folders as described in the [toolkit documentation](../docs/toolkit/README.md#running-the-container-image).

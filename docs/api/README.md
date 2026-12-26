@@ -1,3 +1,5 @@
+[Documentation](../README.md) › Java API
+
 # Data Privacy Toolkit Java API
 
 **DPT** is a Java library that exposes functionality to perform:

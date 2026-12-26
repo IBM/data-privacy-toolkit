@@ -1,4 +1,7 @@
+[Documentation](../README.md) › [Java API](README.md) › FHIR
+
 # FHIR support
+
 **Example**
 
 This example shows how to mask a value in the FHIR object model. 

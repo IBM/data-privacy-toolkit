@@ -1,3 +1,7 @@
+[Documentation](../README.md) › [Spark wrappers](README.md) › Transaction uniqueness
+
+# Transaction uniqueness — Spark
+
 ## Invoking the uniqueness calculator Spark executor
 
 The executor requires the input path as well as the configuration file.

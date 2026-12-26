@@ -1,3 +1,5 @@
+[Documentation](../README.md) › REST service and web UI
+
 # REST service and web UI
 
 > **Example code, not for production use.** The REST API and the web UI are a

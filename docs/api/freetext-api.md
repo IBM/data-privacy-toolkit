@@ -1,9 +1,13 @@
-# Prerequisites
+[Documentation](../README.md) › [Java API](README.md) › Free-text de-identification API
 
-Project was developed and tested using Java 11
+# Free-text de-identification API
+
+## Prerequisites
+
+The free-text pipeline is part of the library and requires **Java 21**, like the rest of the toolkit.
 
 
-# Free-text de-identification pipeline
+## Free-text de-identification pipeline
 
 The class `com.ibm.research.drl.dpt.nlp.ComplexFreeTextAnnotator` contains the implementation of the annotation pipeline.
 It does the pre-processing, invokes the individual annotators and performs the post-processing phase.
@@ -31,7 +35,7 @@ Once the identifier is initialized, then we can get the list of identified token
 The `text` parameter contains the input text. The `language` parameter declares the input language. If the value is `Language.UNKNOWN`, the identifier will use the default language based on the value of `defaultLanguage` in the configuration if the `performLanguageDetection` is set to `false` or will detect the language when `performLanguageDetection` is set to `true`.
 
 
-# Free-text de-identification pipeline configuration
+## Free-text de-identification pipeline configuration
 
 
 ## Structure of the configuration
@@ -596,7 +600,7 @@ The `mapping` and `ignoreTypes` configuration should not be changed.
 
 
 
-# Masking natural language text
+## Masking natural language text
 
 In order to mask natural language text we need to initialize a `FreeTextMaskingProvider` based on the following constructor:
 
@@ -640,7 +644,7 @@ public void testTextWithPI() {
 ```
 
 
-# Plugging in new annotators
+## Plugging in new annotators
 
 Every new annotator needs to implement the NLPAnnotator interface:
 

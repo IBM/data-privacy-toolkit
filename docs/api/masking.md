@@ -1,4 +1,9 @@
-# Table of Contents
+[Documentation](../README.md) › [Java API](README.md) › Masking
+
+# Masking API
+
+## Contents
+
 1. [Masking a single value](#single)
 2. [Masking named fields](#named)
 3. [Loading your own masking configuration](#ownconf)
@@ -170,7 +175,7 @@ There are some options that apply to many masking providers.
 
 | Option name | Type    | Description                                                                                                                                                                                                                                                                             | Default value |
 |-------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| fail.mode   | Integer | Controls how to handle cases where the value cannot be parsed or masked. Possible values are 1, 2, 3 and 4. Value 1 means that the original value will be returned. Value 2 means an empty value will be returned. Value 2 throws an error. Value 4 returns a randomly generated value. | 2             |
+| fail.mode   | Integer | Controls how to handle cases where the value cannot be parsed or masked. Possible values are 1, 2, 3 and 4. Value 1 means that the original value will be returned. Value 2 means an empty value will be returned. Value 3 throws an error. Value 4 returns a randomly generated value. | 2             |
 
 #### ADDRESS
 
@@ -669,14 +674,14 @@ Finally, for the case of the CATEGORICAL mechanism:
 | Option name                                   | Type     | Description                                                                                                     | Default value |
 |-----------------------------------------------|----------|-----------------------------------------------------------------------------------------------------------------|---------------|
 | differentialPrivacy.categorical.hierarchyName | String   | The name of the hierarchy to be used                                                                            | ""            |
-| differentialPrivacy.categorical.hierarchyMap  | JsonNode | A JSON object with the hierarchies specifications. See Section "Specifying hierarchies" below for more details/ | null          |
+| differentialPrivacy.categorical.hierarchyMap  | JsonNode | A JSON object with the hierarchies specifications. See [Specifying hierarchies](#specifying-hierarchies) for more details | null          |
 
 #### GENERALIZATION
 
 | Option name                            | Type     | Description                                                                                                    | Default value |
 |----------------------------------------|----------|----------------------------------------------------------------------------------------------------------------|---------------|
 | generalization.masking.hierarchyName   | String   | The name of the hierarchy to be used                                                                           | ""            |
-| generalization.masking.hierarchyMap    | JsonNode | A JSON object with the hierarchies specifications. See Section "Specifying hierarchies" below for more details | null          |
+| generalization.masking.hierarchyMap    | JsonNode | A JSON object with the hierarchies specifications. See [Specifying hierarchies](#specifying-hierarchies) for more details | null          |
 | generalization.masking.hierarchyLevel  | Integer  | The generalization level to apply                                                                              | -1            |
 | generalization.masking.randomizeOnFail | Boolean  | If the value is not found in the hierarchy, then return a random result                                        | true          |
 
@@ -714,7 +719,7 @@ This provider does not take any options. It returns the field name appended with
 |------------------------------|---------|-------------------------------------------------|---------------|
 | excel.mask.ignoreNonExistent | Boolean | Control the behavior when a cell does not exist | true          |
 
-##### Specifying hierarchies
+## Specifying hierarchies
 
 We have three ways to specify a hierarchy:
 

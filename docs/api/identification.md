@@ -1,3 +1,7 @@
+[Documentation](../README.md) › [Java API](README.md) › Identification
+
+# Identification API
+
 ## Identify a value based on the available providers
 
 In the following example, we will try to identify the type for the value `John`. We are looping through all the available identifiers, as returned by `IdentifierFactory.availableIdentifiers()` and we invoke the `.isOfThisType(value)` for each identifier. On a successful match we print the type name. 

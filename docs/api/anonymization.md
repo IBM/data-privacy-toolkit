@@ -1,4 +1,6 @@
-# Anonymizing a CSV dataset
+[Documentation](../README.md) › [Java API](README.md) › Anonymization
+
+# Anonymization API
 
 The anonymization algorithms require 4 input parameters:
 
@@ -48,10 +50,10 @@ The initialization method definition is the following:
 3. Call the `apply()` method to get the anonymized dataset. The function will return an `IPVDataset`:
 
 ```java
-IPVDatased anonymized  = ola.apply()
+IPVDataset anonymized  = ola.apply()
 ```
 
-## Column information <a name="#column_information"></a>
+## Column information <a name="column_information"></a>
 
 The anonymization algorithms require to know information about each column.
 The identification of quasi identifiers, direct identifiers and sensitive fields is a required characterization that is required from the user.
@@ -429,7 +431,7 @@ public static IPVDataset load(
 
 ## Examples 
 
-### Anomymizing a dataset using OLA and 2% maximum suppression rate
+### Anonymizing a dataset using OLA and 2% maximum suppression rate
 
 For this example, we assume a dataset with the name  with 4 columns. The first column is a patient ID which is already hashed, and we consider it as non-quasi and non-sensitive. The next three columns are quasi-identifiers: gender, race and ZIP code. We will use the pre-defined hierarchies available in the toolkit.
 

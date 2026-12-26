@@ -1,3 +1,5 @@
+[Documentation](../README.md) › [Command-line toolkit](README.md) › Identification
+
 # Identification Task
 
 This task takes care of scanning the entire datasource and classify the values to known types.
@@ -13,10 +15,10 @@ The `taskConfiguration` field for this task accepts the following structure:
 ```
 
 Where `localization` specified the localization that is required for this classification process.
-`firstN` allows to limit the processing to the first `N` values. `N` must me a number greater than 0. If not specified or if a value less or equal to 0 is passed all the dataset is used. Similarly, if the value of `N` is greated the the dataset size no error will be produced.
+`firstN` allows to limit the processing to the first `N` values. `N` must be a number greater than 0. If not specified or if a value less or equal to 0 is passed all the dataset is used. Similarly, if the value of `N` is greater than the dataset size no error will be produced.
 `identifiers` is an (optional) field that allows the specification of the type identifiers enabled for this specific scan.
 This field is an array accepting two types of values:
-* strings, which must map be the fully qualified class name of a Java class. The default list of available identifers is presented in the following of the documentation.
+* strings, which must be the fully qualified class name of a Java class. The default list of available identifiers is presented in the following of the documentation.
 * object, which allows the definition of custom identifiers.
 If missing, the default identifiers will be used.
 
@@ -85,7 +87,7 @@ What follows is the list of identifiers available with the command line version 
 
 ## Custom identifier
 
-DPT allows the definition of custom identifiers. This is done by specifing the required identification strategy and customizing the identification patterns.
+DPT allows the definition of custom identifiers. This is done by specifying the required identification strategy and customizing the identification patterns.
 
 Currently, there are two supported types of custom identifiers, regular expression and dictionary based.
 The skeleton for defining a custom identifier is the following:
@@ -97,7 +99,7 @@ The skeleton for defining a custom identifier is the following:
 }
 ```
 
-where `IDENTIIFER TYPE` is either `REGEX` or `DICTIONARY` and where `providerType` specifies the semantic type that the custom identifier needs to return in case of match. Thus, the provider type is the "label" that the user wants to associated to this specific identifier.
+where `IDENTIFIER TYPE` is either `REGEX` or `DICTIONARY` and where `providerType` specifies the semantic type that the custom identifier needs to return in case of match. Thus, the provider type is the "label" that the user wants to associated to this specific identifier.
 
 ### Regular expression-based custom identifiers
 
@@ -133,7 +135,7 @@ If the type of custom identifier is `DICTIONARY` the following structure can be 
 ```
 
 Where `terms` is a list of dictionary terms
-and where `ignoreCase` is a (optional) boolean value specifying how to treat the terms.
+and where `ignoreCase` is an (optional) boolean value specifying how to treat the terms.
 
 Note that if the list of terms is too long, it is possible to replace `terms` with `paths` as follows:
 
