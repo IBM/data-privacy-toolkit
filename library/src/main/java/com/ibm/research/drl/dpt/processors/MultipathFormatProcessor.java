@@ -313,7 +313,6 @@ public abstract class MultipathFormatProcessor extends FormatProcessor {
 
         return assembleReport(
                 allTypes,
-                fieldNameTypes,
                 recordCount);
     }
 
