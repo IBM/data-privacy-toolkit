@@ -234,4 +234,8 @@ public class DifferentialPrivacyMaskingProviderTest {
             assertThat(value, is(in(new String[]{"1", "2"})));
         });
     }
+
+    private static double parseDouble(String value) throws NumberFormatException {
+        return Double.parseDouble(value);
+    }
 }

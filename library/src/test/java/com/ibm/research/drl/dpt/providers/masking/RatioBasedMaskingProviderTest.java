@@ -30,7 +30,7 @@ public class RatioBasedMaskingProviderTest {
     
     
     @Test
-    public void testMask() {
+    public void testMask() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("ratiobased.mask.ratio", 2.0);
 
@@ -44,11 +44,10 @@ public class RatioBasedMaskingProviderTest {
     }
 
     @Test
-    public void testMaskCompound() {
+    public void testMaskCompound() throws NumberFormatException {
         MaskingProvider maskingProvider = new RatioBasedMaskingProvider();
         
         String identifier = "5.0";
-        String fieldName = "Euro";
         
         String masked = maskingProvider.maskWithRatio(identifier, "12.0", "8.0");
         //the original ratio was 8/5 = 1.6
@@ -72,11 +71,10 @@ public class RatioBasedMaskingProviderTest {
     }
 
     @Test
-    public void testMaskCompoundGreater() {
+    public void testMaskCompoundGreater() throws NumberFormatException {
         RatioBasedMaskingProvider maskingProvider = new RatioBasedMaskingProvider();
 
         String identifier = "15.0";
-        String fieldName = "Euro";
 
         String masked = maskingProvider.maskWithRatio(identifier, "12.0", "5.0");
         //the original ratio was 5/15 = 0.33333
@@ -86,7 +84,7 @@ public class RatioBasedMaskingProviderTest {
     }
 
     @Test
-    public void testMaskWithRatioAsOperand() {
+    public void testMaskWithRatioAsOperand() throws NumberFormatException {
         RatioBasedMaskingProvider maskingProvider = new RatioBasedMaskingProvider();
 
         String identifier = "15.0";

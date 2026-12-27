@@ -53,7 +53,7 @@ public class BoundedLaplaceTest {
     }
 
     @Test
-    public void testWayOffTheDomain() {
+    public void testWayOffTheDomain() throws NumberFormatException {
 
         DPMechanism mechanism = new BoundedLaplace();
         DifferentialPrivacyMechanismOptions options = new DifferentialPrivacyMechanismOptions();
@@ -71,7 +71,7 @@ public class BoundedLaplaceTest {
     }
     
     @Test
-    public void testCorrectResultsWithOptions() {
+    public void testCorrectResultsWithOptions() throws NumberFormatException {
 
         BoundedLaplace mechanism = new BoundedLaplace();
         DifferentialPrivacyMechanismOptions options = new DifferentialPrivacyMechanismOptions();

@@ -71,7 +71,7 @@ public class FHIRValidationTest {
             return name;
         }
 
-        public ElementDefinition(String name, Collection<String> types, String minValue, String maxValue) {
+        public ElementDefinition(String name, Collection<String> types, String minValue, String maxValue) throws NumberFormatException {
             this.name = name;
             this.types = types;
             this.min = Integer.parseInt(minValue);
