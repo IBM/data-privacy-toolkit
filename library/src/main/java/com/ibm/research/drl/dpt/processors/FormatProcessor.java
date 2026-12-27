@@ -353,13 +353,10 @@ public abstract class FormatProcessor implements Serializable {
                                                     DatasetOptions datasetOptions,
                                                     Collection<Identifier> identifiers, int firstN) throws IOException {
         Map<String, Map<String, Counter>> allTypes = new HashMap<>();
-        Map<String, Map<String, Counter>> columnTypes = new HashMap<>();
 
         long recordCount = 0;
         for (final Record record : extractRecords(input, datasetOptions)) {
             if (record.isHeader()) {
-                columnTypes = checkFieldNames(record, identifiers);
-
                 continue;
             }
 

@@ -166,13 +166,10 @@ public class IdentifierUtils {
         final boolean considerEmptyForConfidence = identificationConfiguration.getConsiderEmptyForFrequency();
 
         long numberOfEmpty = 0;
-        long numberOfUnknown = 0;
 
         for (IdentifiedType type : identifiedTypes) {
             if (type.getTypeName().equals(ProviderType.EMPTY.name())) {
                 numberOfEmpty += type.getCount();
-            } else if (type.getTypeName().equals(ProviderType.UNKNOWN.name())) {
-                numberOfUnknown += type.getCount();
             }
         }
 
@@ -214,19 +211,16 @@ public class IdentifierUtils {
         final boolean considerEmptyForConfidence = identificationConfiguration.getConsiderEmptyForFrequency();
 
         long numberOfEmpty = 0;
-        long numberOfUnknown = 0;
 
         for (IdentifiedType type : identifiedTypes) {
             if (type.getTypeName().equals(ProviderType.EMPTY.name())) {
                 numberOfEmpty += type.getCount();
-            } else if (type.getTypeName().equals(ProviderType.UNKNOWN.name())) {
-                numberOfUnknown += type.getCount();
             }
         }
 
         long numberOfIdentified = rowsProcessed - numberOfEmpty;
 
-        log.debug("empty: {} u: {} i: {}", numberOfEmpty, numberOfUnknown, numberOfIdentified);
+        log.debug("empty: {} i: {}", numberOfEmpty, numberOfIdentified);
         for (IdentifiedType type : identifiedTypes) {
             String typeName = type.getTypeName();
             if (typeName.equals(ProviderType.EMPTY.name()) || typeName.equals(ProviderType.UNKNOWN.name())) {
