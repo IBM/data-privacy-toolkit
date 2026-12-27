@@ -38,11 +38,11 @@ public class LatticeNodeTest {
 
         int[] otherValues = new int[]{1, 2, 0};
         LatticeNode otherNode = new LatticeNode(otherValues);
-        assertTrue(node.equals(otherNode));
+        assertEquals(node, otherNode);
 
         otherValues = new int[]{2, 1, 0};
         otherNode = new LatticeNode(otherValues);
-        assertFalse(node.equals(otherNode));
+        assertNotEquals(node, otherNode);
     }
 
     @Test
