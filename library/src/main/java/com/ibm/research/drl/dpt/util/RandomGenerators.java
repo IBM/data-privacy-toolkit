@@ -483,8 +483,10 @@ public class RandomGenerators {
         double x = w * Math.cos(t);
         double y = w * Math.sin(t);
 
-        // Adjust the x-coordinate for the shrinking of the east-west distances
-        double new_x = x / Math.cos(longitude);
+        // Adjust the x-coordinate for the shrinking of the east-west distances.
+        // One degree of longitude spans 111 km * cos(latitude), and Math.cos
+        // expects radians.
+        double new_x = x / Math.cos(Math.toRadians(latitude));
 
         double foundLatitude = y + latitude;
         if (foundLatitude > 90.0) {
@@ -493,10 +495,8 @@ public class RandomGenerators {
         }
 
         double foundLongitude = new_x + longitude;
-        if (foundLongitude > 180) {
-            double diff = foundLongitude - 180.0;
-            foundLongitude = Math.abs(-180 + diff);
-        }
+        // normalise to -180..+180; the offset can be large at high latitudes
+        foundLongitude = ((foundLongitude + 180.0) % 360.0 + 360.0) % 360.0 - 180.0;
 
         return new LatitudeLongitude(foundLatitude, foundLongitude, LatitudeLongitudeFormat.DECIMAL);
     }
