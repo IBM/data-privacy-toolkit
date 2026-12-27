@@ -53,7 +53,7 @@ public class PostalCodeManager implements Manager {
         this.postalCodeList = new ArrayList<>();
 
         this.postalCodeMap = new MapWithRandomPick<>(new HashMap<String, PostalCode>());
-        this.postalCodeMap.getMap().putAll(readPostalCodeCodeList(resourceList));
+        this.postalCodeMap.putAll(readPostalCodeCodeList(resourceList));
         this.postalCodeMap.setKeyList();
 
         try {
@@ -131,7 +131,7 @@ public class PostalCodeManager implements Manager {
     @SuppressWarnings("unchecked")
     public List<PostalCode> getClosestPostalCodes(String postalCode, int k) {
         String key = postalCode.toUpperCase();
-        PostalCode lookup = this.postalCodeMap.getMap().get(key);
+        PostalCode lookup = this.postalCodeMap.get(key);
 
         if (lookup == null) {
             return new ArrayList<>();
@@ -172,6 +172,6 @@ public class PostalCodeManager implements Manager {
 
     @Override
     public boolean isValidKey(String postalCode) {
-        return postalCodeMap.getMap().containsKey(postalCode.toUpperCase());
+        return postalCodeMap.containsKey(postalCode.toUpperCase());
     }
 }

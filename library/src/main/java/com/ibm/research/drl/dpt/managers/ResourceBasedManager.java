@@ -220,7 +220,7 @@ public abstract class ResourceBasedManager<K> extends AbstractManager<K> {
     public Collection<K> getValues(String countryCode) {
         MapWithRandomPick<String, K> map = resourceMap.get(countryCode);
         if (map != null) {
-            return map.getMap().values();
+            return map.values();
         }
 
         return getValues(allCountriesName);
@@ -324,7 +324,7 @@ public abstract class ResourceBasedManager<K> extends AbstractManager<K> {
     @Override
     public boolean isValidKey(String key) {
         MapWithRandomPick<String, K> map = resourceMap.get(allCountriesName);
-        return map != null && map.getMap().containsKey(key.toUpperCase());
+        return map != null && map.containsKey(key.toUpperCase());
     }
 
     /**
@@ -337,7 +337,7 @@ public abstract class ResourceBasedManager<K> extends AbstractManager<K> {
     public boolean isValidKey(String countryCode, String key) {
         MapWithRandomPick<String, K> map = resourceMap.get(countryCode.toLowerCase());
 
-        return map != null && map.getMap().containsKey(key.toUpperCase());
+        return map != null && map.containsKey(key.toUpperCase());
     }
 
     /**
@@ -350,7 +350,7 @@ public abstract class ResourceBasedManager<K> extends AbstractManager<K> {
         MapWithRandomPick<String, K> map = resourceMap.get(allCountriesName);
 
         if (map != null) {
-            return map.getMap().get(key.toUpperCase());
+            return map.get(key.toUpperCase());
         }
 
         return null;
@@ -367,7 +367,7 @@ public abstract class ResourceBasedManager<K> extends AbstractManager<K> {
         MapWithRandomPick<String, K> map = resourceMap.get(countryCode.toLowerCase());
 
         if (map != null) {
-            return map.getMap().get(key.toUpperCase());
+            return map.get(key.toUpperCase());
         }
 
         return null;

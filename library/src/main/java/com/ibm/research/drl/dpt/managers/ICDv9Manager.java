@@ -59,7 +59,7 @@ public class ICDv9Manager implements Manager {
      * @return collection of ICD entries
      */
     public Collection<ICD> getItemList() {
-        return icdByCodeMap.getMap().values();
+        return icdByCodeMap.values();
     }
 
     /**
@@ -95,9 +95,9 @@ public class ICDv9Manager implements Manager {
                     ICD ICDv9NameRepr = new ICD(code, shortName, fullName,
                             chapterCode, chapterName, categoryCode, categoryName, ICDFormat.NAME);
 
-                    this.icdByCodeMap.getMap().put(code, ICDv9CodeRepr);
-                    this.icdByNameMap.getMap().put(shortName.toUpperCase(), ICDv9NameRepr);
-                    this.icdByNameMap.getMap().put(fullName.toUpperCase(), ICDv9NameRepr);
+                    this.icdByCodeMap.put(code, ICDv9CodeRepr);
+                    this.icdByNameMap.put(shortName.toUpperCase(), ICDv9NameRepr);
+                    this.icdByNameMap.put(fullName.toUpperCase(), ICDv9NameRepr);
                 }
                 inputStream.close();
             } catch (IOException | NullPointerException e) {
@@ -121,9 +121,9 @@ public class ICDv9Manager implements Manager {
         String key = codeOrName.toUpperCase();
         ICD ICDv9;
 
-        if ((ICDv9 = this.icdByCodeMap.getMap().get(key)) != null) {
+        if ((ICDv9 = this.icdByCodeMap.get(key)) != null) {
             return ICDv9;
-        } else if ((ICDv9 = this.icdByNameMap.getMap().get(key)) != null) {
+        } else if ((ICDv9 = this.icdByNameMap.get(key)) != null) {
             return ICDv9;
         }
 

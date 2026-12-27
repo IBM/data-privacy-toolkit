@@ -60,12 +60,61 @@ public class MapWithRandomPick<K, V> implements Serializable {
     }
 
     /**
-     * Gets map.
+     * Returns an unmodifiable view of the underlying map.
      *
      * @return the map
      */
     public Map<K, V> getMap() {
-        return this.map;
+        return Collections.unmodifiableMap(this.map);
+    }
+
+    /**
+     * Returns the value mapped to the given key.
+     *
+     * @param key the key
+     * @return the value, or {@code null}
+     */
+    public V get(Object key) {
+        return this.map.get(key);
+    }
+
+    /**
+     * Returns whether the given key is present.
+     *
+     * @param key the key
+     * @return true if the key is present
+     */
+    public boolean containsKey(Object key) {
+        return this.map.containsKey(key);
+    }
+
+    /**
+     * Associates the given value with the given key.
+     *
+     * @param key   the key
+     * @param value the value
+     * @return the previous value, or {@code null}
+     */
+    public V put(K key, V value) {
+        return this.map.put(key, value);
+    }
+
+    /**
+     * Copies all the mappings of the given map.
+     *
+     * @param mappings the mappings to copy
+     */
+    public void putAll(Map<? extends K, ? extends V> mappings) {
+        this.map.putAll(mappings);
+    }
+
+    /**
+     * Returns the values of the underlying map.
+     *
+     * @return the values
+     */
+    public Collection<V> values() {
+        return this.map.values();
     }
 
     /**
