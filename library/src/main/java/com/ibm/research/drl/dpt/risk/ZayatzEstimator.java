@@ -106,7 +106,7 @@ public class ZayatzEstimator implements RiskMetric {
     }
 
     @Override
-    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) {
+    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) throws NumberFormatException {
         this.n = anonymized.getNumberOfRows();
         this.N = Integer.parseInt(options.get(POPULATION));
 

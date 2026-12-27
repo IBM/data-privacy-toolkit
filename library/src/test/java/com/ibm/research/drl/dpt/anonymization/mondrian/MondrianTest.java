@@ -902,7 +902,7 @@ public class MondrianTest {
         
     }
     
-    private List<Double> extractValues(IPVDataset member, Integer q) {
+    private List<Double> extractValues(IPVDataset member, Integer q) throws NumberFormatException {
         List<Double> values = new ArrayList<>();
         
         for(int i = 0; i < member.getNumberOfRows(); i++) {

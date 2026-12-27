@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class NumberUtilsTest {
 
     @Test
-    public void testParse() {
+    public void testParse() throws NumberFormatException {
         String v = "-.13";
         double d = Double.parseDouble(v);
         assertThat(Double.toString(d), is("-0.13"));

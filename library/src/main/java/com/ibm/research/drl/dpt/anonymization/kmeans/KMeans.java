@@ -179,7 +179,7 @@ public class KMeans {
         return centers;
     }
 
-    private double getValue(Integer column, List<String> row) {
+    private double getValue(Integer column, List<String> row) throws NumberFormatException {
         ColumnInformation columnInfo = this.columnInformation.get(column);
         String value = row.get(column);
 

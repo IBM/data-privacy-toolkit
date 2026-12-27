@@ -49,7 +49,7 @@ public interface DPMechanism extends Serializable {
      * @param value the string value to randomise
      * @return the randomised value as a string
      */
-    default String randomise(String value) {
+    default String randomise(String value) throws NumberFormatException {
         double numericalValue = Double.parseDouble(value);
 
         return Double.toString(randomise(numericalValue));

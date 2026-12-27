@@ -32,7 +32,7 @@ public class HashIntMaskingProviderTest {
 
 
     @Test
-    public void signCoherent() {
+    public void signCoherent() throws NumberFormatException {
         DefaultMaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("hashint.sign.coherent", true);
 

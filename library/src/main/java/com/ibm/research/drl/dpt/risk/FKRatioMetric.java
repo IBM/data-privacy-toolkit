@@ -100,7 +100,7 @@ public class FKRatioMetric implements RiskMetric {
     }
 
     @Override
-    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) {
+    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) throws NumberFormatException {
         this.partitions = AnonymizationUtils.generatePartitionsForLinking(anonymized, columnInformationList);
         this.population = Double.parseDouble(options.get(POPULATION));
         this.n = anonymizedSize(partitions);

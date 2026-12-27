@@ -52,7 +52,7 @@ public class RaceManager extends ResourceBasedManager<Race> {
     }
 
     @Override
-    protected List<Tuple<String, Race>> parseResourceRecord(CSVRecord record, String countryCode) {
+    protected List<Tuple<String, Race>> parseResourceRecord(CSVRecord record, String countryCode) throws NumberFormatException {
         String name = record.get(0);
         double probability = Double.parseDouble(record.get(1));
 

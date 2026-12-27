@@ -30,7 +30,7 @@ public class RatioBasedMaskingProviderTest {
     
     
     @Test
-    public void testMask() {
+    public void testMask() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("ratiobased.mask.ratio", 2.0);
 
@@ -83,7 +83,7 @@ public class RatioBasedMaskingProviderTest {
     }
 
     @Test
-    public void testMaskWithRatioAsOperand() {
+    public void testMaskWithRatioAsOperand() throws NumberFormatException {
         RatioBasedMaskingProvider maskingProvider = new RatioBasedMaskingProvider();
 
         String identifier = "15.0";

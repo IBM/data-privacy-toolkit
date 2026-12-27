@@ -214,7 +214,7 @@ public class DateTimeMaskingProviderTest {
     }
 
     @Test
-    public void testMaskShiftPlusOneHourTimeOnly() {
+    public void testMaskShiftPlusOneHourTimeOnly() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("datetime.format.fixed", "HHmmss");
         maskingConfiguration.setValue("datetime.day.mask", false);
@@ -240,7 +240,7 @@ public class DateTimeMaskingProviderTest {
     }
 
     @Test
-    public void testMaskShiftPlusOneDay() {
+    public void testMaskShiftPlusOneDay() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("datetime.format.fixed", "dd-MM-yyyy HH:mm:ss");
         maskingConfiguration.setValue("datetime.day.mask", true);
@@ -839,7 +839,7 @@ public class DateTimeMaskingProviderTest {
     }
 
     @Test
-    public void testMaskReplaceSameDayClassWeekdays() {
+    public void testMaskReplaceSameDayClassWeekdays() throws NumberFormatException {
         MaskingConfiguration configuration = new DefaultMaskingConfiguration();
         configuration.setValue("datetime.format.fixed", "dd-MM-yyyy");
         configuration.setValue("datetime.mask.replaceDaySameClass", true);
@@ -857,7 +857,7 @@ public class DateTimeMaskingProviderTest {
     }
 
     @Test
-    public void testMaskReplaceSameDayClassWeekends() {
+    public void testMaskReplaceSameDayClassWeekends() throws NumberFormatException {
         MaskingConfiguration configuration = new DefaultMaskingConfiguration();
         configuration.setValue("datetime.format.fixed", "dd-MM-yyyy");
         configuration.setValue("datetime.mask.replaceDaySameClass", true);

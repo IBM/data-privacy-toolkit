@@ -134,7 +134,7 @@ public class FHIRSampledDataMaskingProvider extends AbstractComplexMaskingProvid
      * @param sampledData the FHIRSampledData to mask
      * @return the masked FHIRSampledData
      */
-    public FHIRSampledData mask(FHIRSampledData sampledData) {
+    public FHIRSampledData mask(FHIRSampledData sampledData) throws NumberFormatException {
 
         if (this.maskOrigin && !isAlreadyMasked(ORIGIN_PATH)) {
             sampledData.setOrigin(originMaskingProvider.mask(sampledData.getOrigin()));

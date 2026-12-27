@@ -38,7 +38,7 @@ public class ItemSet extends BitSet implements Comparable<ItemSet> {
      *
      * @param itemSet the item set
      */
-    public ItemSet(final String itemSet) {
+    public ItemSet(final String itemSet) throws NumberFormatException {
         super();
 
         for (final String bitIndex : itemSet.replace('{', ' ').replace('}', ' ').split(",")) {

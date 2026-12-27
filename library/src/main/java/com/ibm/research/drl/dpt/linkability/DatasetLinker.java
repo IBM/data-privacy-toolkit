@@ -245,7 +245,7 @@ public class DatasetLinker {
      * @param linkInformation the link information
      * @return the number of matching target rows, or null if all columns were wildcards
      */
-    public Integer matchRow(List<String> sourceRow, Collection<LinkInfo> linkInformation) {
+    public Integer matchRow(List<String> sourceRow, Collection<LinkInfo> linkInformation) throws NumberFormatException {
         List<Set<Integer>> toBeLinked = new ArrayList<>();
 
         for (LinkInfo info : linkInformation) {

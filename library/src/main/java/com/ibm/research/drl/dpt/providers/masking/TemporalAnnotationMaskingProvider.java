@@ -107,7 +107,7 @@ public class TemporalAnnotationMaskingProvider implements MaskingProvider {
         return "";
     }
 
-    private int extractNumbers(String identifier) {
+    private int extractNumbers(String identifier) throws NumberFormatException {
         final Matcher matcher = getNumber.matcher(identifier);
 
         if (matcher.find()) {

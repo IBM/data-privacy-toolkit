@@ -168,7 +168,7 @@ public class TCloseness implements PrivacyConstraint {
         }
     }
 
-    private void initializeNumericalInformation(IPVDataset dataset, List<ColumnInformation> columnInformationList) {
+    private void initializeNumericalInformation(IPVDataset dataset, List<ColumnInformation> columnInformationList) throws NumberFormatException {
 
         for (int i = 0; i < columnInformationList.size(); i++) {
             ColumnInformation columnInformation = columnInformationList.get(i);
@@ -204,7 +204,7 @@ public class TCloseness implements PrivacyConstraint {
         return false;
     }
 
-    private boolean checkNumerical(IPVDataset members, Integer column) {
+    private boolean checkNumerical(IPVDataset members, Integer column) throws NumberFormatException {
         List<Double> partitionValues = new ArrayList<>();
 
         for (int i = 0; i < members.getNumberOfRows(); i++) {

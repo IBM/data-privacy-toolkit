@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class LatitudeLongitudeHierarchyTest {
 
     @Test
-    public void testLatLonHierarchy() {
+    public void testLatLonHierarchy() throws NumberFormatException {
         LatitudeLongitudeHierarchy hierarchy = new LatitudeLongitudeHierarchy();
 
         //7 decimal places precision 

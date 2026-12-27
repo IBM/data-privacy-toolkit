@@ -53,7 +53,7 @@ public class StatesUSManager extends ResourceBasedManager<State> {
     }
 
     @Override
-    protected List<Tuple<String, State>> parseResourceRecord(CSVRecord line, String countryCode) {
+    protected List<Tuple<String, State>> parseResourceRecord(CSVRecord line, String countryCode) throws NumberFormatException {
         String name = line.get(0);
         String abbreviation = line.get(1);
         Long population = Long.valueOf(line.get(5));

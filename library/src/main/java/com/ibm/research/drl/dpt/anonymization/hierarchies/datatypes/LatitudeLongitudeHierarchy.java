@@ -100,7 +100,7 @@ public class LatitudeLongitudeHierarchy implements GeneralizationHierarchy, Seri
     }
 
     @Override
-    public String encode(String value, int level, boolean randomizeOnFail) {
+    public String encode(String value, int level, boolean randomizeOnFail) throws NumberFormatException {
         if (level == 0) {
             return value;
         }

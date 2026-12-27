@@ -54,7 +54,7 @@ public class GeometricTest {
     }
 
     @Test
-    public void testCorrectResultsWithOptions() {
+    public void testCorrectResultsWithOptions() throws NumberFormatException {
         Geometric mechanism = new Geometric();
         DifferentialPrivacyMechanismOptions options = new DifferentialPrivacyMechanismOptions();
         options.setEpsilon(10);
@@ -76,7 +76,7 @@ public class GeometricTest {
     }
 
     @Test
-    public void testValidateMechanismOutput() {
+    public void testValidateMechanismOutput() throws NumberFormatException {
         Geometric mechanism = new Geometric();
         DifferentialPrivacyMechanismOptions options = new DifferentialPrivacyMechanismOptions();
 

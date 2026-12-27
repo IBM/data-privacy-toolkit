@@ -228,7 +228,7 @@ public class RandomGeneratorsTest {
     }
 
     @Test
-    public void testRandomHexSequence() {
+    public void testRandomHexSequence() throws NumberFormatException {
        assertEquals("", RandomGenerators.randomHexSequence(0));
 
        int sequenceLength = 5;

@@ -61,7 +61,7 @@ public class HashIntMaskingProvider implements MaskingProvider {
     }
 
     @Override
-    public String mask(String value) {
+    public String mask(String value) throws NumberFormatException {
         try {
             MessageDigest md = MessageDigest.getInstance(algorithm);
 

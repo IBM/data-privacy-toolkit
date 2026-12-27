@@ -93,7 +93,7 @@ public class CategoricalTest {
     }
 
     @Test
-    public void testDays() {
+    public void testDays() throws NumberFormatException {
         MaterializedHierarchy hierarchy = new MaterializedHierarchy();
         for(int i = Calendar.MONDAY; i <= Calendar.FRIDAY; i++) {
             hierarchy.add("" + i, "Weekday", "*");

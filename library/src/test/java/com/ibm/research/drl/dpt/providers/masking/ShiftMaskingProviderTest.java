@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ShiftMaskingProviderTest {
 
     @Test
-    public void testShiftValue() {
+    public void testShiftValue() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("shift.mask.value", 10.0d);
 
@@ -42,7 +42,7 @@ public class ShiftMaskingProviderTest {
     }
 
     @Test
-    public void testShiftValueNegativeAndIntegerOffset() {
+    public void testShiftValueNegativeAndIntegerOffset() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("shift.mask.value", -10);
 
