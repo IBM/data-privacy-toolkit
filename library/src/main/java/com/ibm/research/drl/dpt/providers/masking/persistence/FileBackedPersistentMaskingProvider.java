@@ -104,7 +104,7 @@ public class FileBackedPersistentMaskingProvider extends AbstractPersistentMaski
             mappings = loadFromFile(path);
             try {
                 PrintWriter writer = createWriter(path);
-                csvPrinter = new CSVPrinter(writer, CSVFormat.RFC4180.withDelimiter(',').withQuoteMode(QuoteMode.MINIMAL));
+                csvPrinter = new CSVPrinter(writer, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).build());
             } catch (IOException e) {
                 throw new RuntimeException("Unable to create file-backed cache", e);
             }
@@ -143,7 +143,7 @@ public class FileBackedPersistentMaskingProvider extends AbstractPersistentMaski
 
             try (BufferedReader reader = new BufferedReader(input)) {
                 for (String line = reader.readLine(); null != line; line = reader.readLine()) {
-                    CSVParser parser = CSVParser.parse(line, CSVFormat.RFC4180.withDelimiter(','));
+                    CSVParser parser = CSVParser.parse(line, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').build());
                     CSVRecord csvRecord = parser.getRecords().get(0);
 
                     int valueCode = Integer.parseInt(csvRecord.get(0));
