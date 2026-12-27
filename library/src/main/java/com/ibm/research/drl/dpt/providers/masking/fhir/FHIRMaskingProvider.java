@@ -209,6 +209,7 @@ public class FHIRMaskingProvider extends AbstractComplexMaskingProvider<String> 
      * @param identifier the String to mask
      * @return the masked String
      */
+    @Override
     public String mask(String identifier) {
 
         try {
