@@ -513,17 +513,17 @@ public final class DefaultMaskingConfiguration implements MaskingConfiguration, 
 
     @Override
     public boolean getBooleanValue(String key) {
-        return (boolean) getValue(key);
+        return (boolean) optionValue(key);
     }
 
     @Override
     public String getStringValue(String key) {
-        return (String) getValue(key);
+        return (String) optionValue(key);
     }
 
     @Override
     public JsonNode getJsonNodeValue(String key) {
-        return (JsonNode) getValue(key);
+        return (JsonNode) optionValue(key);
     }
 
     @Override
