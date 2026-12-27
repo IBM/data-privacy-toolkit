@@ -128,7 +128,7 @@ public class ItalianFiscalCodeIdentifier extends AbstractIdentifier {
                     matcher.group(2)
             );
 
-            if (isDayValid(day, month)) {
+            if (isDayValid(day)) {
                 return isChecksumValid(data);
             }
         }
@@ -171,7 +171,7 @@ public class ItalianFiscalCodeIdentifier extends AbstractIdentifier {
         );
     }
 
-    private boolean isDayValid(int day, String month) {
+    private boolean isDayValid(int day) {
         if (day > 40) {
             day -= 40;
         }

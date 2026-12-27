@@ -80,7 +80,7 @@ public class PDFFreeTextFormatProcessor implements FreeTextFormatProcessor {
 
             PDDocument maskedDocument = new PDDocument();
 
-            PDFont font = loadFont(document, maskedDocument);
+            PDFont font = loadFont();
 
             for (int pageNumber = 0; pageNumber < numOfPages; ++pageNumber) {
                 PDPage page = document.getPage(pageNumber);
@@ -107,7 +107,7 @@ public class PDFFreeTextFormatProcessor implements FreeTextFormatProcessor {
                 .trim();
     }
 
-    private PDFont loadFont(PDDocument original, PDDocument masked) {
+    private PDFont loadFont() {
         // TODO: add loading fonts from original document
         return new PDType1Font(Standard14Fonts.FontName.HELVETICA);
     }

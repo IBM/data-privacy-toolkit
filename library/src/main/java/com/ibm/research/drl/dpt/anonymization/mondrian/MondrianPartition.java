@@ -288,7 +288,7 @@ public class MondrianPartition implements Partition {
     private List<MondrianPartition> splitCategorical(int quasiIndex, int level) {
         switch (categoricalSplitStrategy) {
             case ORDER_BASED:
-                return splitCategoricalOrderBased(quasiIndex, level);
+                return splitCategoricalOrderBased(quasiIndex);
             case HIERARCHY_BASED:
             default:
                 return splitCategoricalHierarchyBased(quasiIndex);
@@ -321,7 +321,7 @@ public class MondrianPartition implements Partition {
         return results;
     }
 
-    private List<MondrianPartition> splitCategoricalOrderBased(int quasiIndex, int level) {
+    private List<MondrianPartition> splitCategoricalOrderBased(int quasiIndex) {
         int columnIndex = this.quasiColumns.get(quasiIndex);
         MaterializedHierarchy materializedHierarchy = (MaterializedHierarchy)
                 ((CategoricalInformation) this.columnInformationList.get(columnIndex)).getHierarchy();

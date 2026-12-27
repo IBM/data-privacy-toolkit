@@ -100,6 +100,7 @@ public class FHIRContactPointMaskingProvider extends AbstractComplexMaskingProvi
      * @param node the JsonNode to mask
      * @return the masked JsonNode
      */
+    @Override
     public JsonNode mask(JsonNode node) {
         try {
             FHIRContactPoint cc = JsonUtils.MAPPER.treeToValue(node, FHIRContactPoint.class);

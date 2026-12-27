@@ -59,7 +59,6 @@ public class RatioBasedMaskingProviderTest {
     @Test
     public void testMaskCompoundEmptyOperand() {
         String identifier = "5.0";
-        String fieldName = "Euro";
 
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("fail.mode", FailMode.RETURN_EMPTY);

@@ -70,7 +70,7 @@ public class ExcelMaskingProviderTest {
 
             String path = "/b2/$D$7";
 
-            String originalValue = ExcelUtils.getValue(inputBytes, DataTypeFormat.XLSX, path);
+            ExcelUtils.getValue(inputBytes, DataTypeFormat.XLSX, path);
 
             Map<String, DataMaskingTarget> maskingProviders = new HashMap<>();
             maskingProviders.put(path, new DataMaskingTarget(ProviderType.EMAIL, path));
@@ -96,7 +96,7 @@ public class ExcelMaskingProviderTest {
 
                 String path = "/b2/$D$7";
 
-                String originalValue = ExcelUtils.getValue(inputBytes, DataTypeFormat.XLSX, path);
+                ExcelUtils.getValue(inputBytes, DataTypeFormat.XLSX, path);
 
                 Map<String, DataMaskingTarget> maskingProviders = new HashMap<>();
                 maskingProviders.put(path, new DataMaskingTarget(ProviderType.EMAIL, path));

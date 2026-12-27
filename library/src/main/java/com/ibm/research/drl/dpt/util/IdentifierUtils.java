@@ -32,6 +32,8 @@ import java.util.*;
 /** Utility class for data-type identification operations. */
 public class IdentifierUtils {
     private static final Logger log = LogManager.getLogger(IdentifierUtils.class);
+    private static final Collection<Identifier> DEFAULT_IDENTIFIERS =
+            new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
 
     /** Not instantiable. */
     private IdentifierUtils() {}
@@ -120,7 +122,7 @@ public class IdentifierUtils {
     }
 
     private static int calculateFrequency(long count, long numberOfIdentified, long numberOfEmpty,
-                                          long numberOfUnknown, boolean considerEmptyForConfidence) {
+                                          boolean considerEmptyForConfidence) {
         long totalCount = numberOfIdentified;
         if (considerEmptyForConfidence) {
             totalCount += numberOfEmpty;
@@ -183,7 +185,7 @@ public class IdentifierUtils {
             }
 
             int typeFrequency = calculateFrequency(type.getCount(), numberOfIdentified, numberOfEmpty,
-                    numberOfUnknown, considerEmptyForConfidence);
+                    considerEmptyForConfidence);
 
             if (typeIdentifiedLessThanRequiredFrequency(typeName, typeFrequency, identificationConfiguration)) {
                 continue;
@@ -234,7 +236,7 @@ public class IdentifierUtils {
             log.debug("type: {} count: {}", typeName, type.getCount());
 
             int typeFrequency = calculateFrequency(type.getCount(), numberOfIdentified, numberOfEmpty,
-                    numberOfUnknown, considerEmptyForConfidence);
+                    considerEmptyForConfidence);
 
             log.debug("frequency: {}", typeFrequency);
 
@@ -294,7 +296,7 @@ public class IdentifierUtils {
     public static Map<ProviderType, Long> identifySingleValue(String value) {
         Map<ProviderType, Long> results = new HashMap<>();
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = DEFAULT_IDENTIFIERS;
 
         for (Identifier identifier : identifiers) {
             if (identifier.isOfThisType(value)) {

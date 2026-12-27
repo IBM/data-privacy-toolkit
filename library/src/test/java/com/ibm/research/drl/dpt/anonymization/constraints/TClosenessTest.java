@@ -82,7 +82,7 @@ public class TClosenessTest {
                         "bronchitis", "pneumonia", "stomach cancer"));
         long totalCount = 9L;
 
-        double distance = TCloseness.equalDistance(partitionValues, totalHistogram, totalCount);
+        TCloseness.equalDistance(partitionValues, totalHistogram, totalCount);
     }
     
     @Test

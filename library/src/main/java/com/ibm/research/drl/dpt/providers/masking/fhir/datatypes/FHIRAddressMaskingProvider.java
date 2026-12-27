@@ -53,6 +53,8 @@ public class FHIRAddressMaskingProvider extends AbstractComplexMaskingProvider<J
     private static final StreetNameManager streetNameManager = StreetNameManager.getInstance();
     /** Whether to preserve only the state/region component. */
     private final boolean preserveStateOnly;
+    /** Whether to remove extensions from the address. */
+    private final boolean removeExtensions;
     /** Secure random source. */
     private final SecureRandom random;
 
@@ -67,7 +69,7 @@ public class FHIRAddressMaskingProvider extends AbstractComplexMaskingProvider<J
     public FHIRAddressMaskingProvider(MaskingConfiguration maskingConfiguration, Set<String> maskedFields, String fieldPath, MaskingProviderFactory factory) {
         super("fhir", maskingConfiguration, maskedFields, factory);
 
-        boolean removeExtensions = maskingConfiguration.getBooleanValue("fhir.address.removeExtensions");
+        this.removeExtensions = maskingConfiguration.getBooleanValue("fhir.address.removeExtensions");
         this.preserveStateOnly = maskingConfiguration.getBooleanValue("fhir.address.preserveStateOnly");
 
         this.cityMaskingProvider = this.factory.get(ProviderType.CITY, maskingConfiguration);
@@ -143,6 +145,10 @@ public class FHIRAddressMaskingProvider extends AbstractComplexMaskingProvider<J
 
             address.setLine(Arrays.asList(randomStreetNumber + " " + randomStreetName, randomCity, randomCountry));
             address.setText(randomStreetNumber + " " + randomStreetName + ", " + randomCity + " " + randomCountry);
+        }
+
+        if (this.removeExtensions) {
+            address.setExtension(null);
         }
 
         return address;

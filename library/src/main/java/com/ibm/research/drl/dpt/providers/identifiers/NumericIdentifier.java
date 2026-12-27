@@ -51,7 +51,7 @@ public class NumericIdentifier extends AbstractIdentifier {
         }
 
         try {
-            Double d = Double.parseDouble(data);
+            Double.parseDouble(data);
             return true;
         } catch (Exception ignored) {
         }

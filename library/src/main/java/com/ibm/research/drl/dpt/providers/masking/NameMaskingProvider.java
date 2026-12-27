@@ -59,6 +59,19 @@ public class NameMaskingProvider extends AbstractComplexMaskingProvider<String> 
      * @param factory       the masking provider factory
      */
     public NameMaskingProvider(String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
+        this(new SecureRandom(), complexType, configuration, maskedFields, factory);
+    }
+
+    /**
+     * Constructs a NameMaskingProvider with an explicit random source.
+     *
+     * @param random               the secure random source
+     * @param complexType          the complex type name
+     * @param configuration        the masking configuration
+     * @param maskedFields         the set of fields already masked
+     * @param factory              the masking provider factory
+     */
+    public NameMaskingProvider(SecureRandom random, String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
         super(complexType, configuration, maskedFields, factory);
 
         names = NamesManager.instance();
@@ -68,7 +81,7 @@ public class NameMaskingProvider extends AbstractComplexMaskingProvider<String> 
         this.getPseudorandom = configuration.getBooleanValue("names.mask.pseudorandom");
         this.virtualField = configuration.getStringValue("names.mask.virtualField");
 
-        this.random = new SecureRandom();
+        this.random = random;
 
         if (this.virtualField != null) {
             MaskingConfiguration subConf = getConfigurationForSubfield(this.virtualField, configuration);
@@ -98,14 +111,14 @@ public class NameMaskingProvider extends AbstractComplexMaskingProvider<String> 
     }
 
     /**
-     * Constructs a NameMaskingProvider (ignores the {@link SecureRandom} parameter).
+     * Constructs a NameMaskingProvider with an explicit random source.
      *
-     * @param random               ignored random parameter
+     * @param random               the secure random source
      * @param maskingConfiguration the masking configuration
      * @param factory              the masking provider factory
      */
     public NameMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration, MaskingProviderFactory factory) {
-        this("name", maskingConfiguration, Collections.emptySet(), factory);
+        this(random, "name", maskingConfiguration, Collections.emptySet(), factory);
     }
 
     @Override

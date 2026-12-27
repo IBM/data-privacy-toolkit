@@ -74,8 +74,7 @@ public class CreditCardMaskingProviderTest {
             long startMillis = System.currentTimeMillis();
 
             for (int i = 0; i < N; i++) {
-                @SuppressWarnings("unused")
-                String maskedValue = maskingProvider.mask(originalCC);
+                maskingProvider.mask(originalCC);
             }
 
             long diff = System.currentTimeMillis() - startMillis;

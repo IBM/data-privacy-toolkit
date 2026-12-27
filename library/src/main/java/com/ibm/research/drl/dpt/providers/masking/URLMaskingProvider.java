@@ -34,6 +34,9 @@ import java.util.*;
 
 /** Masking provider for URL values. */
 public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
+    /** Identifiers used to detect the types of the query parameters. */
+    private static final Collection<Identifier> DEFAULT_IDENTIFIERS =
+            new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
     /** Whether to mask the username and password components of the URL. */
     private final boolean maskUsernamePassword;
     /** Whether to randomise the port number. */
@@ -64,9 +67,13 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
      * @param factory        the masking provider factory
      */
     public URLMaskingProvider(String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
+        this(new SecureRandom(), complexType, configuration, maskedFields, factory);
+    }
+
+    private URLMaskingProvider(SecureRandom random, String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
         super(complexType, configuration, maskedFields, factory);
 
-        this.random = new SecureRandom();
+        this.random = random;
         this.maskUsernamePassword = configuration.getBooleanValue("url.mask.usernamePassword");
         this.randomizePort = configuration.getBooleanValue("url.mask.port");
         this.preserveDomains = configuration.getIntValue("url.preserve.domains");
@@ -99,12 +106,12 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
     /**
      * Constructs a URLMaskingProvider with an explicit random source.
      *
-     * @param random               the secure random source (unused; kept for API compatibility)
+     * @param random               the secure random source
      * @param maskingConfiguration the masking configuration
      * @param factory              the masking provider factory
      */
     public URLMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration, MaskingProviderFactory factory) {
-        this("url", maskingConfiguration, Collections.emptySet(), factory);
+        this(random, "url", maskingConfiguration, Collections.emptySet(), factory);
     }
 
     private int randomizePort(int exceptionPort) {
@@ -173,7 +180,7 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
             return query;
         }
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = DEFAULT_IDENTIFIERS;
 
         String[] tokens = query.split("&");
         String[] maskedTokens = new String[tokens.length];

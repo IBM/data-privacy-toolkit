@@ -68,8 +68,6 @@ public class HypergeometricRiskMetric implements RiskMetric {
     public double report() {
         double risk = 0.0;
 
-        final double p = n / _N;
-
         for (int k = 0; k < F.size(); ++k) {
             final int Fk = extractFk(k);
 

@@ -175,8 +175,7 @@ public class AddressMaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    @SuppressWarnings("unused")
-                    String maskedValue = maskingProvider.mask(originalValue);
+                    maskingProvider.mask(originalValue);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;

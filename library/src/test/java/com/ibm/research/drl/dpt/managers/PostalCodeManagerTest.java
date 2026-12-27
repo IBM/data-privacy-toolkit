@@ -51,7 +51,7 @@ public class PostalCodeManagerTest {
         String code = "99503";
 
         for (int i = 0; i < N; i++) {
-            String maskedValue = postalCodeManager.getClosestPostalCode(code, 10);
+            postalCodeManager.getClosestPostalCode(code, 10);
         }
 
         long diff = System.currentTimeMillis() - startMillis;

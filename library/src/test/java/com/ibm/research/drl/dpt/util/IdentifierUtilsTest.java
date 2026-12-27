@@ -211,7 +211,7 @@ public class IdentifierUtilsTest {
     @Disabled
     public void testDumpIdentifiers() {
 
-        for(Identifier identifier: IdentifierFactory.defaultIdentifiers()) {
+        for(Identifier identifier: new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers()) {
             System.out.println("|" + identifier.getType().getName() + "|" + identifier.getDescription() + "|" );
         }
     }

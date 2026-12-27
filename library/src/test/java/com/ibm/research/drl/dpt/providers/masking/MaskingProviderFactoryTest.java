@@ -62,7 +62,7 @@ public class MaskingProviderFactoryTest {
                 identifiedTypes);
 
         maskingProviderFactory.registerMaskingProviderClass(FoobarMaskingProvider.class, foobarType);
-        MaskingProvider maskingProvider = maskingProviderFactory.get("f1");
+        MaskingProvider maskingProvider = maskingProviderFactory.get("f1", foobarType);
         assertTrue(maskingProvider instanceof FoobarMaskingProvider);
         assertEquals("foobar123", maskingProvider.mask(""));
     }
@@ -78,7 +78,7 @@ public class MaskingProviderFactoryTest {
                 identifiedTypes);
 
     /* Get the masking provider and mask a value */
-        MaskingProvider maskingProvider = maskingProviderFactory.get("name");
+        MaskingProvider maskingProvider = maskingProviderFactory.get("name", ProviderType.NAME);
         String maskedValue = maskingProvider.mask("John Smith");
         System.out.println(maskedValue);
     }

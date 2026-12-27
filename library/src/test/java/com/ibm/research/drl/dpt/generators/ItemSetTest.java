@@ -72,7 +72,7 @@ public class ItemSetTest {
         queue.add(new ItemSet(1, 1, 2, 3));
 
         while (!queue.isEmpty()) {
-            ItemSet is = queue.poll();
+            queue.poll();
         }
     }
 

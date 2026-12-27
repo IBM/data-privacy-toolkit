@@ -61,7 +61,7 @@ public class LatitudeLongitudeMaskingProviderTest {
         assertThrows(IllegalArgumentException.class, () -> {
             MaskingConfiguration configuration = new DefaultMaskingConfiguration();
             configuration.setValue("latlon.offset.minimumRadius", 5);
-            MaskingProvider latlonMaskingProvider = new LatitudeLongitudeMaskingProvider(configuration);
+            new LatitudeLongitudeMaskingProvider(configuration);
         });
     }
 
@@ -98,7 +98,7 @@ public class LatitudeLongitudeMaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    String maskedValue = maskingProvider.mask(originalValue);
+                    maskingProvider.mask(originalValue);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;

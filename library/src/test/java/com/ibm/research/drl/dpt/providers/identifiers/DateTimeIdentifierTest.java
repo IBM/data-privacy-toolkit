@@ -198,7 +198,7 @@ public class DateTimeIdentifierTest {
             long startMillis = System.currentTimeMillis();
 
             for (int i = 0; i < N; i++) {
-                boolean b = identifier.isOfThisType(originalDateTime);
+                identifier.isOfThisType(originalDateTime);
             }
 
             long diff = System.currentTimeMillis() - startMillis;
@@ -217,7 +217,7 @@ public class DateTimeIdentifierTest {
         f.setLenient(true);
         
         ParsePosition position = new ParsePosition(0);
-        Date d = f.parse(data, position);
+        f.parse(data, position);
         int index = position.getIndex();
         System.out.println("\t\t" + index);
     }

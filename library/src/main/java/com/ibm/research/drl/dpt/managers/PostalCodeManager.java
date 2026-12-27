@@ -53,7 +53,7 @@ public class PostalCodeManager implements Manager {
         this.postalCodeList = new ArrayList<>();
 
         this.postalCodeMap = new MapWithRandomPick<>(new HashMap<String, PostalCode>());
-        this.postalCodeMap.getMap().putAll(readPostalCodeCodeList(resourceList));
+        this.postalCodeMap.putAll(readPostalCodeCodeList(resourceList));
         this.postalCodeMap.setKeyList();
 
         try {
@@ -77,8 +77,6 @@ public class PostalCodeManager implements Manager {
     private Map<String, List<PostalCode>> precomputeNeighbors() {
         Map<String, List<PostalCode>> neighborsMap = new HashMap<>();
 
-        int numberOfPostalCodes = postalCodeList.size();
-
         for (Location location : postalCodeList) {
             PostalCode postalCode = (PostalCode) location;
             String name = postalCode.getName();
@@ -93,11 +91,8 @@ public class PostalCodeManager implements Manager {
 
         for (ResourceEntry entry : entries) {
             InputStream inputStream = entry.createStream();
-            String locale = entry.getCountryCode();
-
             try (CSVParser reader = Readers.createCSVReaderFromStream(inputStream)) {
                 for (CSVRecord line : reader) {
-                    String countryName = line.get(0);
                     String code = line.get(1);
                     Double latitude = Double.parseDouble(line.get(2));
                     Double longitude = Double.parseDouble(line.get(3));
@@ -136,7 +131,7 @@ public class PostalCodeManager implements Manager {
     @SuppressWarnings("unchecked")
     public List<PostalCode> getClosestPostalCodes(String postalCode, int k) {
         String key = postalCode.toUpperCase();
-        PostalCode lookup = this.postalCodeMap.getMap().get(key);
+        PostalCode lookup = this.postalCodeMap.get(key);
 
         if (lookup == null) {
             return new ArrayList<>();
@@ -177,6 +172,6 @@ public class PostalCodeManager implements Manager {
 
     @Override
     public boolean isValidKey(String postalCode) {
-        return postalCodeMap.getMap().containsKey(postalCode.toUpperCase());
+        return postalCodeMap.containsKey(postalCode.toUpperCase());
     }
 }

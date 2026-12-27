@@ -136,7 +136,7 @@ public class IPAddressMaskingProvider implements MaskingProvider {
 
         }
 
-        return StringUtils.join(maskedParts, ':');
+        return StringUtils.join(maskedParts, ':') + suffix;
     }
 
 

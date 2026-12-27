@@ -130,16 +130,16 @@ public class LatticeNode {
 
     @Override
     public boolean equals(Object o) {
-        return !(null == o || !(o instanceof LatticeNode)) && equals((LatticeNode) o);
+        return o instanceof LatticeNode otherNode && hasSameValues(otherNode);
     }
 
     /**
-     * Equals boolean.
+     * Returns whether this node has the same values as the other node.
      *
      * @param otherNode the other node
      * @return the boolean
      */
-    public boolean equals(LatticeNode otherNode) {
+    private boolean hasSameValues(LatticeNode otherNode) {
         int[] otherValues = otherNode.getValues();
 
         if (values.length != otherValues.length) {

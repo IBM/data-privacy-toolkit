@@ -52,7 +52,7 @@ public class HashUtilsTest {
         long start = System.currentTimeMillis();
 
         for(int i = 0; i < N; i++) {
-            var l = HashUtils.longFromHash("000000");
+            HashUtils.longFromHash("000000");
         }
 
         System.out.println("N: " + N + ", time: " + (System.currentTimeMillis() - start));

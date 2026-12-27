@@ -218,7 +218,7 @@ public class PRIMAAnnotator extends AbstractNLPAnnotator {
         return true;
     }
 
-    private List<IdentifiedEntity> identifySentence(String sentence, int offset, String text, Language language) {
+    private List<IdentifiedEntity> identifySentence(String sentence, int offset, String text) {
         List<IdentifiedEntity> identifiedEntities = new ArrayList<>();
 
         sentence = removeTrailingPunctuation(sentence);
@@ -232,7 +232,7 @@ public class PRIMAAnnotator extends AbstractNLPAnnotator {
             tokenPositionsWithinSentence = tokenizer.tokenizePos(sentence).clone();
 
             tokens = tokenizeForPOSIfRequired(sentence);
-            tags = applyPosTagIfRequired(tokens);
+            tags = applyPosTagIfRequired();
         }
 
         PrimaShingleGenerator shingleGenerator = new PrimaShingleGenerator(MIN_SHINGLE_SIZE, MAX_SHINGLE_SIZE);
@@ -278,7 +278,7 @@ public class PRIMAAnnotator extends AbstractNLPAnnotator {
         return new String[0];
     }
 
-    private String[] applyPosTagIfRequired(String[] tokens) {
+    private String[] applyPosTagIfRequired() {
         return new String[0];
     }
 
@@ -494,10 +494,10 @@ public class PRIMAAnnotator extends AbstractNLPAnnotator {
             for (Span sentenceSpan : sentenceSpans) {
                 String sentence = text.substring(sentenceSpan.getStart(), sentenceSpan.getEnd());
                 int offset = sentenceSpan.getStart();
-                identifiedEntities.addAll(identifySentence(sentence, offset, text, language));
+                identifiedEntities.addAll(identifySentence(sentence, offset, text));
             }
         } else {
-            identifiedEntities.addAll(identifySentence(text, 0, text, language));
+            identifiedEntities.addAll(identifySentence(text, 0, text));
         }
 
         return identifiedEntities;
