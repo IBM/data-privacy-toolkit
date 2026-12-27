@@ -639,7 +639,7 @@ public class OLATest {
                 String filename = "/tmp/random1_4q_" + k + "_" + suppressionRate;
                 try (
                         FileWriter fw = new FileWriter(filename);
-                CSVPrinter writer = new CSVPrinter(fw, CSVFormat.RFC4180.withDelimiter(',').withQuoteMode(QuoteMode.MINIMAL))) {
+                CSVPrinter writer = new CSVPrinter(fw, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).build())) {
                     for (int i = 0; i < anonymized.getNumberOfRows(); i++) {
                         writer.printRecord(anonymized.getRow(i));
                     }
