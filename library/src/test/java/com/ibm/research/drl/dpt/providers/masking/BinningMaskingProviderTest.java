@@ -142,6 +142,33 @@ public class BinningMaskingProviderTest {
 
         assertEquals(22.5, Double.parseDouble(maskedValue), 0.0001);
     }
+
+    @Test
+    public void testNegativeValues() {
+        MaskingProvider maskingProvider = new BinningMaskingProvider();
+
+        assertEquals("-5-0", maskingProvider.mask("-3"));
+        assertEquals("-10--5", maskingProvider.mask("-7"));
+        assertEquals("-25--20", maskingProvider.mask("-22"));
+        assertEquals("-5-0", maskingProvider.mask("-0.5"));
+    }
+
+    @Test
+    public void testNegativeBinMean() {
+        MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
+        maskingConfiguration.setValue("binning.mask.binSize", 5);
+        maskingConfiguration.setValue("binning.mask.returnBinMean", true);
+        MaskingProvider maskingProvider = new BinningMaskingProvider(maskingConfiguration);
+
+        assertEquals(-7.5, Double.parseDouble(maskingProvider.mask("-7")), 0.0001);
+    }
+
+    @Test
+    public void testValuesLargerThanInt() {
+        MaskingProvider maskingProvider = new BinningMaskingProvider();
+
+        assertEquals("3000000000-3000000005", maskingProvider.mask("3000000000"));
+    }
 }
 
 
