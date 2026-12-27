@@ -27,6 +27,7 @@ import org.junit.jupiter.api.Test;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.Locale;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -712,16 +713,28 @@ public class DateTimeMaskingProviderTest {
     }
 
     @Test
-    @Disabled("Ignored because of Java inconsistencies in WEEK_OF_YEAR")
     public void testGeneralizeWeekYear() {
-        MaskingConfiguration configuration = new DefaultMaskingConfiguration();
-        configuration.setValue("datetime.generalize.weekyear", true);
+        assertEquals("01/2016", maskWithWeekYear("05-01-2016 00:00:00"));
+    }
 
-        DateTimeMaskingProvider maskingProvider = new DateTimeMaskingProvider(configuration);
-        String originalDateTime = "05-01-2016 00:00:00";
-        String maskedDateTime = maskingProvider.mask(originalDateTime);
+    @Test
+    public void testGeneralizeWeekYearAtNewYear() {
+        assertEquals("01/2025", maskWithWeekYear("31-12-2024 00:00:00"));
+        assertEquals("01/2020", maskWithWeekYear("31-12-2019 00:00:00"));
+        assertEquals("01/2026", maskWithWeekYear("31-12-2025 00:00:00"));
+        assertEquals("53/2020", maskWithWeekYear("01-01-2021 00:00:00"));
+    }
 
-        assertEquals("01/2016", maskedDateTime);
+    private String maskWithWeekYear(String dateTime) {
+        Locale previous = Locale.getDefault();
+        Locale.setDefault(Locale.UK);
+        try {
+            MaskingConfiguration configuration = new DefaultMaskingConfiguration();
+            configuration.setValue("datetime.generalize.weekyear", true);
+            return new DateTimeMaskingProvider(configuration).mask(dateTime);
+        } finally {
+            Locale.setDefault(previous);
+        }
     }
 
     @Test

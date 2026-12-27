@@ -606,9 +606,9 @@ public class DateTimeMaskingProvider implements MaskingProvider {
         }
 
         if (generalizeWeekYear) {
-            int originalYear = cal.get(Calendar.YEAR);
             int originalWeek = cal.get(Calendar.WEEK_OF_YEAR);
-            return String.format("%02d/%d", originalWeek, originalYear);
+            int originalWeekYear = cal.getWeekYear();
+            return String.format("%02d/%d", originalWeek, originalWeekYear);
 
         }
 
