@@ -289,7 +289,7 @@ public class DatasetGeneralizer {
             List<String> anonymizedRow = generalizeRow(originalRow, columnInformationList, levels);
 
             StringWriter stringWriter = new StringWriter();
-            CSVPrinter csvPrinter = new CSVPrinter(stringWriter, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).build());
+            CSVPrinter csvPrinter = new CSVPrinter(stringWriter, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).get());
             csvPrinter.printRecord(anonymizedRow);
             String anonRow = stringWriter.toString().trim();
 
