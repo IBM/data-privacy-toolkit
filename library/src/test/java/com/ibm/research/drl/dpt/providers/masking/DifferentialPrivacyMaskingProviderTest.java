@@ -196,7 +196,7 @@ public class DifferentialPrivacyMaskingProviderTest {
             configuration.setValue("differentialPrivacy.range.max", 0);
             DifferentialPrivacyMaskingProvider provider = new DifferentialPrivacyMaskingProvider(configuration);
             String valueString = provider.mask("0.5");
-            double value = Double.parseDouble(valueString);
+            double value = parseDouble(valueString);
 
             assertThat(value, is(0.5)); // useless, as it should throw earlier
         });

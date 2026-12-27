@@ -56,7 +56,7 @@ public class DatasetLinker {
         return value.toUpperCase();
     }
 
-    private void buildTargetIndex(InputStream target, Collection<LinkInfo> linkInfos) throws IOException {
+    private void buildTargetIndex(InputStream target, Collection<LinkInfo> linkInfos) throws IOException, NumberFormatException {
         logger.debug("Building target index for {}", linkInfos);
 
         int nCols = Integer.MIN_VALUE;

@@ -123,7 +123,6 @@ public class ItalianFiscalCodeIdentifier extends AbstractIdentifier {
         Matcher matcher = pattern.matcher(data);
 
         if (matcher.matches()) {
-            String month = matcher.group(1);
             int day = Integer.parseInt(
                     matcher.group(2)
             );

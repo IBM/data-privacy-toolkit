@@ -59,8 +59,6 @@ public class GeoUtils {
 
         double lon = Math.atan2(y, x);
         double lat = Math.atan2((z + Math.pow(ep, 2) * b * Math.pow(Math.sin(th), 3)), (p - esq * R * Math.pow(Math.cos(th), 3)));
-        double N = R / (Math.sqrt(1 - esq * Math.pow(Math.sin(lat), 2)));
-
         // mod lat to 0-2pi
         lon = lon % (2 * Math.PI);
 
