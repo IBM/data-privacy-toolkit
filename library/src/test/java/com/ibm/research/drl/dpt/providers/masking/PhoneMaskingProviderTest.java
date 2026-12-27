@@ -69,7 +69,7 @@ public class PhoneMaskingProviderTest {
     @Test
     public void testMaskUSNumber() {
         PhoneMaskingProvider phoneMaskingProvider = new PhoneMaskingProvider();
-        PhoneIdentifier phoneIdentifier = new PhoneIdentifier();
+        new PhoneIdentifier();
 
         String originalPhone = "3471234567";
         String maskedPhone = phoneMaskingProvider.mask(originalPhone);
@@ -130,7 +130,7 @@ public class PhoneMaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    String maskedValue = maskingProvider.mask(originalValue);
+                    maskingProvider.mask(originalValue);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;

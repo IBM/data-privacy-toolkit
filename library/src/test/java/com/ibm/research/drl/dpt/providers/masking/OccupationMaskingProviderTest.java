@@ -107,7 +107,7 @@ public class OccupationMaskingProviderTest {
         maskingConfiguration.setValue("occupation.mask.generalize", true);
 
         MaskingProvider maskingProvider = new OccupationMaskingProvider(maskingConfiguration);
-        Identifier identifier = new OccupationIdentifier();
+        new OccupationIdentifier();
 
         String occupation = "actor";
         String maskedValue = maskingProvider.mask(occupation);

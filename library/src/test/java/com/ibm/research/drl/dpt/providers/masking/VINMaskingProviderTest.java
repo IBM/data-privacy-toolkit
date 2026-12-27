@@ -72,7 +72,7 @@ public class VINMaskingProviderTest {
         configuration.setValue("vin.wmi.preserve", true);
         configuration.setValue("vin.vds.preserve", false);
         MaskingProvider vinMaskingProvider = new VINMaskingProvider(new SecureRandom(), configuration);
-        VINManager vinManager = new VINManager();
+        new VINManager();
 
         String vin = "1B312345678901234";
         String maskedResult = vinMaskingProvider.mask(vin);
@@ -109,7 +109,7 @@ public class VINMaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    String maskedValue = maskingProvider.mask(originalValue);
+                    maskingProvider.mask(originalValue);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;
