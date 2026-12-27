@@ -122,7 +122,7 @@ public class EstimatedRiskTest {
             List<String> anonymizedRow = dataset.getRow(i); 
 
             StringWriter stringWriter = new StringWriter();
-            CSVPrinter csvPrinter = new CSVPrinter(stringWriter, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).build());
+            CSVPrinter csvPrinter = new CSVPrinter(stringWriter, CSVFormat.Builder.create(CSVFormat.RFC4180).setDelimiter(',').setQuoteMode(QuoteMode.MINIMAL).get());
             csvPrinter.printRecord(anonymizedRow);
             String anonRow = stringWriter.toString().trim();
 
