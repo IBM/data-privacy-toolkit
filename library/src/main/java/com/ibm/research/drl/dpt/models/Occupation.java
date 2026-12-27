@@ -24,10 +24,21 @@ import java.util.List;
  * Model representing an occupation with one or more category tags, associated with a country code.
  */
 public class Occupation implements LocalizedEntity {
+    /** The name of the occupation. */
+    private final String name;
     /** The country code this name belongs to. */
     private final String nameCountryCode;
     /** The list of occupation categories. */
     private final List<String> categories;
+
+    /**
+     * Returns the name of the occupation.
+     *
+     * @return the name
+     */
+    public String getName() {
+        return name;
+    }
 
     /**
      * Gets name country code.
@@ -56,6 +67,7 @@ public class Occupation implements LocalizedEntity {
      * @param categories      the categories
      */
     public Occupation(String name, String nameCountryCode, List<String> categories) {
+        this.name = name;
         this.categories = categories;
         this.nameCountryCode = nameCountryCode;
     }
