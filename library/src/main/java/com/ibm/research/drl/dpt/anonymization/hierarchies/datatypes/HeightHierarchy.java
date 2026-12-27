@@ -65,7 +65,7 @@ public class HeightHierarchy implements GeneralizationHierarchy {
     }
 
     @Override
-    public int getNodeLevel(String value) {
+    public int getNodeLevel(String value) throws NumberFormatException {
         String[] tokens = value.split("-");
         if (tokens.length == 1) {
             if (topTerm.equals(value)) {
@@ -95,7 +95,7 @@ public class HeightHierarchy implements GeneralizationHierarchy {
     }
 
     @Override
-    public String encode(String valueString, int level, boolean randomizeOnFail) {
+    public String encode(String valueString, int level, boolean randomizeOnFail) throws NumberFormatException {
         if (level <= 0) {
             return valueString;
         }

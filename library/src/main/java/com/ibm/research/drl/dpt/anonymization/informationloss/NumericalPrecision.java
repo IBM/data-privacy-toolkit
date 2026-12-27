@@ -115,7 +115,7 @@ public class NumericalPrecision implements InformationMetric {
         return new InformationLossResult(iloss, 0.0d, 1.0d);
     }
 
-    private double intervalToRange(String interval) {
+    private double intervalToRange(String interval) throws NumberFormatException {
         String[] extremes = interval.split("-");
 
         if (extremes.length == 0) {
@@ -129,7 +129,7 @@ public class NumericalPrecision implements InformationMetric {
         return Double.parseDouble(extremes[1]) - Double.parseDouble(extremes[0]);
     }
 
-    private double getGlobalRange(IPVDataset original, int columnIndex) {
+    private double getGlobalRange(IPVDataset original, int columnIndex) throws NumberFormatException {
         double globalMin = Double.POSITIVE_INFINITY;
         double globalMax = Double.NEGATIVE_INFINITY;
 

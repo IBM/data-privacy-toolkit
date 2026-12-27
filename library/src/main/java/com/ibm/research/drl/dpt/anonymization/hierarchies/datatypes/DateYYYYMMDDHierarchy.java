@@ -73,7 +73,7 @@ public class DateYYYYMMDDHierarchy implements GeneralizationHierarchy {
         }
     }
 
-    private Set<String> enumerateDaysInYearMonth(String year, String month) {
+    private Set<String> enumerateDaysInYearMonth(String year, String month) throws NumberFormatException {
         LocalDate from = LocalDate.of(
                 Year.parse(year).getValue(),
                 Month.of(Integer.parseInt(month, 10)),

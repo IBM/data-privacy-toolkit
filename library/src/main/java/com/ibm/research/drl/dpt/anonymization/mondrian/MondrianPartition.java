@@ -142,7 +142,7 @@ public class MondrianPartition implements Partition {
         return true;
     }
 
-    private List<Double> extractValues(int columnIndex) {
+    private List<Double> extractValues(int columnIndex) throws NumberFormatException {
         List<Double> values = new ArrayList<>();
         Set<String> valueSet = new HashSet<>();
 
@@ -201,7 +201,7 @@ public class MondrianPartition implements Partition {
      * @param level      the generalization level
      * @return a list of sub-partitions
      */
-    public List<MondrianPartition> splitNumerical(int quasiIndex, int level) {
+    public List<MondrianPartition> splitNumerical(int quasiIndex, int level) throws NumberFormatException {
         int columnIndex = this.quasiColumns.get(quasiIndex);
         List<Double> values = extractValues(columnIndex);
 

@@ -62,7 +62,7 @@ public class Geometric implements DPMechanism {
     }
 
     @Override
-    public void analyseForParams(List<Partition> equivalenceClasses, int columnIndex) {
+    public void analyseForParams(List<Partition> equivalenceClasses, int columnIndex) throws NumberFormatException {
         this.lowerBound = Double.POSITIVE_INFINITY;
         this.upperBound = Double.NEGATIVE_INFINITY;
 

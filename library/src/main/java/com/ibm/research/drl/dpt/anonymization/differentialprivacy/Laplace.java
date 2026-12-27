@@ -64,7 +64,7 @@ public class Laplace implements DPMechanism {
     }
 
     @Override
-    public void analyseForParams(List<Partition> equivalenceClasses, final int columnIndex) {
+    public void analyseForParams(List<Partition> equivalenceClasses, final int columnIndex) throws NumberFormatException {
         this.lowerBound = Double.POSITIVE_INFINITY;
         this.upperBound = Double.NEGATIVE_INFINITY;
 

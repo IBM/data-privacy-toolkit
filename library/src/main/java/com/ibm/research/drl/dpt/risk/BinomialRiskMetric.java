@@ -170,7 +170,7 @@ public class BinomialRiskMetric implements RiskMetric {
     }
 
     @Override
-    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) {
+    public RiskMetric initialize(IPVDataset original, IPVDataset anonymized, List<ColumnInformation> columnInformationList, int k, Map<String, String> options) throws NumberFormatException {
         List<Partition> partitions = AnonymizationUtils.generatePartitionsForLinking(anonymized, columnInformationList);
         n = anonymized.getNumberOfRows();
         N = Integer.parseInt(options.get(POPULATION));

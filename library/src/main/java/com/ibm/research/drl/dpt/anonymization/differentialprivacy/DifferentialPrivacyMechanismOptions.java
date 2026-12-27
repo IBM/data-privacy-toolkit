@@ -94,7 +94,7 @@ public class DifferentialPrivacyMechanismOptions implements AnonymizationAlgorit
     }
 
     @Override
-    public int getIntValue(String optionName) {
+    public int getIntValue(String optionName) throws NumberFormatException {
         return Integer.parseInt(values.get(optionName));
     }
 
