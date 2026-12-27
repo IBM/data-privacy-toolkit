@@ -33,7 +33,7 @@ public class ExcelFormatProcessorTest {
     @Test
     public void testIdentifyStreamXLSX() throws Exception {
         try (InputStream inputStream = ExcelFormatProcessorTest.class.getResourceAsStream("/sampleXLS.xlsx")) {
-            IdentificationReport results = new ExcelFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XLSX, null, IdentifierFactory.defaultIdentifiers(), -1);
+            IdentificationReport results = new ExcelFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XLSX, null, new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
 
             assertThat(results.getRawResults().size(), greaterThan(0));
         }
@@ -42,7 +42,7 @@ public class ExcelFormatProcessorTest {
     @Test
     public void testIdentifyStreamXLS() throws Exception {
         try (InputStream inputStream = ExcelFormatProcessorTest.class.getResourceAsStream("/sampleXLS.xls")) {
-            IdentificationReport results = new ExcelFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XLS, null, IdentifierFactory.defaultIdentifiers(), -1);
+            IdentificationReport results = new ExcelFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.XLS, null, new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
 
             assertThat(results.getRawResults().size(), greaterThan(0));
         }

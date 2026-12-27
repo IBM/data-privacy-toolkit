@@ -211,7 +211,7 @@ public class JSONFormatProcessorTest {
 
         IdentificationReport allResults =
                 new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON,
-                        new JSONDatasetOptions(), IdentifierFactory.defaultIdentifiers(), -1);
+                        new JSONDatasetOptions(), new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
         
         Map<String, IdentifiedType> results = allResults.getBestTypes();
 
@@ -229,7 +229,7 @@ public class JSONFormatProcessorTest {
 
         IdentificationReport allResults =
                 new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON,
-                        new JSONDatasetOptions(), IdentifierFactory.defaultIdentifiers(), -1);
+                        new JSONDatasetOptions(), new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
 
         Map<String, IdentifiedType> results = allResults.getBestTypes();
 
@@ -246,7 +246,7 @@ public class JSONFormatProcessorTest {
     public void testIdentifyJSONElementsInnerObjects2() throws Exception {
         String jsonS = "{\"a\" : [{\"a\": \"foo@gmail.com\"}, {\"a\" : \"boo@gmail.com\"}, null, {\"a\": \"goo@gmail.com\"}]}";
 
-        IdentificationReport allResults = new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON, new JSONDatasetOptions(), IdentifierFactory.defaultIdentifiers(), -1);
+        IdentificationReport allResults = new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON, new JSONDatasetOptions(), new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
         
         Map<String, IdentifiedType> results = allResults.getBestTypes();
 
@@ -267,7 +267,7 @@ public class JSONFormatProcessorTest {
         String jsonS = "{\"a\": [\"foo@gmail.com\"], \"b\": null, \"c\": \"John\", \"d\": 123}";
 
         IdentificationReport allResults =
-                new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON, new JSONDatasetOptions(), IdentifierFactory.defaultIdentifiers(), -1);
+                new JSONFormatProcessor().identifyTypesStream(new ByteArrayInputStream(jsonS.getBytes()), DataTypeFormat.JSON, new JSONDatasetOptions(), new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
         
         Map<String, IdentifiedType> results = allResults.getBestTypes();
 
@@ -289,7 +289,7 @@ public class JSONFormatProcessorTest {
                         new ByteArrayInputStream(jsonS.getBytes()),
                         DataTypeFormat.JSON,
                         new JSONDatasetOptions(),
-                        IdentifierFactory.defaultIdentifiers(),
+                        new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(),
                         -1);
 
         Map<String, IdentifiedType> results = allResults.getBestTypes();
@@ -308,7 +308,7 @@ public class JSONFormatProcessorTest {
     public void testIdentifyStreamJSON() throws Exception {
         InputStream inputStream = JSONFormatProcessorTest.class.getResourceAsStream("/fhir/deviceExampleOneLine.json");
 
-        IdentificationReport results = new JSONFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.JSON, new JSONDatasetOptions(), IdentifierFactory.defaultIdentifiers(), -1);
+        IdentificationReport results = new JSONFormatProcessor().identifyTypesStream(inputStream, DataTypeFormat.JSON, new JSONDatasetOptions(), new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers(), -1);
 
         assertThat(results.getRawResults().size(), not(0));
     }

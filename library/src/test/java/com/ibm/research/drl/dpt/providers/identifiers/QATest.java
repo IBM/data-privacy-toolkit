@@ -68,7 +68,7 @@ public class QATest {
     public void testPhone() { 
         String value = "1990-04-16";
         
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
         
         for(Identifier identifier: identifiers) {
             if (identifier.isOfThisType(value)) {
@@ -80,7 +80,7 @@ public class QATest {
     @Test
     public void testEmptyStrings() {
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
 
         String value = "";
         for (Identifier identifier : identifiers) {
@@ -91,7 +91,7 @@ public class QATest {
     @Test
     public void testOneLetters() {
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
 
         for(int i = 0; i < charset.length(); i++) {
             String value = "" + charset.charAt(i);
@@ -115,7 +115,7 @@ public class QATest {
     @Test
     public void testTwoLetters() {
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
 
         for(int i = 0; i < charset.length(); i++) {
             for(int j = 0; j < charset.length(); j++) {
@@ -151,7 +151,7 @@ public class QATest {
     public void testMicroBenchmarks() {
         String value = "John";
         
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
         
         long beginning = System.currentTimeMillis();
         

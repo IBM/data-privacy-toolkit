@@ -38,7 +38,7 @@ public class IdentifierFactoryTest {
     @Test
     @Disabled
     public void listTypes() {
-        IdentifierFactory.getDefaultIdentifierFactory().availableIdentifiers().forEach(
+        new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers().forEach(
                 identifier -> System.out.println(identifier.getType().name())
         );
     }
@@ -48,7 +48,7 @@ public class IdentifierFactoryTest {
     public void testSlowPerformance() throws Exception {
         String filename = "/Users/santonat/dev/cedp/lastupdatetime.csv";
         
-        IdentifierFactory identifierFactory = IdentifierFactory.getDefaultIdentifierFactory();
+        IdentifierFactory identifierFactory = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties"));
        
         long total = 0;
         
