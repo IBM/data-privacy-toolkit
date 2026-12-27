@@ -61,7 +61,7 @@ public class RandomGeneratorsTest {
 
         long startMillis = System.currentTimeMillis();
         for (int i = 0; i < N; i++) {
-            String ignored = RandomGenerators.randomHostnameGenerator("ie.ibm.com", 2);
+            RandomGenerators.randomHostnameGenerator("ie.ibm.com", 2);
         }
 
         long diff = System.currentTimeMillis() - startMillis;
@@ -75,7 +75,7 @@ public class RandomGeneratorsTest {
 
         long startMillis = System.currentTimeMillis();
         for (int i = 0; i < N; i++) {
-            String ignored = RandomGenerators.randomUsernameAndDomain();
+            RandomGenerators.randomUsernameAndDomain();
         }
 
         long diff = System.currentTimeMillis() - startMillis;

@@ -67,7 +67,6 @@ public class RiskValidationTest {
     public void testRiskMetrics() throws Exception {
         int minK = 2;
         int maxK = 15;
-        int kInterval = 1;
 
         double minSuppression = 5.0;
         double maxSuppression = 5.0;
@@ -84,7 +83,6 @@ public class RiskValidationTest {
         riskMetricOptions.put("population", Integer.toString(populationSize));
         riskMetricOptions.put("HRMConfidence", Double.toString(confidence));
        
-        String populationResourceName = "/population_10k.txt";
         try (InputStream inputStream = RiskValidationTest.class.getResourceAsStream("/sample_1k.txt")) {
             IPVDataset originalDataset = IPVDataset.load(inputStream, false, ',', '"', false); //TODO: create
 

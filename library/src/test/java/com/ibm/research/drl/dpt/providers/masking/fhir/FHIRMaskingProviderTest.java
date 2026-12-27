@@ -41,7 +41,7 @@ public class FHIRMaskingProviderTest {
             ConfigurationManager configurationManager = ConfigurationManager.load(JsonUtils.MAPPER.readTree(inputStream));
             MaskingConfiguration maskingConfiguration = configurationManager.getDefaultConfiguration();
 
-            FHIRMaskingProvider ignored = new FHIRMaskingProvider(configurationManager.getDefaultConfiguration(), this.factory);
+            new FHIRMaskingProvider(configurationManager.getDefaultConfiguration(), this.factory);
             assertEquals(47, FHIRMaskingProvider.loadRulesForResource("Device", maskingConfiguration).size());
         }
     }

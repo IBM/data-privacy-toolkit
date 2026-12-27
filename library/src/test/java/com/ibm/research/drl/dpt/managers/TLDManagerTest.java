@@ -50,7 +50,7 @@ public class TLDManagerTest {
 
         long startMillis = System.currentTimeMillis();
         for (int i = 0; i < N; i++) {
-            String tld = tldManager.getTLD(hostname);
+            tldManager.getTLD(hostname);
         }
 
         long diff = System.currentTimeMillis() - startMillis;

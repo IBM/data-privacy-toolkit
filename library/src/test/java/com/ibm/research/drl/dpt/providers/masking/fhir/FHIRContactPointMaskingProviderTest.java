@@ -132,7 +132,7 @@ public class FHIRContactPointMaskingProviderTest {
         ObjectMapper objectMapper = new ObjectMapper();
         FHIRContactPoint contactPoint = objectMapper.readValue(cpJSON, FHIRContactPoint.class);
 
-        String value = contactPoint.getValue();
+        contactPoint.getValue();
 
         FHIRContactPointMaskingProvider contactPointMaskingProvider =
                 new FHIRContactPointMaskingProvider(new DefaultMaskingConfiguration(), new HashSet<String>(), "/telecom", this.factory);

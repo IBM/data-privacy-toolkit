@@ -66,7 +66,7 @@ public class NationalIdentifierMaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    String maskedValue = maskingProvider.mask(originalValue);
+                    maskingProvider.mask(originalValue);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;

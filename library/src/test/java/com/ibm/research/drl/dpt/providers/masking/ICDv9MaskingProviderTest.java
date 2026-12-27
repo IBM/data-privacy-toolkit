@@ -67,7 +67,7 @@ public class ICDv9MaskingProviderTest {
                 long startMillis = System.currentTimeMillis();
 
                 for (int i = 0; i < N; i++) {
-                    String maskedICD = maskingProvider.mask(originalICD);
+                    maskingProvider.mask(originalICD);
                 }
 
                 long diff = System.currentTimeMillis() - startMillis;

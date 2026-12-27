@@ -82,7 +82,7 @@ public class FailModeTest {
 
         for(MaskingProvider maskingProvider: numericMaskingProviders) {
             try {
-                String mask = maskingProvider.mask(invalidValue);
+                maskingProvider.mask(invalidValue);
             } catch (RuntimeException e) {
                 continue;
             }

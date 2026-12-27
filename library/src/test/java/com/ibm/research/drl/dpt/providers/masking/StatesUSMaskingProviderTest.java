@@ -52,7 +52,6 @@ public class StatesUSMaskingProviderTest {
         MaskingProvider maskingProvider = new StatesUSMaskingProvider();
 
         String value = "";
-        int randomizationOK = 0;
 
         String maskedValue = maskingProvider.mask(value);
         assertTrue(statesUSIdentifer.isOfThisType(maskedValue));

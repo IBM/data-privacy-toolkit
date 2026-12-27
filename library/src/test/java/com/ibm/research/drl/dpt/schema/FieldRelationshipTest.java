@@ -31,7 +31,7 @@ public class FieldRelationshipTest {
         String json = "{\"fieldName\": \"field1\", \"valueClass\": \"LOCATION\", \"relationshipType\": \"LINKED\", \"operands\": [ {\"name\": \"field2\", \"type\": \"CITY\"} ]}";
 
         ObjectMapper mapper = new ObjectMapper();
-        FieldRelationship fieldRelationship = mapper.readValue(json, FieldRelationship.class);
+        mapper.readValue(json, FieldRelationship.class);
     }
 }
 
