@@ -54,8 +54,6 @@ public class LocaleDateIdentifier extends AbstractIdentifier {
             if (dmyMatcher.matches()) {
                 int day = Integer.parseInt(dmyMatcher.group(1));
                 String month = dmyMatcher.group(2);
-                String year = dmyMatcher.group(3);
-
                 int numericMonth;
                 if (monthIdentifier.isOfThisType(month)) {
                     return true;
