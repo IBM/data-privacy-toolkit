@@ -154,7 +154,7 @@ public class BinningMaskingProviderTest {
     }
 
     @Test
-    public void testNegativeBinMean() {
+    public void testNegativeBinMean() throws NumberFormatException {
         MaskingConfiguration maskingConfiguration = new DefaultMaskingConfiguration();
         maskingConfiguration.setValue("binning.mask.binSize", 5);
         maskingConfiguration.setValue("binning.mask.returnBinMean", true);
