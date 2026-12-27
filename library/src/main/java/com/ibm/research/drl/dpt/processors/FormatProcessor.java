@@ -270,11 +270,10 @@ public abstract class FormatProcessor implements Serializable {
      * Assembles an identification report from collected type counters.
      *
      * @param allTypes    map of field to type-name counter maps
-     * @param columnTypes map of column field to type-name counter maps
      * @param recordCount number of records processed
      * @return the assembled identification report
      */
-    protected IdentificationReport assembleReport(Map<String, Map<String, Counter>> allTypes, Map<String, Map<String, Counter>> columnTypes, long recordCount) {
+    protected IdentificationReport assembleReport(Map<String, Map<String, Counter>> allTypes, long recordCount) {
         Map<String, List<IdentifiedType>> results = allTypes.entrySet().stream().collect(Collectors.toMap(
                 Map.Entry::getKey,
                 entry -> entry.getValue().entrySet().stream().map(valueEntry -> new IdentifiedType(
@@ -400,7 +399,6 @@ public abstract class FormatProcessor implements Serializable {
 
         return assembleReport(
                 allTypes,
-                columnTypes,
                 recordCount
         );
     }

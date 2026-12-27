@@ -47,7 +47,7 @@ public class FHIRMaskingProvider extends AbstractComplexMaskingProvider<String> 
      * @param factory the factory
      */
     public FHIRMaskingProvider(MaskingConfiguration maskingConfiguration, MaskingProviderFactory factory) {
-        this("fhir", maskingConfiguration, new HashSet<>(), factory);
+        this(maskingConfiguration, new HashSet<>(), factory);
     }
 
     /**
@@ -57,7 +57,7 @@ public class FHIRMaskingProvider extends AbstractComplexMaskingProvider<String> 
      * @param factory the factory
      */
     public FHIRMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration, MaskingProviderFactory factory) {
-        this("fhir", maskingConfiguration, new HashSet<>(), factory);
+        this(maskingConfiguration, new HashSet<>(), factory);
     }
 
     /**
@@ -68,7 +68,7 @@ public class FHIRMaskingProvider extends AbstractComplexMaskingProvider<String> 
      * @param factory the factory
      */
     public FHIRMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration, Set<String> maskedFields, MaskingProviderFactory factory) {
-        this("fhir", maskingConfiguration, maskedFields, factory);
+        this(maskingConfiguration, maskedFields, factory);
     }
 
     /**
@@ -103,7 +103,7 @@ public class FHIRMaskingProvider extends AbstractComplexMaskingProvider<String> 
         return rules;
     }
 
-    private FHIRMaskingProvider(String complexType, MaskingConfiguration maskingConfiguration, Set<String> maskedFields, MaskingProviderFactory factory) {
+    private FHIRMaskingProvider(MaskingConfiguration maskingConfiguration, Set<String> maskedFields, MaskingProviderFactory factory) {
         super("fhir", maskingConfiguration, maskedFields, factory);
 
         String enabledResourcesConf = maskingConfiguration.getStringValue("fhir.resources.enabled");

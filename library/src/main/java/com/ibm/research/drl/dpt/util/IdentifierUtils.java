@@ -120,7 +120,7 @@ public class IdentifierUtils {
     }
 
     private static int calculateFrequency(long count, long numberOfIdentified, long numberOfEmpty,
-                                          long numberOfUnknown, boolean considerEmptyForConfidence) {
+                                          boolean considerEmptyForConfidence) {
         long totalCount = numberOfIdentified;
         if (considerEmptyForConfidence) {
             totalCount += numberOfEmpty;
@@ -183,7 +183,7 @@ public class IdentifierUtils {
             }
 
             int typeFrequency = calculateFrequency(type.getCount(), numberOfIdentified, numberOfEmpty,
-                    numberOfUnknown, considerEmptyForConfidence);
+                    considerEmptyForConfidence);
 
             if (typeIdentifiedLessThanRequiredFrequency(typeName, typeFrequency, identificationConfiguration)) {
                 continue;
@@ -234,7 +234,7 @@ public class IdentifierUtils {
             log.debug("type: {} count: {}", typeName, type.getCount());
 
             int typeFrequency = calculateFrequency(type.getCount(), numberOfIdentified, numberOfEmpty,
-                    numberOfUnknown, considerEmptyForConfidence);
+                    considerEmptyForConfidence);
 
             log.debug("frequency: {}", typeFrequency);
 
