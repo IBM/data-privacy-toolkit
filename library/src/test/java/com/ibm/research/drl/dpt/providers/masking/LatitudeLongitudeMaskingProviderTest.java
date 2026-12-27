@@ -107,4 +107,16 @@ public class LatitudeLongitudeMaskingProviderTest {
             }
         }
     }
+
+    @Test
+    public void testCompassMaskingKeepsValidFormatAtHighLatitude() {
+        MaskingProvider maskingProvider = new LatitudeLongitudeMaskingProvider();
+        LatitudeLongitudeIdentifier identifier = new LatitudeLongitudeIdentifier();
+
+        for (int i = 0; i < 1000; i++) {
+            String masked = maskingProvider.mask("N64.00.00 E010.00.00");
+            assertTrue(identifier.isOfThisType(masked), masked);
+            assertTrue(identifier.isCompassFormat(masked), masked);
+        }
+    }
 }

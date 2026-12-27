@@ -135,7 +135,7 @@ public class LatitudeLongitude {
         double ewSeconds = (longitude - ewDegrees - (double) ewMinutes / 60.0) * 3600;
 
         if (format == LatitudeLongitudeFormat.COMPASS) {
-            return String.format("%s%02d.%02d.%02d %s%02d.%02d.%02d",
+            return String.format("%s%02d.%02d.%02d %s%03d.%02d.%02d",
                     ns, nsDegrees, nsMinutes, (int) nsSeconds, ew, ewDegrees, ewMinutes, (int) ewSeconds);
         }
 
