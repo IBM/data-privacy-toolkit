@@ -60,7 +60,7 @@ public class MSISDNManager {
      */
     private MSISDNManager() {
         this.countryCodeMap = new MapWithRandomPick<>(new HashMap<String, String>());
-        this.countryCodeMap.getMap().putAll(readCountryCodeList(resourceList));
+        this.countryCodeMap.putAll(readCountryCodeList(resourceList));
         this.countryCodeMap.setKeyList();
 
         this.areaCodeMapByCountry = new HashMap<>();
@@ -156,6 +156,6 @@ public class MSISDNManager {
             return false;
         }
 
-        return countryCodeMap.getMap().containsKey(country.toUpperCase());
+        return countryCodeMap.containsKey(country.toUpperCase());
     }
 }

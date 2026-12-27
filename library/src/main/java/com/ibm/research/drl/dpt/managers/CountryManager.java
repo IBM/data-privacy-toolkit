@@ -175,10 +175,10 @@ public class CountryManager extends AbstractManager<Country> {
 
         if (maps == null) {
             maps = initCountryMap();
-            maps[spec.ordinal()].getMap().put(key, country);
+            maps[spec.ordinal()].put(key, country);
             countryMap.put(locale, maps);
         } else {
-            maps[spec.ordinal()].getMap().put(key, country);
+            maps[spec.ordinal()].put(key, country);
         }
     }
 
@@ -229,7 +229,7 @@ public class CountryManager extends AbstractManager<Country> {
     private CountryNameSpecification getSpecificationFromName(String name) {
         String key = name.toUpperCase();
         for (CountryNameSpecification e : CountryNameSpecification.values()) {
-            if (this.countryMap.get(getAllCountriesName())[e.ordinal()].getMap().containsKey(key)) {
+            if (this.countryMap.get(getAllCountriesName())[e.ordinal()].containsKey(key)) {
                 return e;
             }
         }
@@ -301,7 +301,7 @@ public class CountryManager extends AbstractManager<Country> {
         }
 
         String key = originalCountry.toUpperCase();
-        Country lookupResult = lookupMap.getMap().get(key);
+        Country lookupResult = lookupMap.get(key);
         if (lookupResult == null) {
             return getRandomKey(spec);
         }
@@ -339,7 +339,7 @@ public class CountryManager extends AbstractManager<Country> {
             return false;
         }
 
-        return map.getMap().containsKey(key);
+        return map.containsKey(key);
     }
 
     /**
@@ -362,7 +362,7 @@ public class CountryManager extends AbstractManager<Country> {
         }
 
         for (CountryNameSpecification e : CountryNameSpecification.values()) {
-            Country res = maps[e.ordinal()].getMap().get(key);
+            Country res = maps[e.ordinal()].get(key);
             if (res != null) {
                 return res;
             }
@@ -385,7 +385,7 @@ public class CountryManager extends AbstractManager<Country> {
     public boolean isValidKey(String country) {
         String key = country.toUpperCase();
         for (CountryNameSpecification e : CountryNameSpecification.values()) {
-            if (countryMap.get(getAllCountriesName())[e.ordinal()].getMap().containsKey(key)) {
+            if (countryMap.get(getAllCountriesName())[e.ordinal()].containsKey(key)) {
                 return true;
             }
         }
