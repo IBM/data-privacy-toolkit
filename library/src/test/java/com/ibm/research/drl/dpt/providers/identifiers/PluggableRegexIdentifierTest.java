@@ -75,7 +75,7 @@ public class PluggableRegexIdentifierTest {
     @Test
     public void testRegisterOK() {
         String value = "foobar";
-        final IdentifierFactory factory = IdentifierFactory.getDefaultIdentifierFactory();
+        final IdentifierFactory factory = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties"));
 
         for(Identifier identifier: factory.availableIdentifiers()) {
             assertFalse(identifier.isOfThisType(value));

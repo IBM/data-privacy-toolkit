@@ -36,7 +36,7 @@ public class PluggableLookupIdentifierTest {
     public void testRegisterOKIgnoreCase() {
         String value = "xyzW";
 
-        IdentifierFactory identifierFactory = IdentifierFactory.getDefaultIdentifierFactory();
+        IdentifierFactory identifierFactory = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties"));
 
         for(Identifier identifier: identifierFactory.availableIdentifiers()) {
             assertFalse(identifier.isOfThisType(value));
@@ -63,7 +63,7 @@ public class PluggableLookupIdentifierTest {
     @Test
     public void testRegisterOKMatchCase() {
         String value = "xyzw";
-        final IdentifierFactory factory = IdentifierFactory.getDefaultIdentifierFactory();
+        final IdentifierFactory factory = new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties"));
 
         for(Identifier identifier: factory.availableIdentifiers()) {
             assertFalse(identifier.isOfThisType(value), identifier.getClass().getName());
