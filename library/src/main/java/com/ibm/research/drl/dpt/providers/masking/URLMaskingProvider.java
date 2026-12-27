@@ -64,9 +64,13 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
      * @param factory        the masking provider factory
      */
     public URLMaskingProvider(String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
+        this(new SecureRandom(), complexType, configuration, maskedFields, factory);
+    }
+
+    private URLMaskingProvider(SecureRandom random, String complexType, MaskingConfiguration configuration, Set<String> maskedFields, MaskingProviderFactory factory) {
         super(complexType, configuration, maskedFields, factory);
 
-        this.random = new SecureRandom();
+        this.random = random;
         this.maskUsernamePassword = configuration.getBooleanValue("url.mask.usernamePassword");
         this.randomizePort = configuration.getBooleanValue("url.mask.port");
         this.preserveDomains = configuration.getIntValue("url.preserve.domains");
@@ -99,12 +103,12 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
     /**
      * Constructs a URLMaskingProvider with an explicit random source.
      *
-     * @param random               the secure random source (unused; kept for API compatibility)
+     * @param random               the secure random source
      * @param maskingConfiguration the masking configuration
      * @param factory              the masking provider factory
      */
     public URLMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration, MaskingProviderFactory factory) {
-        this("url", maskingConfiguration, Collections.emptySet(), factory);
+        this(random, "url", maskingConfiguration, Collections.emptySet(), factory);
     }
 
     private int randomizePort(int exceptionPort) {
