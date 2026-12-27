@@ -245,5 +245,37 @@ public class RandomGeneratorsTest {
        }
 
     }
+
+    @Test
+    public void testGenerateRandomCoordinateStaysWithinRadius() {
+        double[][] locations = {
+                {40.71, -74.01},  // New York
+                {35.68, 139.69},  // Tokyo
+                {45.44, 10.99},   // Verona
+                {51.51, -0.13},   // London
+                {64.0, -22.0}     // high latitude
+        };
+
+        for (double[] location : locations) {
+            LatitudeLongitude origin = new LatitudeLongitude(location[0], location[1]);
+            for (int i = 0; i < 1000; i++) {
+                LatitudeLongitude candidate = RandomGenerators.generateRandomCoordinate(origin, 100);
+                double distance = GeoUtils.latitudeLongitudeDistance(origin, candidate);
+                assertTrue(distance <= 100.5,
+                        () -> "point " + candidate + " is " + distance + " m from " + origin);
+            }
+        }
+    }
+
+    @Test
+    public void testGenerateRandomCoordinateDonutStaysWithinBounds() {
+        LatitudeLongitude origin = new LatitudeLongitude(40.71, -74.01);
+        for (int i = 0; i < 1000; i++) {
+            LatitudeLongitude candidate = RandomGenerators.generateRandomCoordinate(origin, 50, 100);
+            double distance = GeoUtils.latitudeLongitudeDistance(origin, candidate);
+            assertTrue(distance >= 50.0 && distance <= 100.5,
+                    () -> "point " + candidate + " is " + distance + " m from " + origin);
+        }
+    }
 }
 
