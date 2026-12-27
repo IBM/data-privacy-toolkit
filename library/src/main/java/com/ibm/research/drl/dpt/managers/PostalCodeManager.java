@@ -77,8 +77,6 @@ public class PostalCodeManager implements Manager {
     private Map<String, List<PostalCode>> precomputeNeighbors() {
         Map<String, List<PostalCode>> neighborsMap = new HashMap<>();
 
-        int numberOfPostalCodes = postalCodeList.size();
-
         for (Location location : postalCodeList) {
             PostalCode postalCode = (PostalCode) location;
             String name = postalCode.getName();
@@ -93,11 +91,8 @@ public class PostalCodeManager implements Manager {
 
         for (ResourceEntry entry : entries) {
             InputStream inputStream = entry.createStream();
-            String locale = entry.getCountryCode();
-
             try (CSVParser reader = Readers.createCSVReaderFromStream(inputStream)) {
                 for (CSVRecord line : reader) {
-                    String countryName = line.get(0);
                     String code = line.get(1);
                     Double latitude = Double.parseDouble(line.get(2));
                     Double longitude = Double.parseDouble(line.get(3));

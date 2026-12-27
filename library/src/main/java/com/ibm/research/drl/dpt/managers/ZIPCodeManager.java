@@ -79,8 +79,6 @@ public class ZIPCodeManager extends ResourceBasedManager<ZIPCode> implements Ser
     }
 
     private void buildPrefixMap(Collection<ResourceEntry> entries) {
-        Map<String, Map<String, ZIPCode>> codes = new HashMap<>();
-
         for (ResourceEntry entry : entries) {
             InputStream inputStream = entry.createStream();
             String countryCode = entry.getCountryCode();
@@ -91,9 +89,6 @@ public class ZIPCodeManager extends ResourceBasedManager<ZIPCode> implements Ser
                     String populationString = line.get(1);
 
                     Integer population = Integer.valueOf(populationString);
-                    ZIPCode zipCode = new ZIPCode(code, population);
-
-                    String key = code.toUpperCase();
                     addToPrefixMap(code, countryCode, population);
                 }
                 inputStream.close();

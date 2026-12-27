@@ -112,12 +112,6 @@ public class DatasetLinker {
 
             this.numberOfRows = i;
 
-            int j = 0;
-            for (Map<String, Set<Integer>> index : targetIndices) {
-                if (null != index) {
-                    //logger.info("Index {} size: {}", ++j, index.size());
-                }
-            }
         }
     }
 
