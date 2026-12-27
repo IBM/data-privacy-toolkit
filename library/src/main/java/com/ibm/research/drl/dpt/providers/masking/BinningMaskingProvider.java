@@ -91,10 +91,9 @@ public class BinningMaskingProvider implements MaskingProvider {
             }
         }
 
-        int intValue = (int) value;
-
-        int lowerBase = intValue - (intValue % binSize);
-        int higherBase = lowerBase + binSize;
+        // floor, so negative values fall in the bin that actually contains them
+        long lowerBase = Math.floorDiv((long) Math.floor(value), binSize) * binSize;
+        long higherBase = lowerBase + binSize;
 
         if (returnBinMean) {
             return String.format("%f", ((double) lowerBase + (double) higherBase) / 2.0);
