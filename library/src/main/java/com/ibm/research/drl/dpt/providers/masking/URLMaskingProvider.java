@@ -34,6 +34,9 @@ import java.util.*;
 
 /** Masking provider for URL values. */
 public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
+    /** Identifiers used to detect the types of the query parameters. */
+    private static final Collection<Identifier> DEFAULT_IDENTIFIERS =
+            new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
     /** Whether to mask the username and password components of the URL. */
     private final boolean maskUsernamePassword;
     /** Whether to randomise the port number. */
@@ -177,7 +180,7 @@ public class URLMaskingProvider extends AbstractComplexMaskingProvider<String> {
             return query;
         }
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = DEFAULT_IDENTIFIERS;
 
         String[] tokens = query.split("&");
         String[] maskedTokens = new String[tokens.length];

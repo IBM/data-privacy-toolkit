@@ -32,6 +32,8 @@ import java.util.*;
 /** Utility class for data-type identification operations. */
 public class IdentifierUtils {
     private static final Logger log = LogManager.getLogger(IdentifierUtils.class);
+    private static final Collection<Identifier> DEFAULT_IDENTIFIERS =
+            new IdentifierFactory(IdentifierFactory.class.getResourceAsStream("/identifiers.properties")).availableIdentifiers();
 
     /** Not instantiable. */
     private IdentifierUtils() {}
@@ -294,7 +296,7 @@ public class IdentifierUtils {
     public static Map<ProviderType, Long> identifySingleValue(String value) {
         Map<ProviderType, Long> results = new HashMap<>();
 
-        Collection<Identifier> identifiers = IdentifierFactory.defaultIdentifiers();
+        Collection<Identifier> identifiers = DEFAULT_IDENTIFIERS;
 
         for (Identifier identifier : identifiers) {
             if (identifier.isOfThisType(value)) {
