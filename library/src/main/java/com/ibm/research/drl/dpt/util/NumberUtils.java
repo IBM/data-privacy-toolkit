@@ -137,7 +137,7 @@ public class NumberUtils {
      * @param number the number to convert
      * @return the word representation
      */
-    public static String createWords(long number) {
+    public static String createWords(long number) throws NumberFormatException {
         if (number == 0) {
             return "zero";
         }

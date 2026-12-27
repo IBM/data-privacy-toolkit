@@ -176,7 +176,7 @@ public class FHIRGenericMaskingProvider extends AbstractComplexMaskingProvider<J
         }
     }
 
-    private ValueNode getValueNode(JsonNode originalValueNode, String maskedValue) {
+    private ValueNode getValueNode(JsonNode originalValueNode, String maskedValue) throws NumberFormatException {
         switch (originalValueNode.getNodeType()) {
             case NUMBER:
                 if (originalValueNode.isInt()) {

@@ -98,7 +98,7 @@ public class FHIRQuantityMaskingProvider extends AbstractComplexMaskingProvider<
      * @param quantity the FHIRQuantity to mask
      * @return the masked FHIRQuantity
      */
-    public FHIRQuantity mask(FHIRQuantity quantity) {
+    public FHIRQuantity mask(FHIRQuantity quantity) throws NumberFormatException {
         if (quantity == null) {
             return null;
         }

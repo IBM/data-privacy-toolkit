@@ -65,7 +65,7 @@ public final class JSONPath implements Serializable {
      * @param value the new value to set
      * @return the (possibly mutated) root node
      */
-    public JsonNode update(JsonNode obj, JsonNode value) {
+    public JsonNode update(JsonNode obj, JsonNode value) throws NumberFormatException {
         List<String> list = Arrays.asList(pattern.split("/"));
         JsonNode node;
         if (list.size() > 2) {
@@ -92,7 +92,7 @@ public final class JSONPath implements Serializable {
      * @param obj the root JSON node
      * @return the (possibly mutated) root node
      */
-    public JsonNode remove(JsonNode obj) {
+    public JsonNode remove(JsonNode obj) throws NumberFormatException {
         List<String> list = Arrays.asList(pattern.split("/"));
         JsonNode node;
         if (list.size() > 2) {
