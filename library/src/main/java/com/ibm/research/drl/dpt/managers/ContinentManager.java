@@ -81,7 +81,7 @@ public class ContinentManager extends ResourceBasedManager<Continent> {
     }
 
     @Override
-    protected List<Tuple<String, Continent>> parseResourceRecord(CSVRecord line, String countryCode) {
+    protected List<Tuple<String, Continent>> parseResourceRecord(CSVRecord line, String countryCode) throws NumberFormatException {
         String name = line.get(0);
         Double latitude = Double.parseDouble(line.get(1));
         Double longitude = Double.parseDouble(line.get(2));

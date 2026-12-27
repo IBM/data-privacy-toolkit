@@ -47,7 +47,7 @@ public class LocaleDateIdentifier extends AbstractIdentifier {
     }
 
     @Override
-    public boolean isOfThisType(String data) {
+    public boolean isOfThisType(String data) throws NumberFormatException {
         {
             Matcher dmyMatcher = dmy.matcher(data);
 

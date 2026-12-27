@@ -54,7 +54,7 @@ public class CountyManager extends ResourceBasedManager<County> {
     }
 
     @Override
-    protected List<Tuple<String, County>> parseResourceRecord(CSVRecord line, String countryCode) {
+    protected List<Tuple<String, County>> parseResourceRecord(CSVRecord line, String countryCode) throws NumberFormatException {
         String name = line.get(0);
         String shortName = line.get(1);
         String state = line.get(2);

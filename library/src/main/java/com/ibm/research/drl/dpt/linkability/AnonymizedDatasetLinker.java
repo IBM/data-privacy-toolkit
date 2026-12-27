@@ -56,7 +56,7 @@ public class AnonymizedDatasetLinker {
      * @param columnInformations the column information list for the source dataset
      * @return the number of matching target records
      */
-    public Integer matchAnonymizedRow(List<String> anonymizedRow, Collection<LinkInfo> linkInformation, List<ColumnInformation> columnInformations) {
+    public Integer matchAnonymizedRow(List<String> anonymizedRow, Collection<LinkInfo> linkInformation, List<ColumnInformation> columnInformations) throws NumberFormatException {
         List<List<Set<Integer>>> matching = new ArrayList<>(linkInformation.size());
 
         for (LinkInfo info : linkInformation) {

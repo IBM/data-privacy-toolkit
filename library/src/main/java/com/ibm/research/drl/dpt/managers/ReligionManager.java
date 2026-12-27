@@ -52,7 +52,7 @@ public class ReligionManager extends ResourceBasedManager<Religion> {
     }
 
     @Override
-    protected List<Tuple<String, Religion>> parseResourceRecord(CSVRecord line, String countryCode) {
+    protected List<Tuple<String, Religion>> parseResourceRecord(CSVRecord line, String countryCode) throws NumberFormatException {
         String name = line.get(0);
         String group = line.get(1);
         double probability = Double.parseDouble(line.get(2));

@@ -73,7 +73,7 @@ public class CreditCardManager {
      *
      * @return the map
      */
-    public Map<String, CreditCard> readResourceList() {
+    public Map<String, CreditCard> readResourceList() throws NumberFormatException {
         Collection<ResourceEntry> resources = LocalizationManager.getInstance().getResources(Resource.CREDIT_CARD_TYPE);
         Map<String, CreditCard> ccMap = new HashMap<>();
 

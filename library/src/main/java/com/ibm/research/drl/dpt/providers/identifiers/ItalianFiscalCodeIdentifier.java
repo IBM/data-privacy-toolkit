@@ -119,7 +119,7 @@ public class ItalianFiscalCodeIdentifier extends AbstractIdentifier {
     }
 
     @Override
-    public boolean isOfThisType(String data) {
+    public boolean isOfThisType(String data) throws NumberFormatException {
         Matcher matcher = pattern.matcher(data);
 
         if (matcher.matches()) {

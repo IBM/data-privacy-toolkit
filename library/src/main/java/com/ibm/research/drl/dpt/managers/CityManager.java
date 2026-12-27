@@ -78,7 +78,7 @@ public class CityManager extends ResourceBasedManager<City> {
     }
 
     @Override
-    protected List<Tuple<String, City>> parseResourceRecord(CSVRecord line, String locale) {
+    protected List<Tuple<String, City>> parseResourceRecord(CSVRecord line, String locale) throws NumberFormatException {
         String name = line.get(0);
         Double latitude = Double.parseDouble(line.get(2));
         Double longitude = Double.parseDouble(line.get(3));

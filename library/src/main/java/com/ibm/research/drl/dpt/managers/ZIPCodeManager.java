@@ -78,7 +78,7 @@ public class ZIPCodeManager extends ResourceBasedManager<ZIPCode> implements Ser
         }
     }
 
-    private void buildPrefixMap(Collection<ResourceEntry> entries) {
+    private void buildPrefixMap(Collection<ResourceEntry> entries) throws NumberFormatException {
         Map<String, Map<String, ZIPCode>> codes = new HashMap<>();
 
         for (ResourceEntry entry : entries) {
@@ -104,7 +104,7 @@ public class ZIPCodeManager extends ResourceBasedManager<ZIPCode> implements Ser
     }
 
     @Override
-    protected List<Tuple<String, ZIPCode>> parseResourceRecord(CSVRecord line, String countryCode) {
+    protected List<Tuple<String, ZIPCode>> parseResourceRecord(CSVRecord line, String countryCode) throws NumberFormatException {
         String code = line.get(0);
         String populationString = line.get(1);
 
