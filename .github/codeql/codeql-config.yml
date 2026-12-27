@@ -1,0 +1,10 @@
+name: "Data Privacy Toolkit CodeQL configuration"
+
+# The masking providers are instantiated reflectively by
+# MaskingProviderFactory through a uniform (SecureRandom,
+# MaskingConfiguration) constructor, so those parameters are part of the
+# construction contract even when a provider does not use them. Public API
+# methods also keep parameters that are unused today for compatibility.
+query-filters:
+  - exclude:
+      id: java/unused-parameter
