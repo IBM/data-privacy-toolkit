@@ -67,6 +67,12 @@ public class TCloseness implements PrivacyConstraint {
         double sum = 0.0;
         double distance = 0.0;
 
+        // the ordered distance is defined over the distinct values of the attribute;
+        // with a single distinct value both distributions are the same point mass
+        if (totalOrdered.size() <= 1) {
+            return 0.0;
+        }
+
         Histogram<Double> partitionHistogram = Histogram.createHistogram(partitionValues);
         long partitionCount = partitionValues.size();
 
@@ -189,8 +195,7 @@ public class TCloseness implements PrivacyConstraint {
                 Histogram<Double> histogram = Histogram.createHistogram(values);
                 this.histograms.add(histogram);
 
-                values.sort(null);
-                this.totalOrdered.add(values);
+                this.totalOrdered.add(values.stream().distinct().sorted().toList());
             } else {
                 this.histograms.add(null);
                 this.totalOrdered.add(null);

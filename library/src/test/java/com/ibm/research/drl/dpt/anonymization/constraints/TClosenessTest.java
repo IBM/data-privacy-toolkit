@@ -167,5 +167,62 @@ public class TClosenessTest {
         double distance = TCloseness.orderBasedDistance(partition, totalOrdered, Histogram.createHistogram(totalOrdered), 9);
         assertEquals((1.0/8.0) * (27.0/9.0), distance, 0.000001);
     }
+
+    @Test
+    public void testOrderBasedDistanceWithRepeatedValues() {
+        // the global column holds 30 five times, 40 three times, then 50 and 60 once:
+        // the ordered distance is defined over the distinct values only
+        List<Double> totalWithDuplicates = Arrays.asList(30.0, 30.0, 30.0, 30.0, 30.0, 40.0, 40.0, 40.0, 50.0, 60.0);
+        Histogram<Double> totalHistogram = Histogram.createHistogram(totalWithDuplicates);
+
+        List<Double> distinct = Arrays.asList(30.0, 40.0, 50.0, 60.0);
+        assertEquals(0.1777777777777778,
+                TCloseness.orderBasedDistance(Arrays.asList(30.0, 40.0, 60.0), distinct, totalHistogram, 10), 0.000001);
+
+        // a partition of the whole dataset has the same distribution: distance 0
+        assertEquals(0.0,
+                TCloseness.orderBasedDistance(totalWithDuplicates, distinct, totalHistogram, 10), 0.000001);
+    }
+
+    @Test
+    public void testOrderBasedDistanceSingleDistinctValue() {
+        List<Double> total = Arrays.asList(42.0, 42.0, 42.0);
+        assertEquals(0.0,
+                TCloseness.orderBasedDistance(Arrays.asList(42.0, 42.0), total, Histogram.createHistogram(total), 3), 0.000001);
+    }
+
+    @Test
+    public void testNumericalCheckWithRepeatedValues() throws Exception {
+        List<List<String>> rows = new ArrayList<>();
+        for (String v : Arrays.asList("30", "30", "30", "30", "30", "40", "40", "40", "50", "60")) {
+            rows.add(Collections.singletonList(v));
+        }
+        IPVDataset dataset = new IPVDataset(rows, null, false);
+
+        List<ColumnInformation> columnInformationList = new ArrayList<>();
+        columnInformationList.add(new NumericalRange(Collections.emptyList(), ColumnType.SENSITIVE));
+        List<Integer> sensitiveColumns = List.of(0);
+
+        TCloseness tCloseness = new TCloseness(0.3);
+        tCloseness.initialize(dataset, columnInformationList);
+
+        // distance is 0.178, so the partition satisfies t = 0.3
+        Partition partition = new InMemoryPartition(toSingletonRows(Arrays.asList("30", "40", "60")));
+        assertTrue(tCloseness.check(partition, sensitiveColumns));
+
+        // the distance never exceeds 1, whatever the partition
+        Partition reversed = new InMemoryPartition(toSingletonRows(Arrays.asList("60", "50", "40")));
+        TCloseness tight = new TCloseness(0.99);
+        tight.initialize(dataset, columnInformationList);
+        assertTrue(tight.check(reversed, sensitiveColumns));
+    }
+
+    private static List<List<String>> toSingletonRows(List<String> values) {
+        List<List<String>> rows = new ArrayList<>();
+        for (String v : values) {
+            rows.add(Collections.singletonList(v));
+        }
+        return rows;
+    }
 }
 
