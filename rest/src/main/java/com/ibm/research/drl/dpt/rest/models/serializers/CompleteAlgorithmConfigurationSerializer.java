@@ -25,7 +25,11 @@ import com.ibm.research.drl.dpt.rest.models.CompleteAlgorithmConfiguration;
 
 import java.io.IOException;
 
+/** Serializes the complete algorithm configuration. */
 public class CompleteAlgorithmConfigurationSerializer extends JsonSerializer<CompleteAlgorithmConfiguration> {
+
+    /** Constructs the CompleteAlgorithmConfigurationSerializer. */
+    public CompleteAlgorithmConfigurationSerializer() {}
     @Override
     public void serialize(CompleteAlgorithmConfiguration completeAlgorithmConfiguration, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
         jsonGenerator.writeStartObject();

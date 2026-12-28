@@ -25,18 +25,30 @@ import com.ibm.research.drl.dpt.rest.models.serializers.CompleteAlgorithmConfigu
 import java.util.HashMap;
 import java.util.Map;
 
+/** The complete configuration of an anonymization algorithm: its privacy constraints and their options. */
 @JsonSerialize(using = CompleteAlgorithmConfigurationSerializer.class)
 public class CompleteAlgorithmConfiguration {
+
+    /** The privacy constraints an anonymization algorithm can be configured with. */
     public enum SUPPORTED_CONFIGURATION {
+        /** The k-anonymity parameter. */
         k,
+        /** The l-diversity parameter. */
         l,
+        /** The t-closeness parameter. */
         c,
+        /** The maximum suppression rate, as a percentage. */
         suppressionRate,
+        /** The l-diversity algorithm to use. */
         lDiversityAlgorithm,
+        /** The differential privacy epsilon. */
         epsilon
     }
+
+    /** The configured options, keyed by constraint. */
     private final Map<SUPPORTED_CONFIGURATION, Object> options;
 
+    /** Constructs an empty CompleteAlgorithmConfiguration. */
     public CompleteAlgorithmConfiguration() {
         this.options = new HashMap<>();
     }
@@ -46,11 +58,23 @@ public class CompleteAlgorithmConfiguration {
         return "CompleteAlgorithmConfiguration[" + options + "]";
     }
 
+    /**
+     * Sets the option.
+     *
+     * @param name the name
+     * @param value the value
+     */
     @JsonAnySetter
     public void setOption(String name, Object value) {
         setOption(SUPPORTED_CONFIGURATION.valueOf(name), value);
     }
 
+    /**
+     * Sets the option.
+     *
+     * @param name the name
+     * @param value the value
+     */
     public void setOption(SUPPORTED_CONFIGURATION name, Object value) {
         if (value instanceof Byte || value instanceof Character || value instanceof Long) throw new IllegalArgumentException("Unsupported data type: " + value.getClass().getCanonicalName());
         if (value instanceof Float) {
@@ -84,14 +108,31 @@ public class CompleteAlgorithmConfiguration {
         return false;
     }
 
+    /**
+     * Returns the option.
+     *
+     * @param name the name
+     * @return the option
+     */
     public Object getOption(SUPPORTED_CONFIGURATION name) {
         return options.get(name);
     }
 
+    /**
+     * Returns the option names.
+     *
+     * @return the option names
+     */
     public Iterable<? extends SUPPORTED_CONFIGURATION> getOptionNames() {
         return options.keySet();
     }
 
+    /**
+     * Performs has option.
+     *
+     * @param name the name
+     * @return the has option
+     */
     public boolean hasOption(SUPPORTED_CONFIGURATION name) {
         return options.containsKey(name);
     }

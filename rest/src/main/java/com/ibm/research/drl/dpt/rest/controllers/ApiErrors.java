@@ -36,6 +36,9 @@ import java.util.Map;
  */
 @RestControllerAdvice(assignableTypes = {Explore.class, DataProtection.class, Anonymize.class, Vulnerability.class})
 public class ApiErrors {
+
+    /** Constructs the ApiErrors. */
+    public ApiErrors() {}
     @ExceptionHandler(InvalidRequestException.class)
     ResponseEntity<Map<String, String>> invalid(InvalidRequestException e) {
         return body(HttpStatus.BAD_REQUEST, e.getMessage());

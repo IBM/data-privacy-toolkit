@@ -43,14 +43,25 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/** Information. */
 @RestController
 @RequestMapping("/api/information")
 public class Information {
     private IdentifierFactory identifierFactory;
+    /**
+     * Constructs an Information.
+     *
+     * @param identifierFactory the identifier factory
+     */
     public Information(@Autowired IdentifierFactory identifierFactory) {
         this.identifierFactory = identifierFactory;
     }
 
+    /**
+     * Lists identifiers.
+     *
+     * @return the list identifiers
+     */
     @GetMapping("/identifiers")
     public Iterable<IdentifierDescription> listIdentifiers() {
         return this.identifierFactory.availableIdentifiers().stream().
@@ -60,16 +71,31 @@ public class Information {
                 collect(Collectors.toList());
     }
 
+    /**
+     * Lists supported masking providers.
+     *
+     * @return the list supported masking providers
+     */
     @GetMapping("/maskingProviders")
     public Iterable<ProviderType> listSupportedMaskingProviders() {
         return ProviderType.publicValues();
     }
 
+    /**
+     * Returns the default masking configuration.
+     *
+     * @return the default masking configuration
+     */
     @GetMapping("/configuration")
     public DefaultMaskingConfiguration getDefaultMaskingConfiguration() {
         return new DefaultMaskingConfiguration();
     }
 
+    /**
+     * Lists information loss.
+     *
+     * @return the list information loss
+     */
     @GetMapping("/informationLoss")
     public Iterable<InformationLossMetricDescription> listInformationLoss() {
         return InformationLossMetricFactory.getAvailableMetrics().stream().
@@ -80,6 +106,11 @@ public class Information {
 
     }
 
+    /**
+     * Lists risk identification providers.
+     *
+     * @return the list risk identification providers
+     */
     @GetMapping("/riskIdentification")
     public Collection<RiskIdentificationDescription> listRiskIdentificationProviders() {
         return Arrays.asList(
@@ -89,6 +120,12 @@ public class Information {
         );
     }
 
+    /**
+     * Performs hierarchy information.
+     *
+     * @param providerName the provider name
+     * @return the hierarchy information
+     */
     @GetMapping("/hierarchy/{providerName}")
     public Iterable<List<String>> hierarchyInformation(@PathVariable("providerName") final String providerName) {
         ProviderType providerType = ProviderType.valueOf(providerName.toUpperCase());
@@ -112,6 +149,11 @@ public class Information {
         return materializedHierarchy.getTerms();
     }
 
+    /**
+     * Lists supported anonymization providers.
+     *
+     * @return the list supported anonymization providers
+     */
     @GetMapping("/anonymizationProviders")
     public Iterable<AnonymizationAlgorithmDescription> listSupportedAnonymizationProviders() {
         return Arrays.asList(
@@ -120,6 +162,12 @@ public class Information {
         );
     }
 
+    /**
+     * Returns the configuration for anonymization algorithm.
+     *
+     * @param algorithmName the algorithm name
+     * @return the configuration for anonymization algorithm
+     */
     @GetMapping("/defaultConfiguration/{algorithmName}")
     public CompleteAlgorithmConfiguration getConfigurationForAnonymizationAlgorithm(
             @PathVariable("algorithmName")
@@ -128,6 +176,12 @@ public class Information {
         return getDefaultConfiguration(algorithmName);
     }
 
+    /**
+     * Returns the default configuration.
+     *
+     * @param algorithmName the algorithm name
+     * @return the default configuration
+     */
     public static CompleteAlgorithmConfiguration getDefaultConfiguration(String algorithmName) {
         CompleteAlgorithmConfiguration configuration = new CompleteAlgorithmConfiguration();
 

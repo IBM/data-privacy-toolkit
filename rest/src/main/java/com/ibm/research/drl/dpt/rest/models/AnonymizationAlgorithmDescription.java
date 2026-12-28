@@ -24,26 +24,48 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.ibm.research.drl.dpt.anonymization.AnonymizationAlgorithm;
 
 
+/** Description of the anonymization algorithm. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AnonymizationAlgorithmDescription {
     private final String name;
     private final String description;
 
+    /**
+     * Constructs an AnonymizationAlgorithmDescription.
+     *
+     * @param algorithm the algorithm
+     */
     public AnonymizationAlgorithmDescription(AnonymizationAlgorithm algorithm) {
         this.name = algorithm.getName();
         this.description = algorithm.getDescription();
     }
 
+    /**
+     * Constructs an AnonymizationAlgorithmDescription.
+     *
+     * @param name the name
+     * @param description the description
+     */
     @JsonCreator
     public AnonymizationAlgorithmDescription(@JsonProperty("name") String name, @JsonProperty("description") String description) {
         this.name = name;
         this.description = description;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the description.
+     *
+     * @return the description
+     */
     public String getDescription() {
         return description;
     }

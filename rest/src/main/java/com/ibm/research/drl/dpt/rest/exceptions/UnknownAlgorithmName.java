@@ -21,6 +21,10 @@ package com.ibm.research.drl.dpt.rest.exceptions;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+/** Unknown algorithm name. */
 @ResponseStatus(code = HttpStatus.BAD_REQUEST, reason = "Unknown algorithm name")
 public class UnknownAlgorithmName extends RuntimeException {
+
+    /** Constructs the UnknownAlgorithmName. */
+    public UnknownAlgorithmName() {}
 }

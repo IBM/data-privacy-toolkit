@@ -25,6 +25,7 @@ import com.ibm.research.drl.dpt.anonymization.ColumnInformation;
 
 import java.util.List;
 
+/** The result of the anonymization. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AnonymizationResult {
     private final String dataset;
@@ -32,6 +33,14 @@ public class AnonymizationResult {
     private final List<ColumnInformation> columnInformation;
     private final double suppression;
 
+    /**
+     * Constructs an AnonymizationResult.
+     *
+     * @param dataset the dataset
+     * @param informationLossResult the information loss result
+     * @param columnInformation the column information
+     * @param suppression the suppression
+     */
     @JsonCreator
     public AnonymizationResult(@JsonProperty("dataset") final String dataset,
                                @JsonProperty("informationLossResult") final InformationLossResultDescription informationLossResult,
@@ -44,18 +53,38 @@ public class AnonymizationResult {
     }
 
 
+    /**
+     * Returns the suppression.
+     *
+     * @return the suppression
+     */
     public double getSuppression() {
         return suppression;
     }
 
+    /**
+     * Returns the column information.
+     *
+     * @return the column information
+     */
     public List<ColumnInformation> getColumnInformation() {
         return columnInformation;
     }
 
+    /**
+     * Returns the information loss result.
+     *
+     * @return the information loss result
+     */
     public InformationLossResultDescription getInformationLossResult() {
         return informationLossResult;
     }
 
+    /**
+     * Returns the dataset.
+     *
+     * @return the dataset
+     */
     public String getDataset() {
         return dataset;
     }

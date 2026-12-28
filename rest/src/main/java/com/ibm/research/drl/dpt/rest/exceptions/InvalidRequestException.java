@@ -21,8 +21,14 @@ package com.ibm.research.drl.dpt.rest.exceptions;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
+/** The invalid request exception. */
 @ResponseStatus(code = HttpStatus.BAD_REQUEST)
 public class InvalidRequestException extends RuntimeException {
+    /**
+     * Constructs an InvalidRequestException.
+     *
+     * @param message the message
+     */
     public InvalidRequestException(String message) {
         super(message);
     }

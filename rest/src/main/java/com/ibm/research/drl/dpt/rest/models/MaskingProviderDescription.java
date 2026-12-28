@@ -23,16 +23,27 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Description of the masking provider. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class MaskingProviderDescription {
     private final String name;
 
+    /**
+     * Constructs a MaskingProviderDescription.
+     *
+     * @param name the name
+     */
     @JsonCreator
     public MaskingProviderDescription(@JsonProperty("name") String name) {
         this.name = name;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }

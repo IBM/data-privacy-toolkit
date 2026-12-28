@@ -21,8 +21,17 @@ package com.ibm.research.drl.dpt.rest;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/** DPT application. */
 @SpringBootApplication
 public class DPTApplication {
+
+    /** Constructs the DPTApplication. */
+    public DPTApplication() {}
+    /**
+     * Starts the REST service.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         SpringApplication.run(DPTApplication.class, args);
     }

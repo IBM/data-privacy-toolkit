@@ -22,24 +22,47 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Description of the information loss result. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class InformationLossResultDescription {
     private final Double result;
     private final Double lowerBound;
     private final Double upperBound;
 
+    /**
+     * Returns the result.
+     *
+     * @return the result
+     */
     public Double getResult() {
         return result;
     }
 
+    /**
+     * Returns the lower bound.
+     *
+     * @return the lower bound
+     */
     public Double getLowerBound() {
         return lowerBound;
     }
 
+    /**
+     * Returns the upper bound.
+     *
+     * @return the upper bound
+     */
     public Double getUpperBound() {
         return upperBound;
     }
 
+    /**
+     * Constructs an InformationLossResultDescription.
+     *
+     * @param result the result
+     * @param lowerBound the lower bound
+     * @param upperBound the upper bound
+     */
     @JsonCreator
     public InformationLossResultDescription(@JsonProperty("result") final Double result,
                                             @JsonProperty("lowerBound") final Double lowerBound,
