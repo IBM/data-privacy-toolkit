@@ -27,6 +27,7 @@ import com.ibm.research.drl.dpt.toolkit.task.TaskOptions;
 import java.util.List;
 import java.util.Objects;
 
+/** Options for the identification task. */
 public class IdentificationOptions extends TaskOptions {
     private String localization;
     private int firstN;
@@ -36,6 +37,16 @@ public class IdentificationOptions extends TaskOptions {
 
     private final IdentificationConfiguration configuration;
 
+    /**
+     * Constructs an IdentificationOptions.
+     *
+     * @param localization the localization
+     * @param firstN the first N
+     * @param identifiers the identifiers
+     * @param framework the framework
+     * @param buildMaskingConfiguration the build masking configuration
+     * @param configuration the configuration
+     */
     @JsonCreator
     public IdentificationOptions(
             @JsonProperty("localization") String localization,
@@ -53,42 +64,92 @@ public class IdentificationOptions extends TaskOptions {
         this.configuration = Objects.requireNonNullElse(configuration, IdentificationConfiguration.DEFAULT);
     }
 
+    /**
+     * Returns the localization.
+     *
+     * @return the localization
+     */
     public String getLocalization() {
         return localization;
     }
 
+    /**
+     * Returns the first N.
+     *
+     * @return the first N
+     */
     public int getFirstN() {
         return firstN;
     }
 
+    /**
+     * Returns the identifiers.
+     *
+     * @return the identifiers
+     */
     public JsonNode getIdentifiers() {
         return identifiers;
     }
 
+    /**
+     * Sets the localization.
+     *
+     * @param localization the localization
+     */
     public void setLocalization(String localization) {
         this.localization = localization;
     }
 
+    /**
+     * Sets the first N.
+     *
+     * @param firstN the first N
+     */
     public void setFirstN(int firstN) {
         this.firstN = firstN;
     }
 
+    /**
+     * Sets the framework.
+     *
+     * @param framework the framework
+     */
     public void setFramework(ComplianceFramework framework) {
         this.framework = framework;
     }
 
+    /**
+     * Sets the build masking configuration.
+     *
+     * @param buildMaskingConfiguration the build masking configuration
+     */
     public void setBuildMaskingConfiguration(boolean buildMaskingConfiguration) {
         this.buildMaskingConfiguration = buildMaskingConfiguration;
     }
 
+    /**
+     * Returns the framework.
+     *
+     * @return the framework
+     */
     public ComplianceFramework getFramework() {
         return framework;
     }
 
+    /**
+     * Returns the build masking configuration.
+     *
+     * @return the build masking configuration
+     */
     public boolean getBuildMaskingConfiguration() {
         return buildMaskingConfiguration;
     }
 
+    /**
+     * Returns the configuration.
+     *
+     * @return the configuration
+     */
     public IdentificationConfiguration getConfiguration() {
         return configuration;
     }

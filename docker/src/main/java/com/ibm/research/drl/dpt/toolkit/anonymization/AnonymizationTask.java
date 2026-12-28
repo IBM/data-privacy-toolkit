@@ -45,9 +45,21 @@ import com.ibm.research.drl.dpt.toolkit.task.TaskToExecute;
 
 import java.io.*;
 
+/** The anonymization task. */
 public class AnonymizationTask extends TaskToExecute {
     private final AnonymizationTaskOptions taskOptions;
 
+    /**
+     * Constructs an AnonymizationTask.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param outputFormat the output format
+     * @param outputOptions the output options
+     * @param anonymizationTaskOptions the anonymization task options
+     */
     @JsonCreator
     public AnonymizationTask(
             @JsonProperty("task") String task,

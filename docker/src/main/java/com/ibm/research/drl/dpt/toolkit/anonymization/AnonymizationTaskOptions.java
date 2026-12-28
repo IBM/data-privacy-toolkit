@@ -28,6 +28,7 @@ import com.ibm.research.drl.dpt.toolkit.task.TaskOptions;
 
 import java.util.List;
 
+/** Options for the anonymization task. */
 public class AnonymizationTaskOptions extends TaskOptions {
     private final AnonymizationAlgorithm algorithm;
     private final String pathToTrashFile;
@@ -39,26 +40,58 @@ public class AnonymizationTaskOptions extends TaskOptions {
     private final StrategyOptions strategyOptions;
     private final double percentage;
 
+    /** Anonymization algorithm. */
     public enum AnonymizationAlgorithm {
+        /** OLA. */
+        /** OLA. */
         OLA,
+        /** MONDRIAN. */
         MONDRIAN,
+        /** KMAP. */
         KMAP,
+        /** KMEANS. */
         KMEANS,
+        /** SAMPLING. */
         SAMPLING
+    /** Information loss metric. */
+    /** Information loss metric. */
     }
 
+    /** The information loss metrics the anonymization task can report. */
     public enum InformationLossMetric {
+        /** AECS. */
         AECS,
+        /** CP. */
         CP,
+        /** DM. */
         DM,
+        /** DMSTAR. */
         DMSTAR,
+        /** GLM. */
         GLM,
+        /** GCP. */
         GCP,
+        /** NUE. */
         NUE,
+        /** NP. */
         NP,
+        /** SSM. */
         SSM,
     }
 
+    /**
+     * Performs anonymization task options.
+     *
+     * @param algorithm the algorithm
+     * @param pathToTrashFile the path to trash file
+     * @param privacyConstraints the privacy constraints
+     * @param columnInformation the column information
+     * @param suppressionRate the suppression rate
+     * @param informationLoss the information loss
+     * @param categoricalSplitStrategy the categorical split strategy
+     * @param strategyOptions the strategy options
+     * @param percentage the percentage
+     */
     @JsonCreator
     public AnonymizationTaskOptions(
             @JsonProperty("algorithm") AnonymizationAlgorithm algorithm,
@@ -82,38 +115,83 @@ public class AnonymizationTaskOptions extends TaskOptions {
         this.percentage = percentage;
     }
 
+    /**
+     * Returns the algorithm.
+     *
+     * @return the algorithm
+     */
     public AnonymizationAlgorithm getAlgorithm() {
         return algorithm;
     }
 
+    /**
+     * Returns the path to trash file.
+     *
+     * @return the path to trash file
+     */
     public String getPathToTrashFile() {
         return pathToTrashFile;
     }
 
+    /**
+     * Returns the column information.
+     *
+     * @return the column information
+     */
     public List<ColumnInformation> getColumnInformation() {
         return columnInformation;
     }
 
+    /**
+     * Returns the privacy constraints.
+     *
+     * @return the privacy constraints
+     */
     public List<PrivacyConstraint> getPrivacyConstraints() {
         return privacyConstraints;
     }
 
+    /**
+     * Returns the suppression rate.
+     *
+     * @return the suppression rate
+     */
     public double getSuppressionRate() {
         return suppressionRate;
     }
 
+    /**
+     * Returns the information loss.
+     *
+     * @return the information loss
+     */
     public InformationLossMetric getInformationLoss() {
         return informationLoss;
     }
 
+    /**
+     * Returns the categorical split strategy.
+     *
+     * @return the categorical split strategy
+     */
     public CategoricalSplitStrategy getCategoricalSplitStrategy() {
         return categoricalSplitStrategy;
     }
 
+    /**
+     * Returns the strategy options.
+     *
+     * @return the strategy options
+     */
     public StrategyOptions getStrategyOptions() {
         return strategyOptions;
     }
 
+    /**
+     * Returns the percentage.
+     *
+     * @return the percentage
+     */
     public double getPercentage() {
         return percentage;
     }

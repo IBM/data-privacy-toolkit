@@ -44,6 +44,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
 
+/** Free text de ID. */
 public class FreeTextDeID extends TaskToExecute {
     private static final Logger logger = LogManager.getLogger(FreeTextDeID.class);
 
@@ -52,6 +53,15 @@ public class FreeTextDeID extends TaskToExecute {
     private final FreeTextMaskingProvider maskingProvider;
     private final ComplexFreeTextAnnotator annotator;
 
+    /**
+     * Constructs a FreeTextDeID.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param taskOptions the task options
+     */
     @JsonCreator
     public FreeTextDeID(
             @JsonProperty("task") String task,

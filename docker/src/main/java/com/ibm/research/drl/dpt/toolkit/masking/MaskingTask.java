@@ -45,6 +45,7 @@ import org.apache.logging.log4j.Logger;
 import java.io.*;
 import java.util.*;
 
+/** The masking task. */
 public class MaskingTask extends TaskToExecute {
     private static final Logger logger = LogManager.getLogger(MaskingTask.class);
 
@@ -52,6 +53,17 @@ public class MaskingTask extends TaskToExecute {
     private final MaskingProviderFactory maskingProviderFactory;
     private final DataMaskingOptions dataMaskingOptions;
 
+    /**
+     * Constructs a MaskingTask.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param dataMaskingOptions the data masking options
+     * @param outputFormat the output format
+     * @param outputOptions the output options
+     */
     @JsonCreator
     public MaskingTask(
             @JsonProperty("task") String task,

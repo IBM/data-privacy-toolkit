@@ -21,11 +21,19 @@ package com.ibm.research.drl.dpt.toolkit.transaction_uniqueness;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Transaction uniqueness report column contribution. */
 public class TransactionUniquenessReportColumnContribution {
     private final String column;
     private final int uniqueTransactions;
     private final int uniqueIDs;
 
+    /**
+     * Constructs a TransactionUniquenessReportColumnContribution.
+     *
+     * @param column the column
+     * @param uniqueTransactions the unique transactions
+     * @param uniqueIDs the unique IDs
+     */
     @JsonCreator
     public TransactionUniquenessReportColumnContribution(
             @JsonProperty("column") String column,
@@ -36,12 +44,27 @@ public class TransactionUniquenessReportColumnContribution {
         this.uniqueIDs = uniqueIDs;
     }
 
+    /**
+     * Returns the column.
+     *
+     * @return the column
+     */
     public String getColumn() { return column; }
 
+    /**
+     * Returns the unique transactions.
+     *
+     * @return the unique transactions
+     */
     public int getUniqueTransactions() {
         return uniqueTransactions;
     }
 
+    /**
+     * Returns the unique IDs.
+     *
+     * @return the unique IDs
+     */
     public int getUniqueIDs() {
         return uniqueIDs;
     }

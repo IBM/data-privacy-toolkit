@@ -27,23 +27,42 @@ import com.ibm.research.drl.dpt.datasets.DatasetOptions;
 import java.util.HashMap;
 import java.util.Map;
 
+/** Options for the generic dataset task. */
 public final class GenericDatasetOptions implements DatasetOptions {
     private final Map<String, JsonNode> properties;
 
+    /** Constructs a GenericDatasetOptions. */
     public GenericDatasetOptions() {
         this.properties = new HashMap<>();
     }
 
+    /**
+     * Sets the option.
+     *
+     * @param key the key
+     * @param value the value
+     */
     @JsonAnySetter
     public void setOption(String key, JsonNode value) {
         this.properties.put(key, value);
     }
 
+    /**
+     * Returns the properties.
+     *
+     * @return the properties
+     */
     @JsonAnyGetter
     public Map<String, JsonNode> getProperties() {
         return properties;
     }
 
+    /**
+     * Returns the property.
+     *
+     * @param key the key
+     * @return the property
+     */
     public JsonNode getProperty(String key) {
         return properties.getOrDefault(key, NullNode.getInstance());
     }

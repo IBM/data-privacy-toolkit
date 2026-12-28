@@ -18,14 +18,21 @@ under the License.
 */
 package com.ibm.research.drl.dpt.toolkit.identification;
 
+/** Compliance framework. */
 public enum ComplianceFramework {
+    /** NONE. */
     NONE,
 
+    /** GDPR. */
     GDPR,
+    /** CCPA. */
     CCPA,
 
+    /** LGPD. */
     LGPD,
 
+    /** HIPAA. */
     HIPAA,
+    /** PCI. */
     PCI
 }

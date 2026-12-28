@@ -44,12 +44,24 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
+/** The transaction uniqueness task. */
 public class TransactionUniquenessTask extends TaskToExecute {
     private static final Logger logger = LogManager.getLogger(TransactionUniquenessTask.class);
     private static final ObjectMapper mapper = new ObjectMapper();
 
     private final TransactionUniquenessOptions taskOptions;
 
+    /**
+     * Constructs a TransactionUniquenessTask.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param taskOptions the task options
+     * @param outputFormat the output format
+     * @param outputOptions the output options
+     */
     @JsonCreator
     public TransactionUniquenessTask(
             @JsonProperty("task") String task,
