@@ -30,6 +30,13 @@ public final class SparkEncoders {
 
     private SparkEncoders() {}
 
+    /**
+     * Performs java ser of.
+     *
+     * @param <T> the T
+     * @param clazz the clazz
+     * @return the java ser of
+     */
     @SuppressWarnings("unchecked")
     public static <T> Encoder<T> javaSerOf(Class<?> clazz) {
         return (Encoder<T>) (Encoder<?>) Encoders.javaSerialization(clazz);

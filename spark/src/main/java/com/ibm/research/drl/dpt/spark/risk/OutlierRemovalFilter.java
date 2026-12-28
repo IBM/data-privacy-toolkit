@@ -23,18 +23,35 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
+/** Outlier removal filter. */
 public class OutlierRemovalFilter {
     private final List<String> identityFields;
     private final List<ThresholdCondition> thresholds;
 
+    /**
+     * Returns the identity fields.
+     *
+     * @return the identity fields
+     */
     public List<String> getIdentityFields() {
         return identityFields;
     }
 
+    /**
+     * Returns the thresholds.
+     *
+     * @return the thresholds
+     */
     public List<ThresholdCondition> getThresholds() {
         return thresholds;
     }
 
+    /**
+     * Constructs an OutlierRemovalFilter.
+     *
+     * @param identityFields the identity fields
+     * @param thresholds the thresholds
+     */
     @JsonCreator
     public OutlierRemovalFilter(
             @JsonProperty(value = "identityFields", required = true) final List<String> identityFields,

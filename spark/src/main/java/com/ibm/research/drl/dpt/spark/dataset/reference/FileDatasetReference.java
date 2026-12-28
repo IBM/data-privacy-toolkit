@@ -42,11 +42,17 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/** Reference to a file dataset dataset. */
 public class FileDatasetReference extends DatasetReference {
+    /** The datasource URL. */
     private final String datasourceURL;
+    /** The credentials. */
     private final AuthenticationCredential credentials;
+    /** The base path. */
     private final String basePath;
+    /** The format. */
     private final DataTypeFormat format;
+    /** The options. */
     @JsonTypeInfo(
             use = JsonTypeInfo.Id.NAME,
             include = JsonTypeInfo.As.EXTERNAL_PROPERTY,
@@ -56,9 +62,22 @@ public class FileDatasetReference extends DatasetReference {
             @JsonSubTypes.Type(value = CSVDatasetOptions.class, name = "CSV")
     })
     private final DatasetOptions options;
+    /** The partition by. */
     private final String partitionBy;
+    /** The append. */
     private final boolean append;
 
+    /**
+     * Constructs a FileDatasetReference.
+     *
+     * @param datasourceURL the datasource URL
+     * @param credentials the credentials
+     * @param basePath the base path
+     * @param format the format
+     * @param options the options
+     * @param partitionBy the partition by
+     * @param append the append
+     */
     @JsonCreator
     public FileDatasetReference(
             @JsonProperty("datasourceURL") String datasourceURL,
@@ -78,6 +97,15 @@ public class FileDatasetReference extends DatasetReference {
         this.append = append;
     }
 
+    /**
+     * Constructs a FileDatasetReference.
+     *
+     * @param datasourceURL the datasource URL
+     * @param format the format
+     * @param options the options
+     * @param partitionBy the partition by
+     * @param append the append
+     */
     public FileDatasetReference(
             String datasourceURL,
             DataTypeFormat format,

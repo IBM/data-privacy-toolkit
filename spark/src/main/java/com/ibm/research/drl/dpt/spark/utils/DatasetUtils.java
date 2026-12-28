@@ -21,8 +21,18 @@ package com.ibm.research.drl.dpt.spark.utils;
 import com.ibm.research.drl.dpt.datasets.CSVDatasetOptions;
 import com.ibm.research.drl.dpt.datasets.DatasetOptions;
 
+/** Dataset utils. */
 public class DatasetUtils {
 
+    /** Constructs a DatasetUtils. */
+    public DatasetUtils() {}
+
+    /**
+     * Checks for header.
+     *
+     * @param datasetOptions the dataset options
+     * @return the check for header
+     */
     public static boolean checkForHeader(DatasetOptions datasetOptions) {
         if (datasetOptions instanceof CSVDatasetOptions) {
             CSVDatasetOptions csvDatasetOptions = (CSVDatasetOptions) datasetOptions;

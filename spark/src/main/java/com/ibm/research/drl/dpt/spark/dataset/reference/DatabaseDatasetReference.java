@@ -29,11 +29,22 @@ import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 import org.apache.spark.sql.SparkSession;
 
+/** Reference to a database dataset dataset. */
 public class DatabaseDatasetReference extends DatasetReference {
+    /** The datasource URL. */
     private final String datasourceURL;
+    /** The credentials. */
     private final AuthenticationCredential credentials;
+    /** The table reference. */
     private final String tableReference;
 
+    /**
+     * Constructs a DatabaseDatasetReference.
+     *
+     * @param datasourceURL the datasource URL
+     * @param credentials the credentials
+     * @param tableReference the table reference
+     */
     @JsonCreator
     public DatabaseDatasetReference(
             @JsonProperty("datasourceURL") String datasourceURL,
@@ -44,21 +55,46 @@ public class DatabaseDatasetReference extends DatasetReference {
         this.tableReference = tableReference;
     }
 
+    /**
+     * Returns the datasource URL.
+     *
+     * @return the datasource URL
+     */
     public String getDatasourceURL() {
         return datasourceURL;
     }
 
+    /**
+     * Returns the credentials.
+     *
+     * @return the credentials
+     */
     public AuthenticationCredential getCredentials() {
         return credentials;
     }
 
+    /**
+     * Returns the table reference.
+     *
+     * @return the table reference
+     */
     public String getTableReference() {
         return tableReference;
     }
 
+    /**
+     * Returns the format.
+     *
+     * @return the format
+     */
     @JsonIgnore
     public DataTypeFormat getFormat() { throw new UnsupportedOperationException(); }
 
+    /**
+     * Returns the options.
+     *
+     * @return the options
+     */
     @JsonIgnore
     public DatasetOptions getOptions() { throw new UnsupportedOperationException(); }
 

@@ -35,11 +35,21 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/** Reference to a in memory dataset dataset. */
 public class InMemoryDatasetReference extends DatasetReference {
+    /** The column names. */
     private final List<String> columnNames;
+    /** The data. */
     private final List<List<String>> data;
+    /** The dataset. */
     private Dataset<Row> dataset;
 
+    /**
+     * Constructs an InMemoryDatasetReference.
+     *
+     * @param data the data
+     * @param columnNames the column names
+     */
     public InMemoryDatasetReference(List<List<String>> data, List<String> columnNames) {
         if (data != null && columnNames != null) {
             if (!data.isEmpty()) {
@@ -56,6 +66,7 @@ public class InMemoryDatasetReference extends DatasetReference {
         }
     }
 
+    /** Constructs an InMemoryDatasetReference. */
     public InMemoryDatasetReference() {
         this(Collections.emptyList(), Collections.emptyList());
     }

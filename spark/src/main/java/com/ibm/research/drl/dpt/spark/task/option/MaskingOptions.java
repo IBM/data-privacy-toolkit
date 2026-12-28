@@ -36,15 +36,28 @@ import org.slf4j.LoggerFactory;
 import java.util.Collections;
 import java.util.Map;
 
+/** Options for the masking task. */
 public class MaskingOptions implements TaskOptions {
     private static final Logger logger = LoggerFactory.getLogger(MaskingOptions.class);
 
+    /** The to be masked. */
     private final Map<String, DataMaskingTarget> toBeMasked;
+    /** The predefined relationships. */
     private final Map<String, FieldRelationship> predefinedRelationships;
+    /** The masking providers. */
     private final String maskingProviders;
+    /** The masking providers config. */
     private final JsonNode maskingProvidersConfig;
 
 
+    /**
+     * Constructs a MaskingOptions.
+     *
+     * @param toBeMasked the to be masked
+     * @param predefinedRelationships the predefined relationships
+     * @param maskingProviders the masking providers
+     * @param maskingProvidersConfig the masking providers config
+     */
     @JsonCreator
     public MaskingOptions(
             @JsonProperty("toBeMasked") Map<String, DataMaskingTarget> toBeMasked,
@@ -58,18 +71,38 @@ public class MaskingOptions implements TaskOptions {
     }
 
 
+    /**
+     * Returns the to be masked.
+     *
+     * @return the to be masked
+     */
     public Map<String, DataMaskingTarget> getToBeMasked() {
         return toBeMasked;
     }
 
+    /**
+     * Returns the predefined relationships.
+     *
+     * @return the predefined relationships
+     */
     public Map<String, FieldRelationship> getPredefinedRelationships() {
         return predefinedRelationships;
     }
 
+    /**
+     * Returns the masking providers.
+     *
+     * @return the masking providers
+     */
     public String getMaskingProviders() {
         return maskingProviders;
     }
 
+    /**
+     * Returns the masking providers config.
+     *
+     * @return the masking providers config
+     */
     public JsonNode getMaskingProvidersConfig() {
         return maskingProvidersConfig;
     }

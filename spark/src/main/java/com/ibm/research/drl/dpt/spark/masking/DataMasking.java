@@ -45,7 +45,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/** Data masking. */
 public class DataMasking {
+
+    /** Constructs a DataMasking. */
+    public DataMasking() {}
 
     private static Dataset<Row> applyPreprocessing(Dataset<Row> rdd, DataTypeFormat inputType) {
         if (inputType == DataTypeFormat.FHIR_JSON) {
@@ -97,6 +101,8 @@ public class DataMasking {
      *
      * @param dataset                     the rdd
      * @return the java rdd
+     * @param configurationManager the configuration manager
+     * @param maskingOptions the masking options
      */
     public static Dataset<Row> run(final ConfigurationManager configurationManager,  
                                       final DataMaskingOptions maskingOptions, Dataset<Row> dataset) {
@@ -131,6 +137,13 @@ public class DataMasking {
         }, org.apache.spark.sql.Encoders.row(dataset.schema()));
     }
   
+    /**
+     * Performs analyze configuration.
+     *
+     * @param maskingOptions the masking options
+     * @param configurationManager the configuration manager
+     * @return the analyze configuration
+     */
     public static Map<String,Set<String>> analyzeConfiguration(DataMaskingOptions maskingOptions, ConfigurationManager configurationManager) {
         
         Map<String, Set<String>> consistentFields = new HashMap<>();

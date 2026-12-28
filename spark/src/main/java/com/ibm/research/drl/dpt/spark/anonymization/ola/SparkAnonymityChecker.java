@@ -47,22 +47,48 @@ import java.util.Collections;
 import java.util.List;
 
 
+/** Spark anonymity checker. */
 public class SparkAnonymityChecker implements AnonymityChecker, Serializable {
     private static final Logger logger = LoggerFactory.getLogger(SparkAnonymityChecker.class);
 
+    /** The input. */
     private final Dataset<String> input;
+    /** The column information list. */
     private final List<ColumnInformation> columnInformationList;
+    /** The quasi columns. */
     private final List<Integer> quasiColumns;
+    /** The sensitive columns. */
     private final List<Integer> sensitiveColumns;
+    /** The input size. */
     private final Long inputSize;
+    /** The delimiter. */
     private final char delimiter;
+    /** The quote char. */
     private final char quoteChar;
+    /** The privacy constraints. */
     private final List<PrivacyConstraint> privacyConstraints;
+    /** The privacy metrics. */
     private final List<PrivacyMetric> privacyMetrics;
+    /** The privacy constraints content requirements. */
     private final int privacyConstraintsContentRequirements;
 
     private final static CsvMapper csvMapper = new CsvMapper();
 
+    /**
+     * Creates map to pair.
+     *
+     * @param s the s
+     * @param delimiter the delimiter
+     * @param quoteChar the quote char
+     * @param columnInformationList the column information list
+     * @param privacyMetrics the privacy metrics
+     * @param quasiColumns the quasi columns
+     * @param sensitiveColumns the sensitive columns
+     * @param levels the levels
+     * @param privacyConstraintsContentRequirements the privacy constraints content requirements
+     * @throws IOException if an I/O error occurs
+     * @return the create map to pair
+     */
     public static Tuple2<String, List<PrivacyMetric>> createMapToPair(String s, char delimiter, char quoteChar,
                                                                       List<ColumnInformation> columnInformationList,
                                                                       List<PrivacyMetric> privacyMetrics,
@@ -105,6 +131,13 @@ public class SparkAnonymityChecker implements AnonymityChecker, Serializable {
         return new Tuple2<>(key, metrics);
     }
 
+    /**
+     * Checks constraints.
+     *
+     * @param privacyMetrics the privacy metrics
+     * @param privacyConstraints the privacy constraints
+     * @return the check constraints
+     */
     public static boolean checkConstraints(List<PrivacyMetric> privacyMetrics,
                                            List<PrivacyConstraint> privacyConstraints) {
 
@@ -167,6 +200,16 @@ public class SparkAnonymityChecker implements AnonymityChecker, Serializable {
         return 100.0 * (double) suppressed / (double) inputSize;
     }
 
+    /**
+     * Constructs a SparkAnonymityChecker.
+     *
+     * @param input the input
+     * @param inputSize the input size
+     * @param columnInformationList the column information list
+     * @param privacyConstraints the privacy constraints
+     * @param delimiter the delimiter
+     * @param quoteChar the quote char
+     */
     public SparkAnonymityChecker(Dataset<String> input, Long inputSize, List<ColumnInformation> columnInformationList,
                                  List<PrivacyConstraint> privacyConstraints, char delimiter, char quoteChar) {
         this.input = input;

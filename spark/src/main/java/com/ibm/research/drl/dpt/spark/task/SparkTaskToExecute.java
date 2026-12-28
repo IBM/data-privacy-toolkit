@@ -30,6 +30,7 @@ import org.apache.spark.sql.SparkSession;
 
 import java.io.Serializable;
 
+/** Spark task to execute. */
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         property = "task")
@@ -40,11 +41,22 @@ import java.io.Serializable;
 public abstract class SparkTaskToExecute implements Serializable {
     private static final Logger logger = LoggerFactory.getLogger(SparkTaskToExecute.class);
 
+    /** The task. */
     private final String task;
+    /** The input dataset reference. */
     private final DatasetReference inputDatasetReference;
+    /** The output dataset reference. */
     private final DatasetReference outputDatasetReference;
+    /** The spark session. */
     private final SparkSession sparkSession;
 
+    /**
+     * Constructs a SparkTaskToExecute.
+     *
+     * @param task the task
+     * @param inputDatasetReference the input dataset reference
+     * @param outputDatasetReference the output dataset reference
+     */
     public SparkTaskToExecute(
             String task,
             DatasetReference inputDatasetReference,
@@ -57,16 +69,39 @@ public abstract class SparkTaskToExecute implements Serializable {
         this.sparkSession = SparkUtils.createSparkSession(this.task);
     }
 
+    /**
+     * Returns the spark session.
+     *
+     * @return the spark session
+     */
     protected SparkSession getSparkSession() {
         return this.sparkSession;
     }
 
+    /**
+     * Performs process.
+     *
+     * @param dataset the dataset
+     * @return the process
+     */
     public abstract Dataset<Row> process(Dataset<Row> dataset);
 
+    /**
+     * Reads input dataset.
+     *
+     * @param input the input
+     * @return the read input dataset
+     */
     public Dataset<Row> readInputDataset(String input) {
         return this.inputDatasetReference.readDataset(getSparkSession(), input);
     }
 
+    /**
+     * Writes processed dataset.
+     *
+     * @param dataset the dataset
+     * @param output the output
+     */
     public void writeProcessedDataset(Dataset<Row> dataset, String output) {
         this.outputDatasetReference.writeDataset(dataset, output);
     }

@@ -21,5 +21,6 @@ package com.ibm.research.drl.dpt.spark.task.option;
 
 import java.io.Serializable;
 
+/** Options for the task task. */
 public interface TaskOptions extends Serializable {
 }

@@ -33,7 +33,11 @@ import scala.Tuple2;
 
 import java.util.List;
 
+/** Average equivalence class size. */
 public class AverageEquivalenceClassSize implements InformationMetricSpark {
+
+    /** Constructs an AverageEquivalenceClassSize. */
+    public AverageEquivalenceClassSize() {}
     private Dataset<String> anonymized;
     private double total_records;
     private boolean normalized;

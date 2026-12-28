@@ -30,7 +30,11 @@ import java.util.Collections;
 import java.util.List;
 
 
+/** Export. */
 public class Export {
+
+    /** Constructs an Export. */
+    public Export() {}
     private static void doFileExport(Dataset<Row> dataset, String outputFile,
                                      DataTypeFormat exportFormat, List<String> partitions, boolean appendMode) {
         DataFrameWriter<Row> writer = dataset.write().option("charset", "utf-8");
@@ -54,10 +58,26 @@ public class Export {
         }
     }
 
+    /**
+     * Performs do export.
+     *
+     * @param dataset the dataset
+     * @param exportFormat the export format
+     * @param outputFile the output file
+     */
     public static void doExport(Dataset<Row> dataset, DataTypeFormat exportFormat, String outputFile) {
          doFileExport(dataset, outputFile, exportFormat, Collections.emptyList(), false);
     }
 
+    /**
+     * Performs do export.
+     *
+     * @param dataset the dataset
+     * @param exportFormat the export format
+     * @param outputFile the output file
+     * @param partitions the partitions
+     * @param appendMode the append mode
+     */
     public static void doExport(Dataset<Row> dataset, DataTypeFormat exportFormat, String outputFile, List<String> partitions, boolean appendMode) {
         doFileExport(dataset, outputFile, exportFormat, partitions, appendMode);
     }

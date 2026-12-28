@@ -40,7 +40,11 @@ import java.util.Arrays;
 import java.util.List;
 
 
+/** Mondrian spark. */
 public class MondrianSpark {
+
+    /** Constructs a MondrianSpark. */
+    public MondrianSpark() {}
 
     private static void anonymize(MondrianSparkPartition partition, int level, List<MondrianSparkPartition> finalPartitions) {
         if (!partition.isSplittable()) {
@@ -67,6 +71,16 @@ public class MondrianSpark {
         }
     }
 
+    /**
+     * Anonymizes partition.
+     *
+     * @param partition the partition
+     * @param quasiColumns the quasi columns
+     * @param nonQuasiColumns the non quasi columns
+     * @param columnInformationList the column information list
+     * @param categoricalSplitStrategy the categorical split strategy
+     * @return the anonymize partition
+     */
     public static Dataset<String> anonymizePartition(MondrianSparkPartition partition, final List<Integer> quasiColumns,
                                                      final List<Integer> nonQuasiColumns, List<ColumnInformation> columnInformationList,
                                                      CategoricalSplitStrategy categoricalSplitStrategy) {
@@ -123,6 +137,14 @@ public class MondrianSpark {
         return anonUnion;
     }
 
+    /**
+     * Performs run.
+     *
+     * @param confStream the conf stream
+     * @param inputRDD the input RDD
+     * @throws IOException if an I/O error occurs
+     * @return the run
+     */
     public static Dataset<String> run(InputStream confStream, Dataset<String> inputRDD) throws IOException, MisconfigurationException {
         AnonymizationOptions anonymizationOptions = new ObjectMapper().readValue(confStream, AnonymizationOptions.class);
 

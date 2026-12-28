@@ -27,6 +27,7 @@ import com.ibm.research.drl.dpt.exceptions.MisconfigurationException;
 
 import java.util.List;
 
+/** Options for the dataset linking task. */
 public class DatasetLinkingOptions {
     
     final String target;
@@ -39,38 +40,92 @@ public class DatasetLinkingOptions {
     final DatasetOptions inputDatasetOptions;
     final List<BasicColumnInformation> columnInformation;
     
+    /**
+     * Returns the target.
+     *
+     * @return the target
+     */
     public String getTarget() {
         return target;
     }
     
+    /**
+     * Returns the target format.
+     *
+     * @return the target format
+     */
     public DataTypeFormat getTargetFormat() {
         return targetFormat;
     }
 
+    /**
+     * Returns the target dataset options.
+     *
+     * @return the target dataset options
+     */
     public DatasetOptions getTargetDatasetOptions() {
         return targetDatasetOptions;
     }
 
+    /**
+     * Returns the input format.
+     *
+     * @return the input format
+     */
     public DataTypeFormat getInputFormat() {
         return inputFormat;
     }
 
+    /**
+     * Returns the input dataset options.
+     *
+     * @return the input dataset options
+     */
     public DatasetOptions getInputDatasetOptions() {
         return inputDatasetOptions;
     }
 
+    /**
+     * Returns the column information.
+     *
+     * @return the column information
+     */
     public List<BasicColumnInformation> getColumnInformation() {
         return columnInformation;
     }
 
+    /**
+     * Returns whether target aggregated.
+     *
+     * @return whether target aggregated
+     */
     public boolean isTargetAggregated() {
         return targetAggregated;
     }
 
+    /**
+     * Returns the target count column.
+     *
+     * @return the target count column
+     */
     public String getTargetCountColumn() {
         return targetCountColumn;
     }
 
+    /**
+     * Constructs a DatasetLinkingOptions.
+     *
+     * @param target the target
+     * @param targetFormat the target format
+     * @param targetIsAggregated the target is aggregated
+     * @param targetCountColumn the target count column
+     * @param inputFormat the input format
+     * @param delimiter the delimiter
+     * @param quoteChar the quote char
+     * @param hasHeader whether the first row carries the column names
+     * @param trimFields the trim fields
+     * @param columnInformation the column information
+     */
     @JsonCreator
     public DatasetLinkingOptions(
             @JsonProperty(value = "target", required = true) String target,

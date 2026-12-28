@@ -30,8 +30,20 @@ import scala.Tuple4;
 import java.util.List;
 
 
+/** Mondrian spark utils. */
 public class MondrianSparkUtils {
 
+    /** Constructs a MondrianSparkUtils. */
+    public MondrianSparkUtils() {}
+
+    /**
+     * Extracts values.
+     *
+     * @param input the input
+     * @param columnIndex the column index
+     * @param distinct the distinct
+     * @return the extract values
+     */
     public static Dataset<Double> extractValues(Dataset<String[]> input, int columnIndex, boolean distinct) {
         Dataset<Double> result = input.map(
                 (MapFunction<String[], Double>) s -> Double.parseDouble(s[columnIndex]),
@@ -42,6 +54,12 @@ public class MondrianSparkUtils {
         return result.distinct();
     }
 
+    /**
+     * Finds median.
+     *
+     * @param input the input
+     * @return the find median
+     */
     public static Tuple3<Double, Double, Double> findMedian(Dataset<Double> input) {
         List<Double> sorted = input.sort(org.apache.spark.sql.functions.col("value").asc()).collectAsList();
         long n = sorted.size();
@@ -63,6 +81,13 @@ public class MondrianSparkUtils {
         return new Tuple3<>(low, high, median);
     }
 
+    /**
+     * Returns the index for value.
+     *
+     * @param v the v
+     * @param materializedHierarchy the materialized hierarchy
+     * @return the index for value
+     */
     public static Integer getIndexForValue(String v, MaterializedHierarchy materializedHierarchy) {
         Integer index = materializedHierarchy.getIndex(v);
         if (index == null) {
@@ -71,6 +96,14 @@ public class MondrianSparkUtils {
         return index;
     }
 
+    /**
+     * Extracts categorical indices.
+     *
+     * @param input the input
+     * @param columnIndex the column index
+     * @param materializedHierarchy the materialized hierarchy
+     * @return the extract categorical indices
+     */
     public static Dataset<Double> extractCategoricalIndices(Dataset<String[]> input, int columnIndex, MaterializedHierarchy materializedHierarchy) {
         return input.map(
                 (MapFunction<String[], Double>) s -> (double) getIndexForValue(s[columnIndex], materializedHierarchy),
@@ -78,6 +111,15 @@ public class MondrianSparkUtils {
         ).distinct();
     }
 
+    /**
+     * Splits categorical by order.
+     *
+     * @param input the input
+     * @param columnIndex the column index
+     * @param median the median
+     * @param materializedHierarchy the materialized hierarchy
+     * @return the split categorical by order
+     */
     public static Tuple2<Tuple4<Dataset<String[]>, Double, Double, Double>, Tuple4<Dataset<String[]>, Double, Double, Double>>
     splitCategoricalByOrder(final Dataset<String[]> input, final int columnIndex, final double median, final MaterializedHierarchy materializedHierarchy) {
 
@@ -111,6 +153,14 @@ public class MondrianSparkUtils {
         return new Tuple2<>(lhs, rhs);
     }
 
+    /**
+     * Splits numerical by median.
+     *
+     * @param input the input
+     * @param columnIndex the column index
+     * @param median the median
+     * @return the split numerical by median
+     */
     public static Tuple2<Tuple4<Dataset<String[]>, Double, Double, Double>, Tuple4<Dataset<String[]>, Double, Double, Double>>
     splitNumericalByMedian(final Dataset<String[]> input, final int columnIndex, final double median) {
 
@@ -145,6 +195,13 @@ public class MondrianSparkUtils {
         return new Tuple2<>(lhs, rhs);
     }
 
+    /**
+     * Calculates cardinality.
+     *
+     * @param inputRDD the input RDD
+     * @param columnIndex the column index
+     * @return the calculate cardinality
+     */
     public static double calculateCardinality(Dataset<String[]> inputRDD, int columnIndex) {
         return inputRDD.map(
                 (MapFunction<String[], String>) s -> s[columnIndex],

@@ -18,11 +18,18 @@ under the License.
 */
 package com.ibm.research.drl.dpt.spark.risk;
 
+/** Condition. */
 public enum Condition {
+    /** LT. */
     LT,
+    /** LEQ. */
     LEQ,
+    /** GT. */
     GT,
+    /** GEQ. */
     GEQ,
+    /** EQ. */
     EQ,
+    /** NEQ. */
     NEQ
 }

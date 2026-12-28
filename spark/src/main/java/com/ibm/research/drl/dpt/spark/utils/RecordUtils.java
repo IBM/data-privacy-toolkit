@@ -32,8 +32,18 @@ import java.io.IOException;
 import java.util.*;
 
 
+/** Record utils. */
 public class RecordUtils {
 
+    /** Constructs a RecordUtils. */
+    public RecordUtils() {}
+
+    /**
+     * Returns the field classes.
+     *
+     * @param fields the fields
+     * @return the field classes
+     */
     public static List<String> getFieldClasses(StructField[] fields) {
         List<String> fieldTypes = new ArrayList<>();
         for(StructField field: fields) {
@@ -45,6 +55,19 @@ public class RecordUtils {
         return fieldTypes;
     }
     
+    /**
+     * Creates record.
+     *
+     * @param value the value
+     * @param inputFormat the input format
+     * @param datasetOptions the dataset options
+     * @param fieldNames the field names
+     * @param fieldMap the field map
+     * @param fieldTypes the field types
+     * @param isHeader the is header
+     * @throws IOException if an I/O error occurs
+     * @return the create record
+     */
     public static Record createRecord(Row value, DataTypeFormat inputFormat, DatasetOptions datasetOptions,
                                       List<String> fieldNames, Map<String, Integer> fieldMap, List<String> fieldTypes, boolean isHeader) throws IOException {
         switch (inputFormat) {
@@ -57,6 +80,12 @@ public class RecordUtils {
         }
     }
 
+    /**
+     * Creates field map.
+     *
+     * @param fieldNames the field names
+     * @return the create field map
+     */
     public static Map<String,Integer> createFieldMap(List<String> fieldNames) {
         if (fieldNames == null) {
             return null;
@@ -71,6 +100,12 @@ public class RecordUtils {
         return fieldMap;
     }
 
+    /**
+     * Creates field map.
+     *
+     * @param schema the schema
+     * @return the create field map
+     */
     public static Map<String,Integer> createFieldMap(StructType schema) {
         if (schema == null || schema.size() == 0) {
             return Collections.emptyMap();

@@ -51,9 +51,18 @@ import java.util.UUID;
 
 import static org.apache.spark.sql.functions.*;
 
+/** Confusion matrix extractor. */
 public class ConfusionMatrixExtractor implements Serializable {
+
+    /** Constructs a ConfusionMatrixExtractor. */
+    public ConfusionMatrixExtractor() {}
     private static final Logger logger = LoggerFactory.getLogger(ConfusionMatrixExtractor.class);
 
+    /**
+     * Entry point of ConfusionMatrixExtractor: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         try {
             CommandLine cmd = createAndParseCommandLine(args);
@@ -98,6 +107,13 @@ public class ConfusionMatrixExtractor implements Serializable {
         }
     }
 
+    /**
+     * Computes confusion matrix.
+     *
+     * @param dataset the dataset
+     * @param filters the filters
+     * @return the compute confusion matrix
+     */
     public static Dataset<Row> computeConfusionMatrix(final Dataset<Row> dataset, List<OutlierRemovalFilter> filters) {
         final Column[] selectionColumns = new Column[filters.size()];
 
