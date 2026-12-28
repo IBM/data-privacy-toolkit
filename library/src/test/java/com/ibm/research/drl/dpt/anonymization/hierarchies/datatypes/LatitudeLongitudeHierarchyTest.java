@@ -18,9 +18,12 @@ under the License.
 */
 package com.ibm.research.drl.dpt.anonymization.hierarchies.datatypes;
 
+import com.ibm.research.drl.dpt.models.LatitudeLongitude;
+import com.ibm.research.drl.dpt.providers.identifiers.LatitudeLongitudeIdentifier;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class LatitudeLongitudeHierarchyTest {
 
@@ -57,6 +60,43 @@ public class LatitudeLongitudeHierarchyTest {
         assertEquals(53.3984, Double.parseDouble(toks[0]), 0.00000001);
         assertEquals(-6.3862, Double.parseDouble(toks[1]), 0.00000001);
         //assertEquals(value, ;
+    }
+
+    @Test
+    public void testEncodeNearZeroLongitude() throws Exception {
+        LatitudeLongitudeHierarchy hierarchy = new LatitudeLongitudeHierarchy();
+
+        for (int level = 1; level <= 8; level++) {
+            String encoded = hierarchy.encode("51.4779,-0.0005123", level, false);
+
+            LatitudeLongitude result = new LatitudeLongitudeIdentifier().parseCoordinate(encoded);
+            assertNotNull(result, "level " + level + ": " + encoded);
+            // the value is only quantized: never the ~5 degree jump the
+            // scientific-notation bug produced
+            double tolerance = quantizationTolerance(level);
+            assertEquals(51.4779, result.getLatitude(), tolerance, "level " + level);
+            assertEquals(-0.0005123, result.getLongitude(), tolerance, "level " + level);
+        }
+    }
+
+    @Test
+    public void testEncodeNearZeroLatitude() throws Exception {
+        LatitudeLongitudeHierarchy hierarchy = new LatitudeLongitudeHierarchy();
+
+        for (int level = 1; level <= 8; level++) {
+            String encoded = hierarchy.encode("0.00049,30.1234", level, false);
+
+            LatitudeLongitude result = new LatitudeLongitudeIdentifier().parseCoordinate(encoded);
+            assertNotNull(result, "level " + level + ": " + encoded);
+            double tolerance = quantizationTolerance(level);
+            assertEquals(0.00049, result.getLatitude(), tolerance, "level " + level);
+            assertEquals(30.1234, result.getLongitude(), tolerance, "level " + level);
+        }
+    }
+
+    /** Error bound of trimming to the decimals a level keeps (level 8 keeps none). */
+    private static double quantizationTolerance(int level) {
+        return (level >= 8) ? 1.0 : Math.pow(10.0, -(8 - level));
     }
 }
 
