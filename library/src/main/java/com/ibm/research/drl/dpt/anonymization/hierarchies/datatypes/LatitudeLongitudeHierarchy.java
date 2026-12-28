@@ -23,6 +23,7 @@ import com.ibm.research.drl.dpt.models.LatitudeLongitude;
 import com.ibm.research.drl.dpt.providers.identifiers.LatitudeLongitudeIdentifier;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Set;
 
 /**
@@ -111,8 +112,10 @@ public class LatitudeLongitudeHierarchy implements GeneralizationHierarchy, Seri
 
         LatitudeLongitude latitudeLongitude = LATITUDE_LONGITUDE_IDENTIFIER.parseCoordinate(value);
 
-        String latitude = latitudeLongitude.getLatitude().toString();
-        String longitude = latitudeLongitude.getLongitude().toString();
+        // Double.toString switches to scientific notation below 0.001, which the
+        // decimal trimming below cannot handle; expand it to a plain decimal first
+        String latitude = BigDecimal.valueOf(latitudeLongitude.getLatitude()).toPlainString();
+        String longitude = BigDecimal.valueOf(latitudeLongitude.getLongitude()).toPlainString();
 
         if (level == (this.height - 1)) {
             latitude = removeDecimal(latitude);
