@@ -45,6 +45,7 @@ import java.io.StringWriter;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/** Data protection. */
 @RestController
 @RequestMapping(value = "/api/feature/mask")
 public class DataProtection {
@@ -56,11 +57,28 @@ public class DataProtection {
     private final CsvMapper csvMapper = new CsvMapper().enable(CsvParser.Feature.WRAP_AS_ARRAY);
     private final CsvSchema schema = CsvSchema.emptySchema();
 
+    /**
+     * Constructs a DataProtection.
+     *
+     * @param mapper the mapper
+     * @param csvProcessor the csv processor
+     */
     public DataProtection(@Autowired ObjectMapper mapper, @Autowired CSVFormatProcessor csvProcessor) {
         this.mapper = mapper;
         this.csvProcessor = csvProcessor;
     }
 
+    /**
+     * Masks file with specification.
+     *
+     * @param hasHeader whether the first row carries the column names
+     * @param useCompound the use compound
+     * @param confS the conf S
+     * @param fieldsS the fields S
+     * @param inputDataset the input dataset
+     * @throws IOException if an I/O error occurs
+     * @return the mask file with specification
+     */
     @PostMapping(value = "/{hasHeader}/{useCompound}", produces = "text/csv", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public String maskFileWithSpecification(
             @PathVariable("hasHeader") boolean hasHeader,

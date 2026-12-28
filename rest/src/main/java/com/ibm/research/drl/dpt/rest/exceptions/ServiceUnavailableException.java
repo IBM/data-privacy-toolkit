@@ -24,6 +24,11 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 /** The service cannot take the request now (too busy, or the request needs more time than it is allowed). */
 @ResponseStatus(code = HttpStatus.SERVICE_UNAVAILABLE)
 public class ServiceUnavailableException extends RuntimeException {
+    /**
+     * Constructs a ServiceUnavailableException.
+     *
+     * @param message the message
+     */
     public ServiceUnavailableException(String message) {
         super(message);
     }

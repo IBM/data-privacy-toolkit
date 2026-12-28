@@ -70,6 +70,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/** Anonymize. */
 @RestController
 @RequestMapping("/api/feature/")
 public class Anonymize {
@@ -77,10 +78,29 @@ public class Anonymize {
 
     private final ObjectMapper mapper;
 
+    /**
+     * Constructs an Anonymize.
+     *
+     * @param mapper the mapper
+     */
     public Anonymize(@Autowired ObjectMapper mapper) {
         this.mapper = mapper;
     }
 
+    /**
+     * Anonymizes dataset.
+     *
+     * @param algorithmName the algorithm name
+     * @param hasHeader whether the first row carries the column names
+     * @param lossMetric the loss metric
+     * @param configurationSpecs the configuration specs
+     * @param kQuasiS the k quasi S
+     * @param eQuasiS the e quasi S
+     * @param sensitiveS the sensitive S
+     * @param fieldsS the fields S
+     * @param datasetStream the dataset stream
+     * @return the anonymize dataset
+     */
     @PostMapping(value = "/anonymize/{algorithmName}/{hasHeader}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public AnonymizationResult anonymizeDataset(@PathVariable("algorithmName") String algorithmName,
                                                 @PathVariable("hasHeader") boolean hasHeader,

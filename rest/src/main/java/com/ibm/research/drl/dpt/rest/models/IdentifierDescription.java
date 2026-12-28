@@ -23,21 +23,38 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Description of the identifier. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class IdentifierDescription {
     private final String name;
     private final String description;
 
+    /**
+     * Constructs an IdentifierDescription.
+     *
+     * @param name the name
+     * @param description the description
+     */
     @JsonCreator
     public IdentifierDescription(@JsonProperty("name") String name, @JsonProperty("description") String description) {
         this.name = name;
         this.description = description;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the description.
+     *
+     * @return the description
+     */
     public String getDescription() {
         return description;
     }

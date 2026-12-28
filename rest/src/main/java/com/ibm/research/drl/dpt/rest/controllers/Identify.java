@@ -46,6 +46,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/** Identify. */
 @RestController
 public class Identify {
     private static final Logger logger = LoggerFactory.getLogger(Identify.class);
@@ -54,10 +55,25 @@ public class Identify {
 
     private final static CsvMapper csvMapper = new CsvMapper().enable(CsvParser.Feature.WRAP_AS_ARRAY);
 
+    /**
+     * Constructs an Identify.
+     *
+     * @param csvFormatProcessor the csv format processor
+     */
     public Identify(@Autowired CSVFormatProcessor csvFormatProcessor) {
         this.csvFormatProcessor = csvFormatProcessor;
     }
 
+    /**
+     * Identifys CSV.
+     *
+     * @param hasColumnNames the has column names
+     * @param delimiter the delimiter
+     * @param quoteChar the quote char
+     * @param sampleSize the sample size
+     * @param datasetContent the dataset content
+     * @return the identify CSV
+     */
     @PostMapping(value = "/api/feature/identify/{hasColumnNames}", consumes = {MediaType.TEXT_PLAIN_VALUE, "text/csv"})
     public Map<String, ProviderType> identifyCSV(
             @PathVariable("hasColumnNames") boolean hasColumnNames,

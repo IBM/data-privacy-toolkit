@@ -21,8 +21,17 @@ package com.ibm.research.drl.dpt.rest.controllers;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+/** REST controller for home. */
 @Controller
 public class HomeController {
+
+    /** Constructs the HomeController. */
+    public HomeController() {}
+    /**
+     * Performs index.
+     *
+     * @return the index
+     */
     @RequestMapping(value = "/")
     public String index() {
         return "index.html";

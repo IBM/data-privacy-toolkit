@@ -23,16 +23,27 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Description of the risk identification. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RiskIdentificationDescription {
     private final String name;
 
+    /**
+     * Constructs a RiskIdentificationDescription.
+     *
+     * @param name the name
+     */
     @JsonCreator
     public RiskIdentificationDescription(@JsonProperty("name") final String name) {
         this.name = name;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }

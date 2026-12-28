@@ -22,14 +22,21 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Description of an information loss metric, served to the web UI. */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-
 public class InformationLossMetricDescription {
     private final String name;
     private final String shortName;
     private final boolean supportsSuppressedDatasets;
 
+    /**
+     * Constructs an InformationLossMetricDescription.
+     *
+     * @param name the name
+     * @param shortName the short name
+     * @param supportsSuppressedDatasets the supports suppressed datasets
+     */
     public InformationLossMetricDescription(@JsonProperty("name") final String name,
                                             @JsonProperty("shortName") final String shortName,
                                             @JsonProperty("supportsSuppressedDatasets") final boolean supportsSuppressedDatasets) {
@@ -38,14 +45,29 @@ public class InformationLossMetricDescription {
         this.supportsSuppressedDatasets = supportsSuppressedDatasets;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the short name.
+     *
+     * @return the short name
+     */
     public String getShortName() {
         return shortName;
     }
 
+    /**
+     * Returns whether supports suppressed datasets.
+     *
+     * @return whether the metric supports suppressed datasets
+     */
     public boolean isSupportsSuppressedDatasets() {
         return supportsSuppressedDatasets;
     }

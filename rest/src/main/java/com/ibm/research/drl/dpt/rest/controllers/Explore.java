@@ -114,6 +114,13 @@ public class Explore {
     /** Runs the explorations, so that the request thread can stop waiting and interrupt the work at the deadline. */
     private final ExecutorService explorations;
 
+    /**
+     * Constructs an Explore.
+     *
+     * @param mapper the mapper
+     * @param maxConcurrent the max concurrent
+     * @param timeoutSeconds the timeout seconds
+     */
     public Explore(
             ObjectMapper mapper,
             @Value("${demo.explore.max-concurrent:2}") int maxConcurrent,
@@ -133,6 +140,24 @@ public class Explore {
         explorations.shutdownNow();
     }
 
+    /**
+     * Performs explore.
+     *
+     * @param hasHeader whether the first row carries the column names
+     * @param minK the min K
+     * @param maxK the max K
+     * @param kInterval the k interval
+     * @param minSuppression the min suppression
+     * @param maxSuppression the max suppression
+     * @param suppressionInterval the suppression interval
+     * @param population the population
+     * @param fieldsS the fields S
+     * @param vulnerabilitiesS the vulnerabilities S
+     * @param sensitiveS the sensitive S
+     * @param linkingS the linking S
+     * @param data the data
+     * @return the explore
+     */
     @PostMapping(value = "/explore/{hasHeader}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public List<ExplorationResult> explore(
             @PathVariable("hasHeader") boolean hasHeader,

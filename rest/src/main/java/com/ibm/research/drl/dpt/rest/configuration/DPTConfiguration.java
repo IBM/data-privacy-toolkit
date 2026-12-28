@@ -45,10 +45,20 @@ import java.util.Iterator;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+/** Configuration for the REST application. */
 @Configuration
 public class DPTConfiguration {
+
+    /** Constructs the DPTConfiguration. */
+    public DPTConfiguration() {}
+    /** The logger. */
     public static final Logger logger = LoggerFactory.getLogger(DPTConfiguration.class);
 
+    /**
+     * Provides the container customizer bean.
+     *
+     * @return the container customizer
+     */
     @Bean
     public WebServerFactoryCustomizer<WebServerFactory> containerCustomizer() {
         return container -> {
@@ -60,6 +70,11 @@ public class DPTConfiguration {
         };
     }
 
+    /**
+     * Provides the mapping jackson2 http message converter bean.
+     *
+     * @return the mapping jackson2 http message converter
+     */
     @Bean
     public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter() {
         MappingJackson2HttpMessageConverter jsonConverter = new MappingJackson2HttpMessageConverter();
@@ -78,6 +93,11 @@ public class DPTConfiguration {
         return jsonConverter;
     }
 
+    /**
+     * Creates csv format processor.
+     *
+     * @return the create csv format processor
+     */
     @Bean
     public CSVFormatProcessor createCsvFormatProcessor() {
         logger.info("Creating a CSV format Processor");
@@ -85,6 +105,11 @@ public class DPTConfiguration {
         return new CSVFormatProcessor();
     }
 
+    /**
+     * Creates masking configuration.
+     *
+     * @return the create masking configuration
+     */
     @Bean
     public DefaultMaskingConfiguration createMaskingConfiguration() {
         logger.info("Creating masking configuration");
@@ -110,6 +135,12 @@ public class DPTConfiguration {
         return configuration;
     }
 
+    /**
+     * Creates masking provider factory.
+     *
+     * @param configuration the configuration
+     * @return the create masking provider factory
+     */
     @Bean
     public MaskingProviderFactory createMaskingProviderFactory(@Autowired DefaultMaskingConfiguration configuration) {
         logger.info("Creating default MaskingProviderFactory");
@@ -119,6 +150,12 @@ public class DPTConfiguration {
                 Collections.emptyMap());
     }
 
+    /**
+     * Creates identifier factory.
+     *
+     * @throws IOException if an I/O error occurs
+     * @return the create identifier factory
+     */
     @Bean
     public IdentifierFactory createIdentifierFactory() throws IOException {
         try (InputStream stream = DPTConfiguration.class.getResourceAsStream("/identifiers.properties")) {
