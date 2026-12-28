@@ -30,12 +30,21 @@ import java.util.AbstractMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/** Options for the masking task. */
 public class MaskingOptions extends TaskOptions {
     private final Map<String, DataMaskingTarget> toBeMasked;
     private final Map<String, FieldRelationship> predefinedRelationships;
     private final String maskingProviders;
     private final JsonNode maskingProvidersConfig;
 
+    /**
+     * Constructs a MaskingOptions.
+     *
+     * @param toBeMasked the to be masked
+     * @param predefinedRelationships the predefined relationships
+     * @param maskingProviders the masking providers
+     * @param maskingProvidersConfig the masking providers config
+     */
     @JsonCreator
     public MaskingOptions(
             @JsonProperty("toBeMasked") Map<String, JsonNode> toBeMasked,
@@ -78,18 +87,38 @@ public class MaskingOptions extends TaskOptions {
         throw new IllegalArgumentException("Unable to deserialize " + target);
     }
 
+    /**
+     * Returns the masking providers config.
+     *
+     * @return the masking providers config
+     */
     public JsonNode getMaskingProvidersConfig() {
         return maskingProvidersConfig;
     }
 
+    /**
+     * Returns the to be masked.
+     *
+     * @return the to be masked
+     */
     public Map<String, DataMaskingTarget> getToBeMasked() {
         return toBeMasked;
     }
 
+    /**
+     * Returns the predefined relationships.
+     *
+     * @return the predefined relationships
+     */
     public Map<String, FieldRelationship> getPredefinedRelationships() {
         return predefinedRelationships;
     }
 
+    /**
+     * Returns the masking providers.
+     *
+     * @return the masking providers
+     */
     public String getMaskingProviders() {
         return maskingProviders;
     }

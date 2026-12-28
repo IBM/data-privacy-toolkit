@@ -34,11 +34,19 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+/** JSONIPV dataset. */
 public class JSONIPVDataset extends IPVDataset {
     private JSONIPVDataset(List<SimpleSchemaField> fields, List<List<String>> values) {
         super(values, new SimpleSchema(UUID.randomUUID().toString(), fields), true);
     }
 
+    /**
+     * Performs load.
+     *
+     * @param reader the reader
+     * @throws IOException if an I/O error occurs
+     * @return the load
+     */
     public static IPVDataset load(Reader reader) throws IOException {
         final List<JsonNode> values = readObjects(reader);
         final List<SimpleSchemaField> fields = buildHeaders("/*/", values);

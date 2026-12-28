@@ -26,11 +26,19 @@ import com.ibm.research.drl.dpt.toolkit.task.TaskOptions;
 
 import java.util.Optional;
 
+/** Options for the free text de ID task. */
 public class FreeTextDeIDOptions extends TaskOptions {
     private final MaskingOptions maskingConfiguration;
     private final boolean annotate;
     private final JsonNode nlpAnnotator;
 
+    /**
+     * Constructs a FreeTextDeIDOptions.
+     *
+     * @param nlpAnnotator the nlp annotator
+     * @param maskingConfiguration the masking configuration
+     * @param annotate the annotate
+     */
     @JsonCreator
     public FreeTextDeIDOptions(
             @JsonProperty("nlpAnnotator") JsonNode nlpAnnotator,
@@ -41,14 +49,29 @@ public class FreeTextDeIDOptions extends TaskOptions {
         this.annotate = Optional.ofNullable(annotate).orElse(false);
     }
 
+    /**
+     * Returns the masking configuration.
+     *
+     * @return the masking configuration
+     */
     public MaskingOptions getMaskingConfiguration() {
         return maskingConfiguration;
     }
 
+    /**
+     * Returns the nlp annotator.
+     *
+     * @return the nlp annotator
+     */
     public JsonNode getNlpAnnotator() {
         return nlpAnnotator;
     }
 
+    /**
+     * Returns the annotate.
+     *
+     * @return the annotate
+     */
     public boolean getAnnotate() {
         return annotate;
     }

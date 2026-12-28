@@ -35,7 +35,11 @@ import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
+/** Toolkit. */
 public class Toolkit {
+
+    /** Constructs the Toolkit. */
+    public Toolkit() {}
     private static final Logger logger = LogManager.getLogger(Toolkit.class);
 
     private enum CommandLineOptions {
@@ -61,6 +65,11 @@ public class Toolkit {
         }
     }
 
+    /**
+     * Runs the toolkit from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         System.setProperty("com.ibm.crypto.provider.DoRSATypeChecking", "false");
 
@@ -100,6 +109,13 @@ public class Toolkit {
         System.exit(1);
     }
 
+    /**
+     * Process tasks.
+     *
+     * @param input the input
+     * @param output the output
+     * @param taskToExecute the task to execute
+     */
     protected static void processTasks(File input, File output, TaskToExecute taskToExecute) {
         if (!input.exists()) {
             logger.error("File not found: {}", input);

@@ -23,7 +23,20 @@ import java.beans.PropertyDescriptor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+/** Options for the task options task. */
 public abstract class TaskOptions {
+
+    /** Constructs the TaskOptions. */
+    public TaskOptions() {}
+    /**
+     * Sets the option.
+     *
+     * @param optionName the option name
+     * @param optionValue the option value
+     * @throws IllegalAccessException if a constructor cannot be accessed
+     * @throws IntrospectionException if the options cannot be introspected
+     * @throws InvocationTargetException if a constructor throws
+     */
     public void setOption(String optionName, Object optionValue) throws IllegalAccessException, IntrospectionException, InvocationTargetException {
         PropertyDescriptor pd = new PropertyDescriptor(optionName, TaskOptions.class);
         Method setter = pd.getWriteMethod();

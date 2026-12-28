@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
+/** Transaction uniqueness report. */
 public class TransactionUniquenessReport {
     private final int totalIDs;
     private final int totalTransactions;
@@ -31,6 +32,15 @@ public class TransactionUniquenessReport {
     private final int uniqueIDs;
     private final List<TransactionUniquenessReportColumnContribution> columnsContributions;
 
+    /**
+     * Constructs a TransactionUniquenessReport.
+     *
+     * @param totalIDs the total IDs
+     * @param totalTransactions the total transactions
+     * @param uniqueTransactions the unique transactions
+     * @param uniqueIDs the unique IDs
+     * @param columnsContributions the columns contributions
+     */
     @JsonCreator
     public TransactionUniquenessReport(
             @JsonProperty("totalIDs") int totalIDs,
@@ -45,22 +55,47 @@ public class TransactionUniquenessReport {
         this.columnsContributions = columnsContributions;
     }
 
+    /**
+     * Returns the total IDs.
+     *
+     * @return the total IDs
+     */
     public int getTotalIDs() {
         return totalIDs;
     }
 
+    /**
+     * Returns the total transactions.
+     *
+     * @return the total transactions
+     */
     public int getTotalTransactions() {
         return totalTransactions;
     }
 
+    /**
+     * Returns the unique transactions.
+     *
+     * @return the unique transactions
+     */
     public int getUniqueTransactions() {
         return uniqueTransactions;
     }
 
+    /**
+     * Returns the unique IDs.
+     *
+     * @return the unique IDs
+     */
     public int getUniqueIDs() {
         return uniqueIDs;
     }
 
+    /**
+     * Returns the columns contributions.
+     *
+     * @return the columns contributions
+     */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public List<TransactionUniquenessReportColumnContribution> getColumnsContributions() { return columnsContributions; }
 }

@@ -43,6 +43,7 @@ import java.io.OutputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 
+/** A privacy task to execute, deserialized from the task configuration file. */
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         property = "task")
@@ -65,30 +66,65 @@ public abstract class TaskToExecute {
     private final DataTypeFormat outputFormat;
     private final DatasetOptions outputOptions;
 
+    /**
+     * Returns the task.
+     *
+     * @return the task
+     */
     public String getTask() {
         return task;
     }
 
+    /**
+     * Returns the extension.
+     *
+     * @return the extension
+     */
     public String getExtension() {
         return extension;
     }
 
+    /**
+     * Returns the input format.
+     *
+     * @return the input format
+     */
     public DataTypeFormat getInputFormat() {
         return inputFormat;
     }
 
+    /**
+     * Returns the input options.
+     *
+     * @return the input options
+     */
     public DatasetOptions getInputOptions() {
         return inputOptions;
     }
 
+    /**
+     * Returns the output format.
+     *
+     * @return the output format
+     */
     public DataTypeFormat getOutputFormat() {
         return outputFormat;
     }
 
+    /**
+     * Returns the output options.
+     *
+     * @return the output options
+     */
     public DatasetOptions getOutputOptions() {
         return outputOptions;
     }
 
+    /**
+     * Builds output extension.
+     *
+     * @return the build output extension
+     */
     public String buildOutputExtension() {
         if (this.getExtension() != null)
             return this.getExtension();
@@ -102,6 +138,16 @@ public abstract class TaskToExecute {
         return "out";
     }
 
+    /**
+     * Constructs a TaskToExecute.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param outputFormat the output format
+     * @param outputOptions the output options
+     */
     public TaskToExecute(
             String task,
             String extension,
@@ -118,6 +164,11 @@ public abstract class TaskToExecute {
         this.outputOptions = outputOptions;
     }
 
+    /**
+     * Performs enrich options.
+     *
+     * @param taskOptions the task options
+     */
     public void enrichOptions(Map<String, Object> taskOptions) {
         for (Map.Entry<String, Object> option : taskOptions.entrySet()) {
             try {
@@ -128,7 +179,19 @@ public abstract class TaskToExecute {
         }
     }
 
+    /**
+     * Returns the task options.
+     *
+     * @return the task options
+     */
     public abstract TaskOptions getTaskOptions();
 
+    /**
+     * Process file.
+     *
+     * @param input the input
+     * @param output the output
+     * @throws IOException if an I/O error occurs
+     */
     public abstract void processFile(InputStream input, OutputStream output) throws IOException, MisconfigurationException;
 }

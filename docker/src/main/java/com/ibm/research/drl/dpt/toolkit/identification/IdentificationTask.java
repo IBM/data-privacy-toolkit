@@ -55,6 +55,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/** The identification task. */
 public class IdentificationTask extends TaskToExecute {
     private static final Logger logger = LogManager.getLogger(IdentificationTask.class);
 
@@ -62,6 +63,15 @@ public class IdentificationTask extends TaskToExecute {
     private final ObjectMapper mapper;
     private final Collection<Identifier> identifiers;
 
+    /**
+     * Constructs an IdentificationTask.
+     *
+     * @param task the task
+     * @param extension the extension
+     * @param inputFormat the input format
+     * @param inputOptions the input options
+     * @param identificationOptions the identification options
+     */
     @JsonCreator
     public IdentificationTask(
             @JsonProperty("task") String task,

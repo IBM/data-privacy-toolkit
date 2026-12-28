@@ -25,6 +25,7 @@ import com.ibm.research.drl.dpt.toolkit.task.TaskOptions;
 import java.util.List;
 import java.util.Optional;
 
+/** Options for the transaction uniqueness task. */
 public class TransactionUniquenessOptions extends TaskOptions {
     private final List<String> externallyObservableFields;
     private final List<String> identityFields;
@@ -32,6 +33,15 @@ public class TransactionUniquenessOptions extends TaskOptions {
     private final Integer threshold;
     private final boolean exploreExternallyObservableFields;
 
+    /**
+     * Constructs a TransactionUniquenessOptions.
+     *
+     * @param identityFields the identity fields
+     * @param externallyObservableFields the externally observable fields
+     * @param factor the factor
+     * @param threshold the threshold
+     * @param exploreExternallyObservableFields the explore externally observable fields
+     */
     @JsonCreator
     public TransactionUniquenessOptions(
             @JsonProperty("identityFields") List<String> identityFields,
@@ -47,21 +57,46 @@ public class TransactionUniquenessOptions extends TaskOptions {
         this.exploreExternallyObservableFields = exploreExternallyObservableFields;
     }
 
+    /**
+     * Returns the identity fields.
+     *
+     * @return the identity fields
+     */
     public List<String> getIdentityFields() {
         return identityFields;
     }
 
+    /**
+     * Returns the externally observable fields.
+     *
+     * @return the externally observable fields
+     */
     public List<String> getExternallyObservableFields() {
         return externallyObservableFields;
     }
 
+    /**
+     * Returns the factor.
+     *
+     * @return the factor
+     */
     public Integer getFactor() {
         return factor;
     }
 
+    /**
+     * Returns the threshold.
+     *
+     * @return the threshold
+     */
     public Integer getThreshold() {
         return threshold;
     }
 
+    /**
+     * Returns whether explore externally observable fields.
+     *
+     * @return whether explore externally observable fields
+     */
     public boolean isExploreExternallyObservableFields() { return exploreExternallyObservableFields; }
 }
