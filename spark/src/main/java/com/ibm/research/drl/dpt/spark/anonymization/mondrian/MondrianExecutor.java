@@ -29,8 +29,18 @@ import java.io.IOException;
 import java.io.InputStream;
 
 
+/** Executor for the mondrian task. */
 public class MondrianExecutor {
 
+    /** Constructs a MondrianExecutor. */
+    public MondrianExecutor() {}
+
+    /**
+     * Entry point of MondrianExecutor: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     * @throws IOException if an I/O error occurs
+     */
     public static void main(String[] args) throws IOException, MisconfigurationException {
         String confFile = args[0];
         String input = args[1];

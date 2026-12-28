@@ -42,8 +42,17 @@ import java.util.stream.Collectors;
 
 import static org.apache.spark.sql.functions.*;
 
+/** Distribution extractor. */
 public class DistributionExtractor implements Serializable {
+
+    /** Constructs a DistributionExtractor. */
+    public DistributionExtractor() {}
     private static final Logger logger = LoggerFactory.getLogger(DistributionExtractor.class);
+    /**
+     * Entry point of DistributionExtractor: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         try {
             CommandLine cmd = createAndParseCommandLine(args);
@@ -231,6 +240,12 @@ public class DistributionExtractor implements Serializable {
         return values.map((MapFunction<Double, String>) Object::toString, org.apache.spark.sql.Encoders.STRING()).collectAsList();
     }
 
+    /**
+     * Calculates CDF.
+     *
+     * @param numbersForCDF the numbers for CDF
+     * @return the calculate CDF
+     */
     public static List<Tuple<Double,Double>> calculateCDF(List<Tuple<Double,Double>> numbersForCDF) {
         List<Tuple<Double, Double>> cdf = new ArrayList<>(numbersForCDF.size());
 

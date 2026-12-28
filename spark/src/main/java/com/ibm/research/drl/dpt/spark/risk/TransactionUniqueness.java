@@ -62,9 +62,19 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.IntStream;
 
+/** Transaction uniqueness. */
 public class TransactionUniqueness {
+
+    /** Constructs a TransactionUniqueness. */
+    public TransactionUniqueness() {}
     private static final Logger logger = LoggerFactory.getLogger(TransactionUniqueness.class);
 
+    /**
+     * Entry point of TransactionUniqueness: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     * @throws Exception if the operation fails
+     */
     public static void main(String[] args) throws Exception {
 
         Options options = SparkUtils.buildCommonCommandLineOptions();
@@ -183,6 +193,23 @@ public class TransactionUniqueness {
                 }, SparkEncoders.javaSerOf(Tuple2.class));
     }
 
+    /**
+     * Performs transaction to UID.
+     *
+     * @param row the row
+     * @param idColumns the id columns
+     * @param targetColumns the target columns
+     * @param formatProcessor the format processor
+     * @param inputFormat the input format
+     * @param datasetOptions the dataset options
+     * @param fieldNames the field names
+     * @param fieldMap the field map
+     * @param fieldTypes the field types
+     * @param dataMaskingOptions the data masking options
+     * @param maskingProviderFactory the masking provider factory
+     * @throws Exception if the operation fails
+     * @return the transaction to UID
+     */
     public static Tuple2<String, Set<String>> transactionToUID(Row row, String[] idColumns, String[] targetColumns, FormatProcessor formatProcessor,
                                                                DataTypeFormat inputFormat, DatasetOptions datasetOptions,
                                                                List<String> fieldNames, Map<String, Integer> fieldMap,
@@ -238,6 +265,23 @@ public class TransactionUniqueness {
                         SparkEncoders.javaSerOf(Tuple2.class));
     }
 
+    /**
+     * Performs run.
+     *
+     * @param dataset the dataset
+     * @param idColumns the id columns
+     * @param targetColumns the target columns
+     * @param inputFormat the input format
+     * @param datasetOptions the dataset options
+     * @param fieldNames the field names
+     * @param fieldMap the field map
+     * @param fieldTypes the field types
+     * @param dataMaskingOptions the data masking options
+     * @param maskingProviderFactory the masking provider factory
+     * @param factor the factor
+     * @param threshold the threshold
+     * @return the run
+     */
     public static Map<String, Long> run(Dataset<Row> dataset,
                                         String[] idColumns, String[] targetColumns,
                                         DataTypeFormat inputFormat, DatasetOptions datasetOptions,

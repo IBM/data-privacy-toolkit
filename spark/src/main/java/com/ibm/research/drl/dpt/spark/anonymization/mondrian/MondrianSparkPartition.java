@@ -38,23 +38,43 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/** Mondrian spark partition. */
 public class MondrianSparkPartition implements Serializable {
 
+    /** The member. */
     private final Dataset<String[]> member;
+    /** The middle. */
     private final List<String> middle;
+    /** The width. */
     private final List<Interval> width;
+    /** The allow. */
     private final int[] allow;
+    /** The qi len. */
     private final int qiLen;
+    /** The column information list. */
     private final List<ColumnInformation> columnInformationList;
+    /** The quasi columns. */
     private final List<Integer> quasiColumns;
+    /** The non quasi columns. */
     private final List<Integer> nonQuasiColumns;
+    /** The sensitive columns. */
     private final List<Integer> sensitiveColumns;
+    /** The privacy constraints. */
     private final List<PrivacyConstraint> privacyConstraints;
+    /** The is anon. */
     private boolean isAnon;
+    /** The categorical split strategy. */
     private final CategoricalSplitStrategy categoricalSplitStrategy;
+    /** The privacy metrics. */
     private final List<PrivacyMetric> privacyMetrics;
+    /** The privacy constraints content requirements. */
     private final int privacyConstraintsContentRequirements;
 
+    /**
+     * Returns whether splittable.
+     *
+     * @return whether splittable
+     */
     public boolean isSplittable() {
         int sum = 0;
         for (int anAllow : allow) {
@@ -63,30 +83,65 @@ public class MondrianSparkPartition implements Serializable {
         return sum != 0;
     }
 
+    /**
+     * Returns the member.
+     *
+     * @return the member
+     */
     public Dataset<String[]> getMember() {
         return this.member;
     }
 
+    /**
+     * Returns whether anonymous.
+     *
+     * @return whether anonymous
+     */
     public boolean isAnonymous() {
         return isAnon;
     }
 
+    /**
+     * Sets the anonymous.
+     *
+     * @param value the value
+     */
     public void setAnonymous(boolean value) {
         this.isAnon = value;
     }
 
+    /**
+     * Returns the middle.
+     *
+     * @return the middle
+     */
     public List<String> getMiddle() {
         return middle;
     }
 
+    /**
+     * Performs size.
+     *
+     * @return the size
+     */
     public long size() {
         return member.count();
     }
 
+    /**
+     * Performs disallow.
+     *
+     * @param quasiIndex the quasi index
+     */
     public void disallow(int quasiIndex) {
         allow[quasiIndex] = 0;
     }
 
+    /**
+     * Performs length.
+     *
+     * @return the length
+     */
     public long length() {
         return this.member.count();
     }
@@ -100,6 +155,13 @@ public class MondrianSparkPartition implements Serializable {
         return true;
     }
 
+    /**
+     * Generates middle key.
+     *
+     * @param low the low
+     * @param high the high
+     * @return the generate middle key
+     */
     public static String generateMiddleKey(double low, double high) {
         if (low == high) {
             return Double.toString(low);
@@ -153,6 +215,13 @@ public class MondrianSparkPartition implements Serializable {
         return true;
     }
 
+    /**
+     * Splits numerical mondrian like.
+     *
+     * @param quasiIndex the quasi index
+     * @param level the level
+     * @return the split numerical mondrian like
+     */
     public List<MondrianSparkPartition> splitNumericalMondrianLike(int quasiIndex, int level) {
         int columnIndex = this.quasiColumns.get(quasiIndex);
 
@@ -182,6 +251,13 @@ public class MondrianSparkPartition implements Serializable {
         return null;
     }
 
+    /**
+     * Splits numerical.
+     *
+     * @param quasiIndex the quasi index
+     * @param level the level
+     * @return the split numerical
+     */
     public List<MondrianSparkPartition> splitNumerical(int quasiIndex, int level) {
         int columnIndex = this.quasiColumns.get(quasiIndex);
 
@@ -304,6 +380,13 @@ public class MondrianSparkPartition implements Serializable {
         throw new RuntimeException("not implemented yet");
     }
 
+    /**
+     * Performs split.
+     *
+     * @param quasiIndex the quasi index
+     * @param level the level
+     * @return the split
+     */
     public List<MondrianSparkPartition> split(int quasiIndex, int level) {
         ColumnInformation columnInformation = columnInformationList.get(this.quasiColumns.get(quasiIndex));
 
@@ -314,6 +397,12 @@ public class MondrianSparkPartition implements Serializable {
         }
     }
 
+    /**
+     * Returns the normalized width.
+     *
+     * @param columnIndex the column index
+     * @return the normalized width
+     */
     public double getNormalizedWidth(int columnIndex) {
         ColumnInformation columnInformation = columnInformationList.get(columnIndex);
         double dividend;
@@ -330,6 +419,11 @@ public class MondrianSparkPartition implements Serializable {
         return width.get(columnIndex).getRange() / dividend;
     }
 
+    /**
+     * Performs choose dimension.
+     *
+     * @return the choose dimension
+     */
     public int chooseDimension() {
         int maxWidth = -1;
         int maxDim = -1;
@@ -357,6 +451,16 @@ public class MondrianSparkPartition implements Serializable {
         return maxDim;
     }
 
+    /**
+     * Constructs a MondrianSparkPartition.
+     *
+     * @param data the data
+     * @param middle the middle
+     * @param width the width
+     * @param columnInformationList the column information list
+     * @param privacyConstraints the privacy constraints
+     * @param categoricalSplitStrategy the categorical split strategy
+     */
     public MondrianSparkPartition(Dataset<String[]> data, List<String> middle, List<Interval> width,
                                   List<ColumnInformation> columnInformationList,
                                   List<PrivacyConstraint> privacyConstraints, CategoricalSplitStrategy categoricalSplitStrategy) {

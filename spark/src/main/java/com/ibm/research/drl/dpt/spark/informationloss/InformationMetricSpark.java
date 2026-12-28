@@ -25,20 +25,71 @@ import org.apache.spark.sql.Dataset;
 import java.util.List;
 
 
+/** Information metric spark. */
 public interface InformationMetricSpark {
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     String getName();
+    /**
+     * Returns the short name.
+     *
+     * @return the short name
+     */
     String getShortName();
 
+    /**
+     * Returns the lower bound.
+     *
+     * @return the lower bound
+     */
     Double getLowerBound();
+    /**
+     * Returns the upper bound.
+     *
+     * @return the upper bound
+     */
     Double getUpperBound();
 
+    /**
+     * Performs supports numerical.
+     *
+     * @return the supports numerical
+     */
     boolean supportsNumerical();
+    /**
+     * Performs supports categorical.
+     *
+     * @return the supports categorical
+     */
     boolean supportsCategorical();
+    /**
+     * Performs supports suppressed datasets.
+     *
+     * @return the supports suppressed datasets
+     */
     boolean supportsSuppressedDatasets();
 
+    /**
+     * Performs report.
+     *
+     * @return the report
+     */
     Double report();
 
+    /**
+     * Performs initialize.
+     *
+     * @param original the original
+     * @param anonymized the anonymized
+     * @param columnInformationList the column information list
+     * @param k the k-anonymity threshold
+     * @param options the options
+     * @return the initialize
+     */
     InformationMetricSpark initialize(Dataset<String> original, Dataset<String> anonymized, List<ColumnInformation> columnInformationList,
                                       int k, InformationMetricOptions options);
 }

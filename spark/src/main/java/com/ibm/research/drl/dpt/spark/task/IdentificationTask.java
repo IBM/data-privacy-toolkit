@@ -45,11 +45,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/** The identification task. */
 public class IdentificationTask extends SparkTaskToExecute {
     private static final Logger logger = LoggerFactory.getLogger(IdentificationTask.class);
+    /** The task options. */
     private final IdentificationOptions taskOptions;
+    /** The identifiers. */
     private final IdentifierFactory identifiers;
 
+    /**
+     * Constructs an IdentificationTask.
+     *
+     * @param task the task
+     * @param inputOptions the input options
+     * @param outputOptions the output options
+     * @param taskOptions the task options
+     */
     @JsonCreator
     public IdentificationTask(
             @JsonProperty("task") String task,

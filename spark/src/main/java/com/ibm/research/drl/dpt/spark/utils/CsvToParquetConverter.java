@@ -55,9 +55,18 @@ import java.util.Set;
 
 import static org.apache.spark.sql.functions.*;
 
+/** Converts the csv to parquet. */
 public class CsvToParquetConverter {
+
+    /** Constructs a CsvToParquetConverter. */
+    public CsvToParquetConverter() {}
     private static final Logger logger = LoggerFactory.getLogger(CsvToParquetConverter.class);
 
+    /**
+     * Entry point of CsvToParquetConverter: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         try {
             CommandLine cmd = createAndParseCommandLine(args);
@@ -273,6 +282,14 @@ public class CsvToParquetConverter {
         return new StructType(fields);
     }
 
+    /**
+     * Checks not nullable and value.
+     *
+     * @param dataset the dataset
+     * @param schema the schema
+     * @param checkField the check field
+     * @param value the value
+     */
     public static void checkNotNullableAndValue(Dataset<Row> dataset, StructType schema, String checkField, String value) {
         
         boolean needsCheck = false;
@@ -325,11 +342,23 @@ public class CsvToParquetConverter {
         });
     }
 
+    /**
+     * Counts unique timestamp formats.
+     *
+     * @param timestampFormats the timestamp formats
+     * @return the count unique timestamp formats
+     */
     protected static int countUniqueTimestampFormats(Map<String,String> timestampFormats) {
         Set<String> set = new HashSet<>(timestampFormats.values());
         return set.size();
     }
 
+    /**
+     * Returns the timestamp formats.
+     *
+     * @param fields the fields
+     * @return the timestamp formats
+     */
     protected static Map<String,String> getTimestampFormats(JsonNode fields) {
         Map<String, String> timestampFormats = new HashMap<>();
 
@@ -350,6 +379,12 @@ public class CsvToParquetConverter {
         return timestampFormats;
     }
 
+    /**
+     * Builds schema.
+     *
+     * @param fields the fields
+     * @return the build schema
+     */
     public static StructType buildSchema(JsonNode fields) {
         List<StructField> fieldList = new ArrayList<>();
 
@@ -387,6 +422,12 @@ public class CsvToParquetConverter {
         };
     }
 
+    /**
+     * Extracts decimal type.
+     *
+     * @param s the s
+     * @return the extract decimal type
+     */
     public  static DataType extractDecimalType(String s) {
         int idx = s.indexOf('(');
         

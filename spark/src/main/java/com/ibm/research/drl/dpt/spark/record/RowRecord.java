@@ -26,12 +26,22 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 
+/** Row record. */
 public class RowRecord implements Record {
     private final List<String> fieldNames;
     private final Object[] values;
     private final Map<String, Integer> fieldMap;
     private final List<String> fieldTypes;
     
+    /**
+     * Performs from row.
+     *
+     * @param row the row
+     * @param fieldNames the field names
+     * @param fieldMap the field map
+     * @param fieldTypes the field types
+     * @return the from row
+     */
     public static Record fromRow(Row row, List<String> fieldNames, Map<String, Integer> fieldMap, List<String> fieldTypes) { 
         Object[] values = new Object[row.size()];
         
@@ -42,6 +52,14 @@ public class RowRecord implements Record {
         return new RowRecord(fieldNames, fieldMap, fieldTypes, values);
     }
 
+    /**
+     * Constructs a RowRecord.
+     *
+     * @param fieldNames the field names
+     * @param fieldMap the field map
+     * @param fieldTypes the field types
+     * @param values the values
+     */
     public RowRecord(List<String> fieldNames, Map<String, Integer> fieldMap, List<String> fieldTypes, Object[] values) {
         this.fieldNames = fieldNames;
         this.fieldMap = fieldMap;
@@ -49,6 +67,11 @@ public class RowRecord implements Record {
         this.values = values;
     }
 
+    /**
+     * Returns the values.
+     *
+     * @return the values
+     */
     public Object[] getValues() {
         return values;
     }

@@ -46,7 +46,11 @@ import java.util.Iterator;
 import java.util.List;
 
 
+/** OLA spark. */
 public class OLASpark {
+
+    /** Constructs an OLASpark. */
+    public OLASpark() {}
 
     private static Dataset<String> generalizeDataset(Dataset<String> input,
                                                      final List<ColumnInformation> columnInformationList,
@@ -126,11 +130,26 @@ public class OLASpark {
         return counter;
     }
 
+    /**
+     * Performs run.
+     *
+     * @param configurationFileStream the configuration file stream
+     * @param rdd the rdd
+     * @throws IOException if an I/O error occurs
+     * @return the run
+     */
     public static Dataset<String> run(final InputStream configurationFileStream, Dataset<String> rdd) throws IOException, MisconfigurationException {
         AnonymizationOptions anonymizationOptions = new ObjectMapper().readValue(configurationFileStream, AnonymizationOptions.class);
         return run(anonymizationOptions, rdd);
     }
 
+    /**
+     * Performs run.
+     *
+     * @param anonymizationOptions the anonymization options
+     * @param rdd the rdd
+     * @return the run
+     */
     public static Dataset<String> run(final AnonymizationOptions anonymizationOptions, Dataset<String> rdd) throws MisconfigurationException {
 
         List<ColumnInformation> columnInformationList = anonymizationOptions.getColumnInformation();

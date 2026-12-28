@@ -21,10 +21,17 @@ package com.ibm.research.drl.dpt.spark.dataset.reference;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Authentication credential. */
 public class AuthenticationCredential {
     private final String username;
     private final String password;
 
+    /**
+     * Constructs an AuthenticationCredential.
+     *
+     * @param username the username
+     * @param password the password
+     */
     @JsonCreator
     public AuthenticationCredential(
             @JsonProperty("username") String username,
@@ -33,10 +40,20 @@ public class AuthenticationCredential {
         this.password = password;
     }
 
+    /**
+     * Returns the username.
+     *
+     * @return the username
+     */
     public String getUsername() {
         return username;
     }
 
+    /**
+     * Returns the password.
+     *
+     * @return the password
+     */
     public String getPassword() {
         return password;
     }

@@ -45,9 +45,24 @@ import scala.jdk.javaapi.CollectionConverters;
 import java.io.IOException;
 import java.util.*;
 
+/** Consistent data masking. */
 public class ConsistentDataMasking {
+
+    /** Constructs a ConsistentDataMasking. */
+    public ConsistentDataMasking() {}
     private static final Logger logger = LoggerFactory.getLogger(ConsistentDataMasking.class);
 
+    /**
+     * Performs update key to record.
+     *
+     * @param maskedKey the masked key
+     * @param record the record
+     * @param dataMaskingOptions the data masking options
+     * @param jsonPath the json path
+     * @param fieldPaths the field paths
+     * @throws IOException if an I/O error occurs
+     * @return the update key to record
+     */
     public static String updateKeyToRecord(String maskedKey, Row record,
                                            DataMaskingOptions dataMaskingOptions,
                                            final String jsonPath,
@@ -59,6 +74,20 @@ public class ConsistentDataMasking {
         return record1.toString();
     }
 
+    /**
+     * Writes masked key for single consistency.
+     *
+     * @param key the key
+     * @param keyFieldName the key field name
+     * @param maskingProviders the masking providers
+     * @param records the records
+     * @param maskingOptions the masking options
+     * @param jsonPath the json path
+     * @param fieldPaths the field paths
+     * @throws IOException if an I/O error occurs
+     * @throws JSONPathException if the operation fails
+     * @return the write masked key for single consistency
+     */
     public static List<String> writeMaskedKeyForSingleConsistency(String key, String keyFieldName,
                                                                   final Map<String, MaskingProvider> maskingProviders, Iterable<Row> records,
                                                                   final DataMaskingOptions maskingOptions,
@@ -105,6 +134,16 @@ public class ConsistentDataMasking {
     }
 
 
+    /**
+     * Merges record objects by path.
+     *
+     * @param maskedRecords the masked records
+     * @param inputFormatType the input format type
+     * @param datasetOptions the dataset options
+     * @param fieldPaths the field paths
+     * @throws IOException if an I/O error occurs
+     * @return the merge record objects by path
+     */
     public static String mergeRecordObjectsByPath(Iterable<Tuple2<String, String>> maskedRecords,
                                                   DataTypeFormat inputFormatType, DatasetOptions datasetOptions, Map<String, Integer> fieldPaths)
             throws IOException {
@@ -142,6 +181,16 @@ public class ConsistentDataMasking {
         return mergeMaskedPathsRecord(s, fieldsInNamespace, maskingOptions, fieldPaths);
     }
 
+    /**
+     * Creates map pair for single consistency.
+     *
+     * @param row the row
+     * @param maskingOptions the masking options
+     * @param fieldName the field name
+     * @param fieldPaths the field paths
+     * @throws IOException if an I/O error occurs
+     * @return the create map pair for single consistency
+     */
     public static Tuple2<String, Row> createMapPairForSingleConsistency(Row row,
                                                                         final DataMaskingOptions maskingOptions,
                                                                         String fieldName,
@@ -152,6 +201,17 @@ public class ConsistentDataMasking {
     }
 
 
+    /**
+     * Performs do globally consistent masking.
+     *
+     * @param dataset the dataset
+     * @param identifiedTypes the identified types
+     * @param maskingProviders the masking providers
+     * @param fieldsInNamespace the fields in namespace
+     * @param fieldPaths the field paths
+     * @param maskingOptions the masking options
+     * @return the do globally consistent masking
+     */
     public static Dataset<Row> doGloballyConsistentMasking(Dataset<Row> dataset, Map<String, DataMaskingTarget> identifiedTypes,
                                                            final Map<String, MaskingProvider> maskingProviders,
                                                            final Set<String> fieldsInNamespace,
@@ -198,6 +258,17 @@ public class ConsistentDataMasking {
         return rowDs;
     }
 
+    /**
+     * Performs do consistent masking.
+     *
+     * @param sparkSession the spark session
+     * @param dataset the dataset
+     * @param maskingProviders the masking providers
+     * @param fieldName the field name
+     * @param fieldPaths the field paths
+     * @param maskingOptions the masking options
+     * @return the do consistent masking
+     */
     public static Dataset<Row> doConsistentMasking(SparkSession sparkSession, Dataset<Row> dataset,
                                                    final Map<String, MaskingProvider> maskingProviders,
                                                    final String fieldName,

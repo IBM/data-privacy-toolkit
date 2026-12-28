@@ -28,13 +28,26 @@ import com.ibm.research.drl.dpt.exceptions.MisconfigurationException;
 import java.io.Serializable;
 
 
+/** Basic column information. */
 public final class BasicColumnInformation implements Serializable {
+    /** The name. */
     private final String name;
+    /** The target. */
     private final String target;
     
+    /** The is anonymised. */
     private final boolean isAnonymised;
+    /** The hierarchy. */
     private final GeneralizationHierarchy hierarchy;
 
+    /**
+     * Constructs a BasicColumnInformation.
+     *
+     * @param name the name
+     * @param target the target
+     * @param isAnonymised the is anonymised
+     * @param hierarchy the hierarchy
+     */
     @JsonCreator
     public BasicColumnInformation(
             @JsonProperty(value = "name", required = true) String name, 
@@ -58,6 +71,14 @@ public final class BasicColumnInformation implements Serializable {
         }
     }
 
+    /**
+     * Constructs a BasicColumnInformation.
+     *
+     * @param name the name
+     * @param target the target
+     * @param isAnonymised the is anonymised
+     * @param hierarchy the hierarchy
+     */
     public BasicColumnInformation(
             String name,
             String target,
@@ -71,18 +92,38 @@ public final class BasicColumnInformation implements Serializable {
         
     }
 
+    /**
+     * Returns whether anonymised.
+     *
+     * @return whether anonymised
+     */
     public boolean isAnonymised() {
         return isAnonymised;
     }
 
+    /**
+     * Returns the target.
+     *
+     * @return the target
+     */
     public String getTarget() {
         return target;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the hierarchy.
+     *
+     * @return the hierarchy
+     */
     public GeneralizationHierarchy getHierarchy() {
         return hierarchy;
     }

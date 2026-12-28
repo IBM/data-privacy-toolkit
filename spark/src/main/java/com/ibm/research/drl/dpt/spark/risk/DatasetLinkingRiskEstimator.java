@@ -37,6 +37,7 @@ import java.util.Objects;
 import static org.apache.spark.sql.functions.*;
 
 
+/** Dataset linking risk estimator. */
 public class DatasetLinkingRiskEstimator {
     private static final Logger logger = LoggerFactory.getLogger(DatasetLinkingRiskEstimator.class);
     private static final String RISK_LABEL = "___RISK___";
@@ -45,6 +46,12 @@ public class DatasetLinkingRiskEstimator {
     private final Dataset<Row> knowledgeBase;
     
     
+    /**
+     * Entry point of DatasetLinkingRiskEstimator: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     * @throws IOException if an I/O error occurs
+     */
     public static void main(String[] args) throws IOException {
         Options options = SparkUtils.buildCommonCommandLineOptions();
         options.addOption("basePath", true, "Base path for reading partitioned data");
@@ -87,6 +94,12 @@ public class DatasetLinkingRiskEstimator {
         this.knowledgeBase = knowledgeBase;
     }
 
+    /**
+     * Counts anonymised columns.
+     *
+     * @param basicColumnInformation the basic column information
+     * @return the count anonymised columns
+     */
     protected static int countAnonymisedColumns(List<BasicColumnInformation> basicColumnInformation) {
         int count = 0;
         for(BasicColumnInformation bci: basicColumnInformation) {
@@ -98,6 +111,13 @@ public class DatasetLinkingRiskEstimator {
         return count;
     }
     
+    /**
+     * Performs estimate linking risk for anonymized.
+     *
+     * @param dataset the dataset
+     * @param configuration the configuration
+     * @param outputPath the output path
+     */
     public void estimateLinkingRiskForAnonymized(Dataset<Row> dataset,
                                                                 DatasetLinkingOptions configuration, String outputPath) {
         
@@ -202,6 +222,15 @@ public class DatasetLinkingRiskEstimator {
         }, Encoders.row(knowledgeBase.schema()));
     }
 
+    /**
+     * Extracts dataset.
+     *
+     * @param dataset the dataset
+     * @param generalizationLevel the generalization level
+     * @param generalizedColumnsCount the generalized columns count
+     * @param basicColumnInformation the basic column information
+     * @return the extract dataset
+     */
     protected static Dataset<Row> extractDataset(
             Dataset<Row> dataset,
             List<Integer> generalizationLevel,
@@ -234,6 +263,13 @@ public class DatasetLinkingRiskEstimator {
         
     }
 
+    /**
+     * Filters distinct generalization levels.
+     *
+     * @param anonymisedDataset the anonymised dataset
+     * @param basicColumnInformation the basic column information
+     * @return the filter distinct generalization levels
+     */
     protected static List<List<Integer>> filterDistinctGeneralizationLevels(Dataset<Row> anonymisedDataset, 
                                                                    List<BasicColumnInformation> basicColumnInformation) {
         final int anonymizedColumnsCount = countAnonymisedColumns(basicColumnInformation);
@@ -276,6 +312,12 @@ public class DatasetLinkingRiskEstimator {
         return distinctLevels;
     }
 
+    /**
+     * Converts to list.
+     *
+     * @param levelS the level S
+     * @return the convert to list
+     */
     protected static List<Integer> convertToList(String levelS) {
         List<Integer> results = new ArrayList<>();
 

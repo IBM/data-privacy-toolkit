@@ -31,8 +31,18 @@ import org.apache.spark.sql.SparkSession;
 import java.io.IOException;
 import java.io.InputStream;
 
+/** Executor for the anonymization task. */
 public class AnonymizationExecutor {
 
+    /** Constructs an AnonymizationExecutor. */
+    public AnonymizationExecutor() {}
+
+    /**
+     * Entry point of AnonymizationExecutor: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     * @throws IOException if an I/O error occurs
+     */
     public static void main(String[] args) throws IOException {
         Options options = new Options();
 

@@ -55,6 +55,7 @@ import java.util.stream.Collectors;
 
 import static org.apache.spark.sql.functions.lit;
 
+/** The masking task. */
 public class MaskingTask extends SparkTaskToExecute {
     private static final Logger logger = LoggerFactory.getLogger(MaskingTask.class);
     private static final String[] PREFIX = {
@@ -63,8 +64,17 @@ public class MaskingTask extends SparkTaskToExecute {
             "PREFIX_",
             UUID.randomUUID().toString().substring(0, 5)
     };
+    /** The task options. */
     private final MaskingOptions taskOptions;
 
+    /**
+     * Constructs a MaskingTask.
+     *
+     * @param task the task
+     * @param inputOptions the input options
+     * @param outputOptions the output options
+     * @param taskOptions the task options
+     */
     @JsonCreator
     public MaskingTask(
             @JsonProperty("task") String task,

@@ -39,7 +39,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 
+/** DPT spark driver. */
 public class DPTSparkDriver {
+
+    /** Constructs a DPTSparkDriver. */
+    public DPTSparkDriver() {}
     private static final Logger logger = LoggerFactory.getLogger(DPTSparkDriver.class);
 
     private enum CommandLineOptions {
@@ -98,6 +102,11 @@ public class DPTSparkDriver {
         };
     }
 
+    /**
+     * Entry point of CommandLineOptions: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         System.setProperty("com.ibm.crypto.provider.DoRSATypeChecking", "false");
 

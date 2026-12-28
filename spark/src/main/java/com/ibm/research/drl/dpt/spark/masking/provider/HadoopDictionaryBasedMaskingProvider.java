@@ -33,10 +33,20 @@ import java.util.HashSet;
 import java.util.List;
 
 
+/** Hadoop dictionary based masking provider. */
 public class HadoopDictionaryBasedMaskingProvider implements MaskingProvider {
+    /** The dictionary. */
     private final List<String> dictionary;
+    /** The random. */
     private final SecureRandom random;
 
+    /**
+     * Constructs a HadoopDictionaryBasedMaskingProvider.
+     *
+     * @param random the random
+     * @param maskingConfiguration the masking configuration
+     * @throws IOException if an I/O error occurs
+     */
     public HadoopDictionaryBasedMaskingProvider(SecureRandom random, MaskingConfiguration maskingConfiguration) throws IOException {
         this.dictionary = loadDictionary(maskingConfiguration.getStringValue("hadoop.dictionary.path"));
         this.random = random;

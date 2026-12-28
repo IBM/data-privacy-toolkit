@@ -33,7 +33,11 @@ import org.apache.spark.util.DoubleAccumulator;
 
 import java.util.List;
 
+/** Categorical precision. */
 public class CategoricalPrecision implements InformationMetricSpark {
+
+    /** Constructs a CategoricalPrecision. */
+    public CategoricalPrecision() {}
     private Dataset<String> anonymized;
     private List<ColumnInformation> columnInformationList;
 

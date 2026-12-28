@@ -27,14 +27,29 @@ import com.ibm.research.drl.dpt.configuration.IdentificationConfiguration;
 import java.util.List;
 import java.util.Objects;
 
+/** Options for the identification task. */
 public class IdentificationOptions implements TaskOptions {
+    /** The localization. */
     private final String localization;
+    /** The first N. */
     private final int firstN;
+    /** The sample size. */
     private final double sampleSize;
 
+    /** The configuration. */
     private final IdentificationConfiguration configuration;
+    /** The identifiers. */
     private final JsonNode identifiers;
 
+    /**
+     * Constructs an IdentificationOptions.
+     *
+     * @param localization the localization
+     * @param firstN the first N
+     * @param sampleSize the sample size
+     * @param identifiers the identifiers
+     * @param configuration the configuration
+     */
     @JsonCreator
     public IdentificationOptions(
             @JsonProperty("localization") String localization,
@@ -50,22 +65,47 @@ public class IdentificationOptions implements TaskOptions {
         this.configuration = configuration;
     }
 
+    /**
+     * Returns the localization.
+     *
+     * @return the localization
+     */
     public String getLocalization() {
         return localization;
     }
 
+    /**
+     * Returns the first N.
+     *
+     * @return the first N
+     */
     public int getFirstN() {
         return firstN;
     }
 
+    /**
+     * Returns the identifiers.
+     *
+     * @return the identifiers
+     */
     public JsonNode getIdentifiers() {
         return identifiers;
     }
 
+    /**
+     * Returns the sample size.
+     *
+     * @return the sample size
+     */
     public double getSampleSize() {
         return sampleSize;
     }
 
+    /**
+     * Returns the configuration.
+     *
+     * @return the configuration
+     */
     public IdentificationConfiguration getConfiguration() {
         return Objects.requireNonNullElse(this.configuration, IdentificationConfiguration.DEFAULT);
     }

@@ -18,11 +18,18 @@ under the License.
 */
 package com.ibm.research.drl.dpt.spark.risk;
 
+/** Aggregation type. */
 public enum AggregationType {
+    /** SUM. */
     SUM,
+    /** COUNT. */
     COUNT,
+    /** MAX. */
     MAX,
+    /** MIN. */
     MIN,
+    /** NOT AGGREGATED. */
     NOT_AGGREGATED,
+    /** CUSTOM. */
     CUSTOM
 }

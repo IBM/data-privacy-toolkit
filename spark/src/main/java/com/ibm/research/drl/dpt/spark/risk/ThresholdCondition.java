@@ -21,6 +21,7 @@ package com.ibm.research.drl.dpt.spark.risk;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/** Threshold condition. */
 public class ThresholdCondition {
     private final AggregationType aggregationType;
     private final Condition condition;
@@ -28,6 +29,15 @@ public class ThresholdCondition {
     private final String columnName;
     private final boolean trueOnNull;
 
+    /**
+     * Constructs a ThresholdCondition.
+     *
+     * @param aggregationType the aggregation type
+     * @param condition the condition
+     * @param value the value
+     * @param columnName the column name
+     * @param trueOnNull the true on null
+     */
     @JsonCreator
     public ThresholdCondition(
             @JsonProperty("aggregationType") final AggregationType aggregationType,
@@ -42,22 +52,47 @@ public class ThresholdCondition {
         this.trueOnNull = trueOnNull;
     }
 
+    /**
+     * Returns the value.
+     *
+     * @return the value
+     */
     public Object getValue() {
         return value;
     }
 
+    /**
+     * Returns the condition.
+     *
+     * @return the condition
+     */
     public Condition getCondition() {
         return condition;
     }
 
+    /**
+     * Returns the aggregation type.
+     *
+     * @return the aggregation type
+     */
     public AggregationType getAggregationType() {
         return aggregationType;
     }
 
+    /**
+     * Returns the column name.
+     *
+     * @return the column name
+     */
     public String getColumnName() {
         return columnName;
     }
 
+    /**
+     * Returns whether true on null.
+     *
+     * @return whether true on null
+     */
     public boolean isTrueOnNull() {
         return trueOnNull;
     }

@@ -49,8 +49,17 @@ import java.util.List;
 import static org.apache.spark.sql.functions.col;
 
 
+/** Spark utils. */
 public class SparkUtils {
 
+    /** Constructs a SparkUtils. */
+    public SparkUtils() {}
+
+    /**
+     * Builds common command line options.
+     *
+     * @return the build common command line options
+     */
     public static Options buildCommonCommandLineOptions() {
         Options options = new Options();
 
@@ -67,6 +76,13 @@ public class SparkUtils {
         return options;
     }
 
+    /**
+     * Reads file.
+     *
+     * @param path the path
+     * @throws IOException if an I/O error occurs
+     * @return the read file
+     */
     public static InputStream readFile(String path) throws IOException {
         return readFile(path, isRemote(path));
     }
@@ -75,6 +91,14 @@ public class SparkUtils {
         return path.startsWith("hdfs://");
     }
 
+    /**
+     * Reads file.
+     *
+     * @param path the path
+     * @param isRemote the is remote
+     * @throws IOException if an I/O error occurs
+     * @return the read file
+     */
     public static InputStream readFile(String path, boolean isRemote) throws IOException {
         if (isRemote) {
             return SparkUtils.createHDFSInputStream(path);
@@ -82,6 +106,13 @@ public class SparkUtils {
         return new FileInputStream(path);
     }
 
+    /**
+     * Reads configuration file.
+     *
+     * @param configurationFile the configuration file
+     * @throws IOException if an I/O error occurs
+     * @return the read configuration file
+     */
     public static JsonNode readConfigurationFile(String configurationFile) throws IOException {
         final String lowerCasePath = configurationFile.toLowerCase();
         final ObjectMapper mapper;
@@ -99,20 +130,47 @@ public class SparkUtils {
         }
     }
 
+    /**
+     * Creates spark session.
+     *
+     * @param appName the app name
+     * @return the create spark session
+     */
     public static SparkSession createSparkSession(String appName) {
         return SparkSession.builder().appName(appName).getOrCreate();
     }
 
+    /**
+     * Creates spark session.
+     *
+     * @param appName the app name
+     * @param master the master
+     * @return the create spark session
+     */
     public static SparkSession createSparkSession(String appName, String master) {
         return SparkSession.builder().appName(appName).master(master).getOrCreate();
     }
 
+    /**
+     * Creates HDFS input stream.
+     *
+     * @param path the path
+     * @throws IOException if an I/O error occurs
+     * @return the create HDFS input stream
+     */
     public static InputStream createHDFSInputStream(String path) throws IOException {
         Path pt = new Path(path);
         FileSystem fs = FileSystem.get(new Configuration());
         return fs.open(pt);
     }
 
+    /**
+     * Creates HDFS output stream.
+     *
+     * @param path the path
+     * @throws IOException if an I/O error occurs
+     * @return the create HDFS output stream
+     */
     public static OutputStream createHDFSOutputStream(String path) throws IOException {
         return createHDFSOutputStream(path, false);
     }
@@ -130,10 +188,29 @@ public class SparkUtils {
         return fs.create(pt, Boolean.TRUE);
     }
 
+    /**
+     * Creates dataset.
+     *
+     * @param sparkSession the spark session
+     * @param input the input
+     * @param inputFormat the input format
+     * @param datasetOptions the dataset options
+     * @return the create dataset
+     */
     public static Dataset<Row> createDataset(SparkSession sparkSession, String input, DataTypeFormat inputFormat, DatasetOptions datasetOptions) {
         return createDataset(sparkSession, input, inputFormat, datasetOptions, null);
     }
 
+    /**
+     * Creates dataset.
+     *
+     * @param sparkSession the spark session
+     * @param input the input
+     * @param inputFormat the input format
+     * @param datasetOptions the dataset options
+     * @param basePath the base path
+     * @return the create dataset
+     */
     public static Dataset<Row> createDataset(SparkSession sparkSession, String input, DataTypeFormat inputFormat,
                                              DatasetOptions datasetOptions, String basePath) {
         DataFrameReader reader = sparkSession.read();
@@ -173,6 +250,14 @@ public class SparkUtils {
 
     }
 
+    /**
+     * Creates field names.
+     *
+     * @param rdd the rdd
+     * @param format the format
+     * @param datasetOptions the dataset options
+     * @return the create field names
+     */
     public static List<String> createFieldNames(Dataset<Row> rdd, DataTypeFormat format, DatasetOptions datasetOptions) {
 
         if (format != DataTypeFormat.CSV && format != DataTypeFormat.PARQUET) {
@@ -207,6 +292,15 @@ public class SparkUtils {
         return fieldNames;
     }
 
+    /**
+     * Deserializes configuration.
+     *
+     * @param <T> the T
+     * @param path the path
+     * @param configurationClass the configuration class
+     * @throws IOException if an I/O error occurs
+     * @return the deserialize configuration
+     */
     public static <T> T deserializeConfiguration(String path, Class<T> configurationClass) throws IOException {
         try (InputStream inputStream = readFile(path)) {
             String lowerCasePath = path.toLowerCase();
@@ -224,6 +318,13 @@ public class SparkUtils {
         }
     }
 
+    /**
+     * Creates output stream.
+     *
+     * @param outputPath the output path
+     * @throws IOException if an I/O error occurs
+     * @return the create output stream
+     */
     public static OutputStream createOutputStream(String outputPath) throws IOException {
         return createOutputStream(outputPath, isRemote(outputPath));
     }
@@ -236,10 +337,28 @@ public class SparkUtils {
         }
     }
 
+    /**
+     * Filters on field value.
+     *
+     * @param dataset the dataset
+     * @param fieldName the field name
+     * @param regularExpression the regular expression
+     * @return the filter on field value
+     */
     public static Dataset<Row> filterOnFieldValue(Dataset<Row> dataset, String fieldName, String regularExpression) {
         return dataset.where(col(fieldName).cast(DataTypes.StringType).rlike(regularExpression));
     }
 
+    /**
+     * Deserializes configuration.
+     *
+     * @param <T> the T
+     * @param path the path
+     * @param remoteConfiguration the remote configuration
+     * @param configurationClass the configuration class
+     * @throws IOException if an I/O error occurs
+     * @return the deserialize configuration
+     */
     public static <T> T deserializeConfiguration(String path, boolean remoteConfiguration, Class<T> configurationClass) throws IOException {
         try (InputStream inputStream = readFile(path, remoteConfiguration)) {
             String lowerCasePath = path.toLowerCase();
@@ -257,6 +376,14 @@ public class SparkUtils {
         }
     }
 
+    /**
+     * Reads configuration file.
+     *
+     * @param configurationFile the configuration file
+     * @param isRemote the is remote
+     * @throws IOException if an I/O error occurs
+     * @return the read configuration file
+     */
     public static JsonNode readConfigurationFile(String configurationFile, boolean isRemote) throws IOException {
         final String lowerCasePath = configurationFile.toLowerCase();
         final ObjectMapper mapper;

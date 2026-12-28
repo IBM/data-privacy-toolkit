@@ -28,6 +28,7 @@ import com.ibm.research.drl.dpt.exceptions.MisconfigurationException;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Options for the transaction uniqueness task. */
 public class TransactionUniquenessOptions {
     private final int factor;
     private final int threshold;
@@ -39,38 +40,85 @@ public class TransactionUniquenessOptions {
     private final boolean joinRequired;
     private final JoinInformation joinInformation;
     
+    /**
+     * Returns the threshold.
+     *
+     * @return the threshold
+     */
     public int getThreshold() {
         return threshold;
     }
 
+    /**
+     * Returns whether join required.
+     *
+     * @return whether join required
+     */
     public boolean isJoinRequired() {
         return joinRequired;
     }
 
+    /**
+     * Returns the join information.
+     *
+     * @return the join information
+     */
     public JoinInformation getJoinInformation() {
         return joinInformation;
     }
 
+    /**
+     * Returns the factor.
+     *
+     * @return the factor
+     */
     public int getFactor() {
         return factor;
     }
 
+    /**
+     * Returns the id columns.
+     *
+     * @return the id columns
+     */
     public String[] getIdColumns() {
         return idColumns;
     }
 
+    /**
+     * Returns the target columns.
+     *
+     * @return the target columns
+     */
     public String[] getTargetColumns() {
         return targetColumns;
     }
 
+    /**
+     * Returns the input format.
+     *
+     * @return the input format
+     */
     public DataTypeFormat getInputFormat() {
         return inputFormat;
     }
 
+    /**
+     * Returns the dataset options.
+     *
+     * @return the dataset options
+     */
     public DatasetOptions getDatasetOptions() {
         return datasetOptions;
     }
 
+    /**
+     * Validates field.
+     *
+     * @param configuration the configuration
+     * @param key the key
+     * @param expectedType the expected type
+     */
     public static void validateField(JsonNode configuration, String key, JsonNodeType expectedType) throws MisconfigurationException {
         JsonNode node = configuration.get(key);
         if (node == null) {
@@ -86,6 +134,11 @@ public class TransactionUniquenessOptions {
         return result.toArray(String[]::new);
     }
     
+    /**
+     * Constructs a TransactionUniquenessOptions.
+     *
+     * @param configuration the configuration
+     */
     public TransactionUniquenessOptions(JsonNode configuration) {
         validateField(configuration, "factor", JsonNodeType.NUMBER);
         validateField(configuration, "threshold", JsonNodeType.NUMBER);

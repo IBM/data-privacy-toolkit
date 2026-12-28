@@ -39,8 +39,17 @@ import java.util.stream.Collectors;
 
 import static org.apache.spark.sql.functions.*;
 
+/** Outlier removal. */
 public class OutlierRemoval implements Serializable {
+
+    /** Constructs an OutlierRemoval. */
+    public OutlierRemoval() {}
     private static final Logger logger = LoggerFactory.getLogger(OutlierRemoval.class);
+    /**
+     * Entry point of OutlierRemoval: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     */
     public static void main(String[] args) {
         try {
             CommandLine cmd = createAndParseCommandLine(args);
@@ -94,6 +103,14 @@ public class OutlierRemoval implements Serializable {
         }
     }
 
+    /**
+     * Performs augment dataset with outlier condition.
+     *
+     * @param dataset the dataset
+     * @param filters the filters
+     * @param filterColumnName the filter column name
+     * @return the augment dataset with outlier condition
+     */
     public Dataset<Row> augmentDatasetWithOutlierCondition(final Dataset<Row> dataset, List<OutlierRemovalFilter> filters, String filterColumnName) {
         final Predicate<OutlierRemovalFilter> filteringCondition = filter -> hasAtLeastOneAggregation(filter.getThresholds());
         final List<OutlierRemovalFilter> withAggregation = filters.parallelStream().filter( filteringCondition ).collect(Collectors.toList());

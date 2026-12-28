@@ -37,7 +37,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/** Synthetic dataset generator. */
 public class SyntheticDatasetGenerator {
+
+    /** Constructs a SyntheticDatasetGenerator. */
+    public SyntheticDatasetGenerator() {}
 
     private List<String> getLeaves(List<List<String>> values) {
         List<String> terms = new ArrayList<>();
@@ -78,6 +82,12 @@ public class SyntheticDatasetGenerator {
         }
     }
 
+    /**
+     * Entry point of SyntheticDatasetGenerator: runs it from the command line arguments.
+     *
+     * @param args the command line arguments
+     * @throws IOException if an I/O error occurs
+     */
     public static void main(String[] args) throws IOException, MisconfigurationException {
         String configurationFilename = validate(args[0]);
         String outputFilename = validate(args[1]);

@@ -23,10 +23,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
+/** Options for the outlier removal task. */
 public class OutlierRemovalOptions {
     private final String filterColumnName;
     private final List<OutlierRemovalFilter> filters;
     
+    /**
+     * Constructs an OutlierRemovalOptions.
+     *
+     * @param filters the filters
+     * @param filterColumnName the filter column name
+     */
     @JsonCreator
     public OutlierRemovalOptions(
             @JsonProperty(value = "filters", required = true) final List<OutlierRemovalFilter> filters,
@@ -36,10 +43,20 @@ public class OutlierRemovalOptions {
         this.filterColumnName = filterColumnName;
     }
 
+    /**
+     * Returns the filters.
+     *
+     * @return the filters
+     */
     public List<OutlierRemovalFilter> getFilters() {
         return filters;
     }
 
+    /**
+     * Returns the filter column name.
+     *
+     * @return the filter column name
+     */
     public String getFilterColumnName() {
         return filterColumnName;
     }

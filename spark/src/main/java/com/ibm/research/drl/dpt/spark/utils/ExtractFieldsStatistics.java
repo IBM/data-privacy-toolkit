@@ -27,7 +27,17 @@ import java.util.Map;
 import static org.apache.spark.sql.functions.col;
 
 
+/** Extract fields statistics. */
 public class ExtractFieldsStatistics {
+
+    /** Constructs an ExtractFieldsStatistics. */
+    public ExtractFieldsStatistics() {}
+    /**
+     * Extracts cardinalities.
+     *
+     * @param dataset the dataset
+     * @return the extract cardinalities
+     */
     public static Map<String, Long> extractCardinalities(Dataset<Row> dataset) {
         final String[] columnNames = dataset.columns();
         final Map<String, Long> cardinalities = new HashMap<>(columnNames.length);

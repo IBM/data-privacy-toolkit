@@ -36,6 +36,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
 
+/** Reference to a dataset dataset. */
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         property = "referenceType")
@@ -44,7 +45,23 @@ import java.io.Serializable;
         @JsonSubTypes.Type(value = DatabaseDatasetReference.class, name = "DB")
 })
 public abstract class DatasetReference implements Serializable {
+
+    /** Constructs a DatasetReference. */
+    public DatasetReference() {}
+    /**
+     * Reads dataset.
+     *
+     * @param sparkSession the spark session
+     * @param inputReference the input reference
+     * @return the read dataset
+     */
     public abstract Dataset<Row> readDataset(SparkSession sparkSession, String inputReference);
 
+    /**
+     * Writes dataset.
+     *
+     * @param outputDataset the output dataset
+     * @param path the path
+     */
     public abstract void writeDataset(Dataset<Row> outputDataset, String path);
 }

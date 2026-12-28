@@ -33,7 +33,11 @@ import scala.Tuple2;
 import java.util.List;
 
 
+/** Discernibility star. */
 public class DiscernibilityStar implements InformationMetricSpark {
+
+    /** Constructs a DiscernibilityStar. */
+    public DiscernibilityStar() {}
     private Dataset<String> anonymized;
     private List<ColumnInformation> columnInformationList;
 
