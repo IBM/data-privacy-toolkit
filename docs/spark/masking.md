@@ -2,52 +2,39 @@
 
 # Masking — Spark
 
-## Invoking the masking Spark executor
+## Invoking the masking
 
-The masking executor requires the input and output paths as well as the configuration file.
-It can be invoked as:
+The masking task runs through the generic driver, with a task configuration whose `task` is `Masking`:
 
 ```
 spark-submit \
-	--class com.ibm.research.drl.dpt.spark.masking.DataMaskingExecutor \
+	--class com.ibm.research.drl.dpt.spark.DPTSparkDriver \
 	data-privacy-toolkit-spark-$VERSION-all.jar \
-	-c masking_conf.json \
 	-i test.csv \
+	-c masking_conf.json \
 	-o masked_output
 ```
 
-where `masking_conf.json` is the masking configuration file, `test.csv` is the input file and `masked_output` is the output directory. 
+where `masking_conf.json` is the masking configuration file, `test.csv` is the input and `masked_output` the output. The driver takes `-i` (input path), `-o` (output path) and `-c` (path to the configuration file, in JSON or YAML); `-n` gives the Spark application a name and `-a` passes additional task arguments.
 
-The full list of parameters to the executor are:
+## Invoking the Spark API
 
-| Parameter           | Description                                                                                                                                               |
-|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| -i,--input \<arg\>  | Path to the file to be masked (required)                                                                                                                  |
-| -o,--output \<arg\> | Output directory (required)                                                                                                                               |
-| -c,--conf \<arg\>   | Path to the configuration file (required)                                                                                                                 |
-| -p \<arg\>          | Partition output. <arg> is a comma-separated list of fields to be used for partitioning. The order of this list defines the partitioning order (optional) |
-| -a                  | Write output in append mode (optional)                                                                                                                    |
-| -basePath \<arg\>   | Specify the base path of the input (optional)                                                                                                             |
-| --remoteConf        | If set, then the configuration file will be read from HDFS (optional)                                                                                     |
-
-The `--remoteConf` controls if the configuration file should be read from HDFS instead of the local filesystem.
-
-## Invoking the Spark RDD API
-
-Users can invoke the Spark API as:
+The masking can also be embedded in a Spark application, without going through the driver:
 
 ```java
-
+import com.ibm.research.drl.dpt.configuration.ConfigurationManager;
+import com.ibm.research.drl.dpt.configuration.DataMaskingOptions;
 import com.ibm.research.drl.dpt.spark.masking.DataMasking;
-import org.apache.spark.rdd.RDD;
+import org.apache.spark.sql.Dataset;
 import org.apache.spark.sql.Row;
 
-public Dataset<Row> maskRDD(Dataset<Row> input, InputStream confStream) {
-	return DataMasking.run(confStream, input);
+public Dataset<Row> maskDataset(Dataset<Row> input, DataMaskingOptions maskingOptions) {
+	ConfigurationManager configurationManager = new ConfigurationManager();
+	return DataMasking.run(configurationManager, maskingOptions, input);
 }
 ```
 
-where `confStream` is the input stream to the masking configuration file and `input` is the RDD containing the data to mask. 
+where `maskingOptions` carries the `toBeMasked` map and the input and output formats described by the `taskOptions` of the configuration file below.
 
 ## Writing the masking configuration file
 
@@ -57,21 +44,39 @@ This is a sample template for the masking configuration:
 
 ```json
 {
-  "delimiter": ",",
-  "quoteChar": "\"",
-  "hasHeader": false,
-  "trimFields": true,
-
-  "toBeMasked" : {},
-
-  "inputFormat": "CSV",
-  "outputFormat": "CSV",
-  
-  "predefinedRelationships" : [],
-
-  "_fields" : {
+  "task": "Masking",
+  "inputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "test.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": true
+    }
   },
-  "_defaults": {
+  "outputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "masked_output",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": true
+    }
+  },
+  "taskOptions": {
+    "toBeMasked": {
+      "email": { "providerType": "EMAIL", "targetPath": "email" }
+    },
+    "predefinedRelationships": {},
+    "maskingProviders": "",
+    "maskingProvidersConfig": {
+      "_fields": {},
+      "_defaults": {}
+    }
   }
 }
 ```
@@ -95,12 +100,12 @@ The following data input formats are supported:
 | PARQUET                            |
 | VCF                                |
 
-* *toBeMasked* is a dictionary that maps the field names with their masking provider. The keys of the dictionary are the field names. The value for each is the name of the masking provider (see below section "Masking configuration options" for the full list of masking providers available). The number of the keys does not necessarily need to be equal to the number of fields in the file. Only the fields present in *toBeMasked* dictionary will be masked. For example, if we have three fields f1, f2 and f3 and we want to mask f2 using the `SHIFT` masking provider and f3 using the `BINNING` masking provider, then *toBeMasked* should look like this:
+* *toBeMasked* is a dictionary that maps the field names with their masking provider. The keys of the dictionary are the field names. The value for each is an object with the `providerType` — the name of the masking provider, see below section "Masking configuration options" for the full list of those available — and the `targetPath`, the field of the output the masked value lands in, which is usually the same name. The number of the keys does not necessarily need to be equal to the number of fields in the file: only the fields present in the *toBeMasked* dictionary will be masked. For example, if we have three fields f1, f2 and f3 and we want to mask f2 using the `SHIFT` masking provider and f3 using the `BINNING` masking provider, then *toBeMasked* should look like this:
 
 ```json
 	"toBeMasked" : {
-		"f2": "SHIFT",
-		"f3": "BINNING"
+		"f2": { "providerType": "SHIFT", "targetPath": "f2" },
+		"f3": { "providerType": "BINNING", "targetPath": "f3" }
 	}
 ```
 
@@ -108,21 +113,16 @@ In the example above, the masked result of `f2` column will be saved to the same
 
 ```json
 	"toBeMasked" : {
-		"f2": {
-		   "providerType": "SHIFT",
-		   "targetPath" : "f4"
-		},
-		"f3": "BINNING"
+		"f2": { "providerType": "SHIFT", "targetPath": "f4" },
+		"f3": { "providerType": "BINNING", "targetPath": "f3" }
 	}
 ```
 
 This way, the masked values of `f2` will be saved to column `f4`.
 
-* `outputFormat` defines the output format.
-* options `quoteChar`, `delimiter`, `hasHeader` and `trimFields` are input-specific options
 * `predefinedRelationships` include the relationships between fields. See section below for more details. If there are no relationships, the field can be omitted or set to `null` or be an empty array.
-* *_fields* is a dictionary that includes the per-field masking configuration (see below section "Masking configuration options" for more details). The dictionary is keyed using the field names of the CSV file.
-* *_defaults* is a dictionary with key-value pairs that override the default masking configuration (see below section "Masking configuration options" for more details)
+* `maskingProvidersConfig` holds the masking configuration itself: the per-field overrides in its *_fields* dictionary, keyed by the field names of the data, and the global overrides in its *_defaults* dictionary (see below section "Masking configuration options" for more details).
+* *inputOptions* and *outputOptions* say where the data comes from and where it goes: the `format` and its `options` (`hasHeader`, `fieldDelimiter`, `quoteChar` and `trimFields` for CSV).
 
 **Example for CSV files**
 
@@ -136,8 +136,8 @@ The following examples assumes two columns in the CSV dataset: f0 and f1. We set
   "trimFields": false,
 
   "toBeMasked" : {
-  	"Column 0": "SHIFT"
-  },
+  	"Column 0": { "providerType": "SHIFT", "targetPath": "Column 0" },
+	},
 
   "inputFormat": "CSV",
   "outputFormat": "CSV",
@@ -212,8 +212,8 @@ The following examples assumes two columns in the CSV dataset: f0 and f1. We set
   "trimFields": false,
 	
   "toBeMasked" : {
-  	"Column 0": "SHIFT"
-  },
+  	"Column 0": { "providerType": "SHIFT", "targetPath": "Column 0" },
+	},
 
   "inputFormat": "CSV",
   "outputFormat": "CSV"
@@ -248,9 +248,9 @@ For JSON, we need to pass the following data masking options:
   "trimFields": false,
   
   "toBeMasked" : {
-  	"/name": "NAME",
-  	"/surname": "HASH"
-  },
+  	"/name": { "providerType": "NAME", "targetPath": "/name" },
+	"/surname": { "providerType": "HASH", "targetPath": "/surname" },
+	},
 
   "inputFormat": "JSON",
   "outputFormat": "JSON"
@@ -303,8 +303,8 @@ For XML, we need to pass the following data masking options:
   "trimFields": false,
 
   "toBeMasked" : {
-  	"/note/email": "HASH"
-  },
+  	"/note/email": { "providerType": "HASH", "targetPath": "/note/email" },
+	},
 
   "inputFormat": "XML",
   "outputFormat": "XML"
@@ -335,9 +335,9 @@ For spreadsheets, we need to pass the following data masking options:
   "trimFields": false,
   
   "toBeMasked" : {
-  	"/notes/$A$2": "HASH",
-  	"/notes2/$B$2": "HASH"
-  },
+  	"/notes/$A$2": { "providerType": "HASH", "targetPath": "/notes/$A$2" },
+	"/notes2/$B$2": { "providerType": "HASH", "targetPath": "/notes2/$B$2" },
+	},
 
   "inputFormat": "XLS",
   "outputFormat": "XLS"
@@ -369,8 +369,8 @@ Let's assume we want to hash the patient tag (tag value is `(00010,00010)`) of a
   "trimFields": false,
 
   "toBeMasked" : {
-  	"(00010,00010)": "HASH"
-  },
+  	"(00010,00010)": { "providerType": "HASH", "targetPath": "(00010,00010)" },
+	},
 
   "inputFormat": "DICOM",
   "outputFormat": "DICOM"
@@ -392,10 +392,10 @@ If we want to mask the example FHIR above, then we need to pass the following ma
 ```json
 {
   "toBeMasked" : {
-  		"Patient.code_hashing": "/identifier/type/coding/code:HASH",
-  		"Patient.id_delete": "/identifier/type/coding/id:Delete",
-  		"Patient.address_mask": "/address:FHIR_Address"
-  },
+  		"Patient.code_hashing": { "providerType": "/identifier/type/coding/code:HASH", "targetPath": "Patient.code_hashing" },
+	"Patient.id_delete": { "providerType": "/identifier/type/coding/id:Delete", "targetPath": "Patient.id_delete" },
+	"Patient.address_mask": { "providerType": "/address:FHIR_Address", "targetPath": "Patient.address_mask" },
+	},
 
   "inputFormat": "FHIR_JSON",
   "outputFormat": "FHIR_JSON"
@@ -421,8 +421,8 @@ We need to pass the following masking options:
 ```json
 {
   "toBeMasked" : {
-  	"/.MSH-3-1": "HASH"
-  },
+  	"/.MSH-3-1": { "providerType": "HASH", "targetPath": "/.MSH-3-1" },
+	},
 
   "inputFormat": "HL7",
   "outputFormat": "HL7"
@@ -437,8 +437,8 @@ VCF is very similar to CSV, but it lacks control of delimiters and quote charact
 ```json
 {	
   "toBeMasked" : {
-  	"INFO": "SHIFT"
-  },
+  	"INFO": { "providerType": "SHIFT", "targetPath": "INFO" },
+	},
 
   "inputFormat": "VCF",
   "outputFormat": "VCF"
