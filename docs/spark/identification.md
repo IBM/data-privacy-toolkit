@@ -2,34 +2,20 @@
 
 # Identification — Spark
 
-## Invoking the type identification Spark executor
+## Invoking the type identification
 
-The identification executor requires the input and output paths as well as the configuration file.
-It can be invoked as:
+The identification task runs through the generic driver, with a task configuration whose `task` is `Identification`:
 
 ```
 spark-submit \
-	--class com.ibm.research.drl.dpt.spark.identification.IdentificationExecutor \
+	--class com.ibm.research.drl.dpt.spark.DPTSparkDriver \
 	data-privacy-toolkit-spark-$VERSION-all.jar \
-	-c identification_conf.json \
 	-i test.csv \
+	-c identification_conf.json \
 	-o report.json
 ```
 
-where `identification_conf.json` is the configuration file, `test.csv` is the input file and `report.json` is the output filename to save the report.
-
-The full list of parameters to the executor are:
-
-| Parameter         | Description                                                           |
-|-------------------|-----------------------------------------------------------------------|
-| -i,--input <arg>  | Path to the file to be masked (required)                              |
-| -o,--output <arg> | Output file (required)                                                |
-| -c,--conf <arg>   | Path to the configuration file (required)                             |
-| --remoteConf      | If set, then the configuration file will be read from HDFS (optional) |
-| --remoteOutput    | If set, the report will be saved to HDFS                              |
-| -basePath \<arg\> | Specify the base path of the input (optional)                         |
-
-The `--remoteConf` controls if the configuration file should be read from HDFS instead of the local filesystem.
+where `identification_conf.json` is the configuration file, `test.csv` is the input and `report.csv` the output report. The driver takes `-i` (input path), `-o` (output path) and `-c` (path to the configuration file, in JSON or YAML); `-n` gives the Spark application a name and `-a` passes additional task arguments.
 
 ## Writing the configuration file
 The identification action requires a configuration file in order to understand the input format and to control the identification behavior.
@@ -38,33 +24,51 @@ This is a sample template for the identification configuration:
 
 ```json
 {
-  "delimiter": ",",
-  "quoteChar": "\"",
-  "hasHeader": false,
-  "trimFields": true,
-  "inputFormat": "CSV",
-  "identifiers": null,
-
-  "specificField": null,
-  "getFirstN": false,
-  "doSampling": true,
-  "sampleFraction": 0.01,
-  "identificationStrategy": "FREQUENCY_BASED",
-  "defaultPriority" : 50,
-  "defaultFrequencyThreshold": 20,
-  "considerEmptyForFrequency": false,
-  "priorities" : {
-  		"EMAIL": 90
+  "task": "Identification",
+  "inputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "test.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": true
+    }
   },
-  "frequencyThresholds": {}
+  "outputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "report.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": true,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "taskOptions": {
+    "localization": null,
+    "identifiers": null,
+    "firstN": 0,
+    "sampleSize": 0.0,
+    "configuration": {
+      "identificationStrategy": "FREQUENCY_BASED",
+      "defaultPriority": 50,
+      "defaultFrequencyThreshold": 20,
+      "considerEmptyForFrequency": false,
+      "priorities": {
+        "EMAIL": 90
+      },
+      "frequencyThresholds": {}
+    }
+  }
 }
 ```
 
 **Explanation**
 
-* *inputFormat*: defines the input format for the export.
-
-The following data input formats are supported:
+* *inputOptions* and *outputOptions* say where the data comes from and where the report goes: a `referenceType` of `File` with its `datasourceURL`, the `format` and the format-specific `options` (for CSV: `hasHeader`, `fieldDelimiter`, `quoteChar` and `trimFields`). The `format` supports the same values as everywhere else:
 
 | Data input format type enumeration |
 |------------------------------------|
@@ -78,51 +82,54 @@ The following data input formats are supported:
 | FHIR_JSON                          |
 | PARQUET                            |
 
-* options `quoteChar`, `delimiter`, `hasHeader` and `trimFields` are input-specific options
-* the option `getFirstN` controls if we want to inspect only the first records from the input. If it is set to `true` the parameter `N` controls how many rows will be inspected.
-* the option `doSampling` controls if we want to inspect a sample of the data. If it is set to `true` then the `sampleFraction` defines the sample fraction. `sampleFraction` needs to be a value between 0 and 1 (inclusive)
-* `identificationStrategy` defines the strategy to calculate the best type inference. It can have two values: `FREQUENCY_BASED` and `PRIORITY_BASED`
-* `defaultPriority` defines the default priority value for detected entities. Users can specify their own priorities via the `priorities` dictionary.
-* `defaultFrequencyThreshold` defines the minimum frequency threshold for the frequency based strategy. Users can specify per-type frequency thresholds via the `frequencyThresholds`.
-* `considerEmptyForFrequency` defines if empty values will be considered as part of the frequency calculation.
-* the option `identifiers` specifiers which identifiers to load. If set to `null` it will load the system default list of identifiers. Otherwise, the list can be a custom one. See the section below for the configuration of identifiers list.
-* the option `specificField` controls if we want to inspect only a specific field of the input. If it is set to `null`, all fields will be inspected
-
-Notes
-
-* if both `getFirstN` and `doSampling` are set to true, an error will be thrown
-* if `getFirstN` is set to true and a negative `N` is specified, an error will be thrown
+* *taskOptions* controls the identification itself:
+  * `identifiers` selects which identifiers to load: `null` loads the system default list, and the [section below](#customizing-the-list-of-identifiers) describes custom lists.
+  * `firstN` inspects only the first N records of the input; `sampleSize`, a value between 0 and 1, inspects a sample of the data instead. Set at most one of the two.
+  * `localization` selects the language of the localized identifiers, when [localization](../api/localization.md) is in use.
+  * `configuration` holds the identification strategy: `identificationStrategy` (`FREQUENCY_BASED` or `PRIORITY_BASED`), the `defaultPriority` with per-type `priorities`, the `defaultFrequencyThreshold` with per-type `frequencyThresholds`, and `considerEmptyForFrequency`, which says if empty values count towards the frequency calculation.
 
 **Example for CSV files**
 
-In this example, we will inspect a CSV file and we will only consider the first 1000 rows
+In this example, we inspect a CSV file and only consider a sample of it, with the priority-based strategy:
 
 ```json
 {
-  "delimiter": ",",
-  "quoteChar": "\"",
-  "hasHeader": false,
-  "trimFields": false,
-
-  "inputFormat": "CSV",
-  "identifiers": null,
-  "specificField": null,
-
-  "getFirstN": false,
-  "N": 1000,
-
-  "doSampling": true,
-  "sampleFraction": 0.01,
-
-  "identificationStrategy": "PRIORITY_BASED",
-  "defaultPriority" : 50,
-  "defaultFrequencyThreshold": 20,
-  "considerEmptyForFrequency": false,
-  "priorities" : {
-  		"EMAIL": 90
+  "task": "Identification",
+  "inputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "test.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
   },
-  "frequencyThresholds": {}
-
+  "outputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "report.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": true,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "taskOptions": {
+    "sampleSize": 0.01,
+    "configuration": {
+      "identificationStrategy": "PRIORITY_BASED",
+      "defaultPriority": 50,
+      "defaultFrequencyThreshold": 20,
+      "considerEmptyForFrequency": false,
+      "priorities": {
+        "EMAIL": 90
+      },
+      "frequencyThresholds": {}
+    }
+  }
 }
 ```
 
@@ -137,39 +144,18 @@ Once the frequency threshold is exceeded, the priority mechanism is invoked to i
 
 ## Output structure
 
-The output will be a dictionary. The output contains two sections: the `rawResults` section that contains the raw counters of the identification process and the `bestTypes` which infers the best matching type based on the raw counters.
+The output is a data set with one row per field of the input:
 
-The keys to each section will be the field names. For each key the value is an array of the identified types information, which includes the data type as `typeName` and the number of instances that was found in the data as `count`.
+* *Field Name* is the field, in the [path notation](#path-notation) of the input format
+* *Best Type* is the type inferred for it, with the strategy configured in `taskOptions`
+* *Proof* maps every type detected for the field to the number of values that matched it
 
-```json
-{
-  "bestTypes" : {
-    "id" : [ {
-      "typeName" : "NUMERIC",
-      "count" : 66
-    } ],
-    "email" : [ {
-      "typeName" : "EMAIL",
-      "count" : 60
-    } ]
-  },
-  "rawResults": {
-  	"id" : [ {
-  	  "typeName" : "NUMERIC",
-  	  "count" : 66
-  	} ],
-  	"email" : [
-  		{
-  	  		"typeName" : "EMAIL",
-  	  		"count" : 60
-  		},
-  		{
-  	  		"typeName" : "EMPTY",
-  	  		"count" : 6
-  		}
-  	]
-  }
-}
+For example:
+
+```csv
+Field Name,Best Type,Proof
+id,NUMERIC,"{""NUMERIC"":66}"
+email,EMAIL,"{""EMAIL"":60,""EMPTY"":6}"
 ```
 
 ## Path notation
@@ -235,30 +221,42 @@ For example, if we want to load only the email identifier, the configuration mus
 
 ```json
 {
-  "delimiter": ",",
-  "quoteChar": "\"",
-  "hasHeader": false,
-  "trimFields": false,
-
-  "inputFormat": "CSV",
-  "identifiers": [
+  "task": "Identification",
+  "inputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "test.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "outputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "report.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": true,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "taskOptions": {
+    "identifiers": [
   	"com.ibm.research.drl.dpt.providers.identifiers.EmailIdentifier"
   ],
-  
-  "specificField": null,
-  
-  	"N": -1,
-	"getFirstN": false,
-	"doSampling": true,
-	"sampleFraction": 0.001,
-  
-  "defaultPriority" : 50,
-  "defaultFrequencyThreshold": 20,
-  "considerEmptyForFrequency": false,
-  "identificationStrategy": "PRIORITY_BASED",
-  "priorities" : {},
-  "frequencyThresholds": {}
-
+    "configuration": {
+      "identificationStrategy": "PRIORITY_BASED",
+      "defaultPriority": 50,
+      "defaultFrequencyThreshold": 20,
+      "considerEmptyForFrequency": false,
+      "priorities": {},
+      "frequencyThresholds": {}
+    }
+  }
 }
 ```
 
@@ -310,13 +308,31 @@ In the example below, we load the email identifier, the URL identifier and a plu
 
 ```json
 {
-  "delimiter": ",",
-  "quoteChar": "\"",
-  "hasHeader": false,
-  "trimFields": false,
-
-  "inputFormat": "CSV",
-  "identifiers": [
+  "task": "Identification",
+  "inputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "test.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": false,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "outputOptions": {
+    "referenceType": "File",
+    "datasourceURL": "report.csv",
+    "format": "CSV",
+    "options": {
+      "hasHeader": true,
+      "fieldDelimiter": ",",
+      "quoteChar": "\"",
+      "trimFields": false
+    }
+  },
+  "taskOptions": {
+    "identifiers": [
   	"com.ibm.research.drl.dpt.providers.identifiers.EmailIdentifier",
   	{
 		"type": "REGEX",
@@ -327,21 +343,15 @@ In the example below, we load the email identifier, the URL identifier and a plu
 	},
 	"com.ibm.research.drl.dpt.providers.identifiers.URLIdentifier"
   ],
-  
-  "specificField": null,
-  
-  "N": -1,
-  "getFirstN": false,
-  "doSampling": true,
-  "sampleFraction": 0.001,
-  
-  "defaultPriority" : 50,
-  "defaultFrequencyThreshold": 20,
-  "considerEmptyForFrequency": false,
-  "identificationStrategy": "PRIORITY_BASED",
-  "priorities" : {},
-  "frequencyThresholds": {}
-
+    "configuration": {
+      "identificationStrategy": "PRIORITY_BASED",
+      "defaultPriority": 50,
+      "defaultFrequencyThreshold": 20,
+      "considerEmptyForFrequency": false,
+      "priorities": {},
+      "frequencyThresholds": {}
+    }
+  }
 }
 ```
 
@@ -349,64 +359,69 @@ In the example below, we load the email identifier, the URL identifier and a plu
 
 What follows is the list of identifiers available with the command line version of DPT. The list can be extended with any class implementing the `com.ibm.research.drl.dpt.providers.identifiers.Identifier` interface that is available in the class path of the executing JVM.
 
-| Full Name                                                                                 | Short Name          |
-|-------------------------------------------------------------------------------------------|---------------------|
-| com.ibm.research.drl.dpt.providers.identifiers.AddressForFreeTextIdentifier               | ADDRESS             |
-| com.ibm.research.drl.dpt.providers.identifiers.AddressIdentifier                          | ADDRESS             |
-| com.ibm.research.drl.dpt.providers.identifiers.AgeIdentifier                              | AGE                 |
-| com.ibm.research.drl.dpt.providers.identifiers.AnimalSpeciesIdentifier                    | ANIMAL              |
-| com.ibm.research.drl.dpt.providers.identifiers.ATCIdentifier                              | ATC                 |
-| com.ibm.research.drl.dpt.providers.identifiers.AustraliaAddressIdentifier                 | LOCATION            |
-| com.ibm.research.drl.dpt.providers.identifiers.CityIdentifier                             | CITY                |
-| com.ibm.research.drl.dpt.providers.identifiers.ContinentIdentifier                        | CONTINENT           |
-| com.ibm.research.drl.dpt.providers.identifiers.CountryIdentifier                          | COUNTRY             |
-| com.ibm.research.drl.dpt.providers.identifiers.CountyIdentifier                           | COUNTY              |
-| com.ibm.research.drl.dpt.providers.identifiers.CreditCardIdentifier                       | CREDIT_CARD         |
-| com.ibm.research.drl.dpt.providers.identifiers.CreditCardTypeIdentifier                   | CREDIT_CARD_TYPE    |
-| com.ibm.research.drl.dpt.providers.identifiers.DateTimeIdentifier                         | DATETIME            |
-| com.ibm.research.drl.dpt.providers.identifiers.DayIdentifier                              | DAY                 |
-| com.ibm.research.drl.dpt.providers.identifiers.DependentIdentifier                        | DEPENDENT           |
-| com.ibm.research.drl.dpt.providers.identifiers.EmailIdentifier                            | EMAIL               |
-| com.ibm.research.drl.dpt.providers.identifiers.FreeTextNamesIdentifier                    | NAME                |
-| com.ibm.research.drl.dpt.providers.identifiers.GenderIdentifier                           | GENDER              |
-| com.ibm.research.drl.dpt.providers.identifiers.HospitalIdentifier                         | HOSPITAL            |
-| com.ibm.research.drl.dpt.providers.identifiers.IBANIdentifier                             | IBAN                |
-| com.ibm.research.drl.dpt.providers.identifiers.ICDv9Identifier                            | ICDv9               |
-| com.ibm.research.drl.dpt.providers.identifiers.IMEIIdentifier                             | IMEI                |
-| com.ibm.research.drl.dpt.providers.identifiers.IMSIIdentifier                             | IMSI                |
-| com.ibm.research.drl.dpt.providers.identifiers.InternationalPhoneIdentifier               | PHONE               |
-| com.ibm.research.drl.dpt.providers.identifiers.IPAddressIdentifier                        | IP_ADDRESS          |
-| com.ibm.research.drl.dpt.providers.identifiers.ItalianFiscalCodeIdentifier                | ITALIAN_FISCAL_CODE |
-| com.ibm.research.drl.dpt.providers.identifiers.ItalianVATCodeIdentifier                   | ITALIAN_VAT         |
-| com.ibm.research.drl.dpt.providers.identifiers.LatitudeLongitudeIdentifier                | LATITUDE_LONGITUDE  |
-| com.ibm.research.drl.dpt.providers.identifiers.LotusNotesIdentifier                       | PERSON              |
-| com.ibm.research.drl.dpt.providers.identifiers.MACAddressIdentifier                       | MAC_ADDRESS         |
-| com.ibm.research.drl.dpt.providers.identifiers.MaritalStatusIdentifier                    | MARITAL_STATUS      |
-| com.ibm.research.drl.dpt.providers.identifiers.MedicalPatternIdentifier                   | MRN                 |
-| com.ibm.research.drl.dpt.providers.identifiers.MedicineIdentifier                         | MEDICINE            |
-| com.ibm.research.drl.dpt.providers.identifiers.MonthIdentifier                            | MONTH               |
-| com.ibm.research.drl.dpt.providers.identifiers.NameIdentifier                             | NAME                |
-| com.ibm.research.drl.dpt.providers.identifiers.NationalRegistrationIdentityCardIdentifier | NRIC                |
-| com.ibm.research.drl.dpt.providers.identifiers.NumericIdentifier                          | NUMERIC             |
-| com.ibm.research.drl.dpt.providers.identifiers.OccupationIdentifier                       | OCCUPATION          |
-| com.ibm.research.drl.dpt.providers.identifiers.OSIdentifier                               | OS-NAMES            |
-| com.ibm.research.drl.dpt.providers.identifiers.PatientIDIdentifier                        | EMAIL               |
-| com.ibm.research.drl.dpt.providers.identifiers.PhoneIdentifier                            | PHONE               |
-| com.ibm.research.drl.dpt.providers.identifiers.POBOXIdentifier                            | ADDRESS             |
-| com.ibm.research.drl.dpt.providers.identifiers.RaceEthnicityIdentifier                    | RACE                |
-| com.ibm.research.drl.dpt.providers.identifiers.ReligionIdentifier                         | RELIGION            |
-| com.ibm.research.drl.dpt.providers.identifiers.SortCodeIdentifier                         | SORT_CODE           |
-| com.ibm.research.drl.dpt.providers.identifiers.SSNUKIdentifier                            | SSN_UK              |
-| com.ibm.research.drl.dpt.providers.identifiers.SSNUSIdentifier                            | SSN_US              |
-| com.ibm.research.drl.dpt.providers.identifiers.StatesUSIdentifier                         | STATES_US           |
-| com.ibm.research.drl.dpt.providers.identifiers.StreetTypeIdentifier                       | STREET_TYPES        |
-| com.ibm.research.drl.dpt.providers.identifiers.SWIFTCodeIdentifier                        | SWIFT               |
-| com.ibm.research.drl.dpt.providers.identifiers.UKPostCodeIdentifier                       | POSTCODE            |
-| com.ibm.research.drl.dpt.providers.identifiers.URLIdentifier                              | URL                 |
-| com.ibm.research.drl.dpt.providers.identifiers.USPhoneIdentifier                          | PHONE               |
-| com.ibm.research.drl.dpt.providers.identifiers.VINIdentifier                              | VIN                 |
-| com.ibm.research.drl.dpt.providers.identifiers.YOBIdentifier                              | YOB                 |
-| com.ibm.research.drl.dpt.providers.identifiers.ZIPCodeIdentifier                          | ZIPCODE             |
+| Full Name                                                                             | Short Name          |
+|----------------------------------------------------------------------------------------|---------------------|
+| com.ibm.research.drl.dpt.providers.identifiers.AddressForFreeTextIdentifier            | ADDRESS             |
+| com.ibm.research.drl.dpt.providers.identifiers.AddressIdentifier                       | ADDRESS             |
+| com.ibm.research.drl.dpt.providers.identifiers.AgeIdentifier                           | AGE                 |
+| com.ibm.research.drl.dpt.providers.identifiers.AnimalSpeciesIdentifier                 | ANIMAL              |
+| com.ibm.research.drl.dpt.providers.identifiers.ATCIdentifier                           | ATC                 |
+| com.ibm.research.drl.dpt.providers.identifiers.CaseInsensitiveNameIdentifier           | NAME                |
+| com.ibm.research.drl.dpt.providers.identifiers.CityIdentifier                          | CITY                |
+| com.ibm.research.drl.dpt.providers.identifiers.ContinentIdentifier                     | CONTINENT           |
+| com.ibm.research.drl.dpt.providers.identifiers.CountryIdentifier                       | COUNTRY             |
+| com.ibm.research.drl.dpt.providers.identifiers.CountyIdentifier                        | COUNTY              |
+| com.ibm.research.drl.dpt.providers.identifiers.CreditCardIdentifier                    | CREDIT_CARD         |
+| com.ibm.research.drl.dpt.providers.identifiers.CreditCardTypeIdentifier                | CREDIT_CARD_TYPE    |
+| com.ibm.research.drl.dpt.providers.identifiers.DateTimeIdentifier                      | DATETIME            |
+| com.ibm.research.drl.dpt.providers.identifiers.DayIdentifier                           | DAY                 |
+| com.ibm.research.drl.dpt.providers.identifiers.DependentIdentifier                     | DEPENDENT           |
+| com.ibm.research.drl.dpt.providers.identifiers.EmailIdentifier                         | EMAIL               |
+| com.ibm.research.drl.dpt.providers.identifiers.FreeTextNamesIdentifier                 | NAME                |
+| com.ibm.research.drl.dpt.providers.identifiers.FrenchNationalIDIdentifier              | FRANCE_INSEE        |
+| com.ibm.research.drl.dpt.providers.identifiers.GenderIdentifier                        | GENDER              |
+| com.ibm.research.drl.dpt.providers.identifiers.GermanTaxIdentificationNumberIdentifier | GERMAN_TIN          |
+| com.ibm.research.drl.dpt.providers.identifiers.HolidayIdentifier                       | HOLIDAY             |
+| com.ibm.research.drl.dpt.providers.identifiers.HospitalIdentifier                      | HOSPITAL            |
+| com.ibm.research.drl.dpt.providers.identifiers.IBANIdentifier                          | IBAN                |
+| com.ibm.research.drl.dpt.providers.identifiers.ICDv9Identifier                         | ICDv9               |
+| com.ibm.research.drl.dpt.providers.identifiers.IMEIIdentifier                          | IMEI                |
+| com.ibm.research.drl.dpt.providers.identifiers.IMSIIdentifier                          | IMSI                |
+| com.ibm.research.drl.dpt.providers.identifiers.InternationalPhoneIdentifier            | PHONE               |
+| com.ibm.research.drl.dpt.providers.identifiers.IPAddressIdentifier                     | IP_ADDRESS          |
+| com.ibm.research.drl.dpt.providers.identifiers.ItalianFiscalCodeIdentifier             | ITALIAN_FISCAL_CODE |
+| com.ibm.research.drl.dpt.providers.identifiers.ItalianStopWordsIdentifier              | STOP_WORDS          |
+| com.ibm.research.drl.dpt.providers.identifiers.ItalianVATCodeIdentifier                | ITALIAN_VAT         |
+| com.ibm.research.drl.dpt.providers.identifiers.LatitudeLongitudeIdentifier             | LATITUDE_LONGITUDE  |
+| com.ibm.research.drl.dpt.providers.identifiers.LiteralDateIdentifier                   | DATETIME            |
+| com.ibm.research.drl.dpt.providers.identifiers.LocaleDateIdentifier                    | DATETIME            |
+| com.ibm.research.drl.dpt.providers.identifiers.LotusNotesIdentifier                    | PERSON              |
+| com.ibm.research.drl.dpt.providers.identifiers.MACAddressIdentifier                    | MAC_ADDRESS         |
+| com.ibm.research.drl.dpt.providers.identifiers.MaritalStatusIdentifier                 | MARITAL_STATUS      |
+| com.ibm.research.drl.dpt.providers.identifiers.MedicalAbbreviationIdentifier           | MEDICAL_ABBREVIATION|
+| com.ibm.research.drl.dpt.providers.identifiers.MedicalPatternIdentifier                | MRN                 |
+| com.ibm.research.drl.dpt.providers.identifiers.MedicineIdentifier                      | MEDICINE            |
+| com.ibm.research.drl.dpt.providers.identifiers.MonthIdentifier                         | MONTH               |
+| com.ibm.research.drl.dpt.providers.identifiers.NameIdentifier                          | NAME                |
+| com.ibm.research.drl.dpt.providers.identifiers.NumericIdentifier                       | NUMERIC             |
+| com.ibm.research.drl.dpt.providers.identifiers.OccupationIdentifier                    | OCCUPATION          |
+| com.ibm.research.drl.dpt.providers.identifiers.OSIdentifier                            | OS-NAMES            |
+| com.ibm.research.drl.dpt.providers.identifiers.PatientIDIdentifier                     | EMAIL               |
+| com.ibm.research.drl.dpt.providers.identifiers.PhoneIdentifier                         | PHONE               |
+| com.ibm.research.drl.dpt.providers.identifiers.POBOXIdentifier                         | ADDRESS             |
+| com.ibm.research.drl.dpt.providers.identifiers.RaceEthnicityIdentifier                 | RACE                |
+| com.ibm.research.drl.dpt.providers.identifiers.ReligionIdentifier                      | RELIGION            |
+| com.ibm.research.drl.dpt.providers.identifiers.SortCodeIdentifier                      | SORT_CODE           |
+| com.ibm.research.drl.dpt.providers.identifiers.SSNUKIdentifier                         | SSN_UK              |
+| com.ibm.research.drl.dpt.providers.identifiers.SSNUSIdentifier                         | SSN_US              |
+| com.ibm.research.drl.dpt.providers.identifiers.StatesUSIdentifier                      | STATES_US           |
+| com.ibm.research.drl.dpt.providers.identifiers.SWIFTCodeIdentifier                     | SWIFT               |
+| com.ibm.research.drl.dpt.providers.identifiers.UKPostCodeIdentifier                    | POSTCODE            |
+| com.ibm.research.drl.dpt.providers.identifiers.URLIdentifier                           | URL                 |
+| com.ibm.research.drl.dpt.providers.identifiers.USPhoneIdentifier                       | PHONE               |
+| com.ibm.research.drl.dpt.providers.identifiers.VINIdentifier                           | VIN                 |
+| com.ibm.research.drl.dpt.providers.identifiers.YOBIdentifier                           | YOB                 |
+| com.ibm.research.drl.dpt.providers.identifiers.ZIPCodeIdentifier                       | ZIPCODE             |
 
 ## Errors
 
